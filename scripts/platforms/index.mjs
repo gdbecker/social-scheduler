@@ -1,0 +1,106 @@
+
+import {
+  SUPPORTED_PLATFORMS,
+} from "../shared/config.mjs";
+
+// ==================================================
+// ADAPTER CONTRACT VALIDATION
+// ==================================================
+
+export function validateAdapter(
+  platform,
+  adapter
+) {
+  if (!SUPPORTED_PLATFORMS.includes(platform)) {
+    throw new Error(
+      `Unsupported adapter platform: ${platform}`
+    );
+  }
+
+  if (
+    !adapter ||
+    typeof adapter !== "object"
+  ) {
+    throw new Error(
+      `Invalid adapter: ${platform}`
+    );
+  }
+
+  if (
+    typeof adapter.prepare !== "function"
+  ) {
+    throw new Error(
+      `${platform} adapter requires prepare().`
+    );
+  }
+
+  if (
+    typeof adapter.publishSegment !== "function"
+  ) {
+    throw new Error(
+      `${platform} adapter requires publishSegment().`
+    );
+  }
+
+  return adapter;
+}
+
+// ==================================================
+// CREATE PLATFORM REGISTRY
+// ==================================================
+
+export function createAdapterRegistry(
+  adapters = {}
+) {
+  const registry = new Map();
+
+  for (
+    const [platform, adapter]
+    of Object.entries(adapters)
+  ) {
+    registry.set(
+      platform,
+      validateAdapter(platform, adapter)
+    );
+  }
+
+  return registry;
+}
+
+// ==================================================
+// PRODUCTION ADAPTER REGISTRY
+// ==================================================
+
+export function createProductionRegistry() {
+  // Real adapters will be added during
+  // the following development milestones.
+  //
+  // Step 4: Bluesky
+  // Step 5: Threads
+  // Step 6: Mastodon
+
+  return createAdapterRegistry({});
+}
+
+// ==================================================
+// REGISTRY ACCESS
+// ==================================================
+
+export function getAdapter(
+  registry,
+  platform
+) {
+  if (!registry.has(platform)) {
+    throw new Error(
+      `No publishing adapter registered for ${platform}.`
+    );
+  }
+
+  return registry.get(platform);
+}
+
+export function listRegisteredPlatforms(
+  registry
+) {
+  return [...registry.keys()];
+}

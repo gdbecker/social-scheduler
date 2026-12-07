@@ -1,6 +1,6 @@
 {
   "name": "social-scheduler",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A lightweight multi-platform social media publishing engine with shared JSON content queues and modular platform adapters.",
   "type": "module",
   "private": true,
@@ -8,10 +8,13 @@
     "node": ">=24"
   },
   "scripts": {
+    "post:due": "node --env-file-if-exists=.env scripts/post_due.mjs",
+    "post:dry-run": "DRY_RUN=true node --env-file-if-exists=.env scripts/post_due.mjs",
     "test": "node --test",
     "test:foundation": "node --test tests/foundation.test.mjs",
     "test:shared": "node --test tests/shared.test.mjs",
-    "check:syntax": "node --check scripts/shared/config.mjs && node --check scripts/shared/accounts.mjs && node --check scripts/shared/scheduling.mjs && node --check scripts/shared/text.mjs && node --check scripts/shared/media.mjs && node --check scripts/shared/validation.mjs && node --check scripts/shared/storage.mjs && node --check scripts/shared/logger.mjs"
+    "test:engine": "node --test tests/engine.test.mjs",
+    "check:syntax": "find scripts tests -type f -name '*.mjs' -exec sh -c 'for file do node --check \"$file\" || exit 1; done' sh {} +"
   },
   "dependencies": {
     "@atproto/api": "^0.15.0"
