@@ -271,13 +271,13 @@ async function execute(
 // ADAPTER REGISTRY TESTS
 // ==================================================
 
-test("Production registry contains the Bluesky adapter", () => {
+test("Production registry contains Bluesky and Threads adapters", () => {
   const registry =
     createProductionRegistry();
 
   assert.equal(
     registry.size,
-    1
+    2
   );
 
   assert.equal(
@@ -287,7 +287,7 @@ test("Production registry contains the Bluesky adapter", () => {
 
   assert.equal(
     registry.has("threads"),
-    false
+    true
   );
 
   assert.equal(

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "gdd-threads-image-test-001",
+    "account": "garretts_dev_desk",
+    "theme": "power_bi",
+    "series": "gdd_dashboard_kits",
+    "scheduled_at": "2026-12-07T20:13:38Z",
+    "posts": [
+      "A useful dashboard should help someone understand what is happening, not simply give them more numbers to look at.\n\nThat's one of the ideas behind the Power BI dashboard kits I've been working on."
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/power_bi/000a_cover.png",
+        "alt": "Preview of a Garrett's Dev Desk Power BI dashboard kit."
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-12-07T20:15:10.238Z",
+            "id": "18120559913031586"
+          }
+        ],
+        "posted_at": "2026-12-07T20:15:10.247Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  }
+]

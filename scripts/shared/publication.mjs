@@ -41,6 +41,10 @@ import {
   validateBlueskyMedia,
 } from "../platforms/bluesky.mjs";
 
+import {
+  validateThreadsMedia,
+} from "../platforms/threads.mjs";
+
 // ==================================================
 // OFFLINE CONTENT PREPARATION
 // ==================================================
@@ -56,8 +60,14 @@ export function createOfflinePreview(
 
   switch (post.platform) {
     case "threads":
+      validateThreadsMedia(
+        post.media,
+        config
+      );
+
       limits = {
-        maxLength: settings.max_text_length,
+        maxLength:
+          settings.max_text_length,
 
         countLength:
           (text) => text.length,
@@ -541,6 +551,15 @@ export async function processPublication({
       state.pending_publication = {
         index,
         attempted_at: timestamp(),
+
+        ...(
+          platform === "threads" &&
+          typeof segment.creationId === "string"
+            ? {
+                creation_id: segment.creationId,
+              }
+            : {}
+        ),
       };
 
       // Save intent before the remote request.
@@ -639,13 +658,48 @@ export async function processPublication({
     // originate from remote APIs. Avoid storing
     // arbitrary remote response contents.
 
-    const message =
-      failurePhase === "preparation"
-        ? "Platform preparation failed."
-        : failurePhase === "publication" &&
-          !(error instanceof SchedulingError)
-          ? "Publication request failed or returned an invalid response."
-          : safeErrorMessage(error, env);
+    const safeMessage = safeErrorMessage(
+  error,
+  env
+);
+
+const message =
+  failurePhase === "preparation"
+    ? `Platform preparation failed: ${safeMessage}`
+    : failurePhase === "publication" &&
+      !(error instanceof SchedulingError)
+      ? `Publication request failed: ${safeMessage}`
+      : safeMessage;
+
+// Log additional sanitized diagnostic information.
+
+logger.error(
+  `${task.taskId}: Failure phase: ${failurePhase}`
+);
+
+if (error?.name) {
+  logger.error(
+    `Error type: ${error.name}`
+  );
+}
+
+if (Number.isInteger(error?.status)) {
+  logger.error(
+    `HTTP status: ${error.status}`
+  );
+}
+
+if (Number.isInteger(error?.apiCode)) {
+  logger.error(
+    `API error code: ${error.apiCode}`
+  );
+}
+
+if (typeof error?.kind === "string") {
+  logger.error(
+    `Error category: ${error.kind}`
+  );
+}
 
     // ----------------------------------------
     // Uncertain publication

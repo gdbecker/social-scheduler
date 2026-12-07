@@ -1,6 +1,6 @@
 {
   "name": "social-scheduler",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "A lightweight multi-platform social media publishing engine with shared JSON content queues and modular platform adapters.",
   "type": "module",
   "private": true,
@@ -10,11 +10,15 @@
   "scripts": {
     "post:due": "node --env-file-if-exists=.env scripts/post_due.mjs",
     "post:dry-run": "DRY_RUN=true node --env-file-if-exists=.env scripts/post_due.mjs",
+    "tokens:get": "node --env-file-if-exists=.env scripts/auth/get_threads_token.mjs",
+    "tokens:refresh": "node --env-file-if-exists=.env scripts/auth/refresh_threads_tokens.mjs",
     "test": "node --test",
     "test:foundation": "node --test tests/foundation.test.mjs",
     "test:shared": "node --test tests/shared.test.mjs",
     "test:engine": "node --test tests/engine.test.mjs",
     "test:bluesky": "node --test tests/bluesky.test.mjs",
+    "test:threads": "node --test tests/threads.test.mjs",
+    "test:threads-auth": "node --test tests/threads-auth.test.mjs",
     "check:syntax": "find scripts tests -type f -name '*.mjs' -exec sh -c 'for file do node --check \"$file\" || exit 1; done' sh {} +"
   },
   "dependencies": {

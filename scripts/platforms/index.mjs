@@ -7,6 +7,10 @@ import {
   createBlueskyAdapter,
 } from "./bluesky.mjs";
 
+import {
+  createThreadsAdapter,
+} from "./threads.mjs";
+
 // ==================================================
 // ADAPTER CONTRACT VALIDATION
 // ==================================================
@@ -79,8 +83,7 @@ export function createProductionRegistry() {
   return createAdapterRegistry({
     bluesky: createBlueskyAdapter(),
 
-    // Step 5:
-    // threads: createThreadsAdapter(),
+    threads: createThreadsAdapter(),
 
     // Step 6:
     // mastodon: createMastodonAdapter(),

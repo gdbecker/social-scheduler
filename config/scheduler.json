@@ -35,11 +35,21 @@
   },
   "platforms": {
     "threads": {
-      "enabled": false,
+      "enabled": true,
+      "api_version": "v1.0",
       "max_text_length": 500,
       "max_media_items": 10,
       "supported_media_types": ["image", "video"],
-      "auto_split_text": false
+      "supported_mime_types": [
+        "image/png",
+        "image/jpeg",
+        "video/mp4",
+        "video/quicktime"
+      ],
+      "auto_split_text": false,
+      "media_poll_interval_ms": 5000,
+      "media_poll_timeout_ms": 180000,
+      "repository_branch": "main"
     },
     "bluesky": {
       "enabled": false,
