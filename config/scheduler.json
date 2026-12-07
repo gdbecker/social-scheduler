@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "scheduler": {
+    "timezone": "America/New_York",
+    "max_lateness_minutes": 500,
+    "default_account": "garretts_dev_desk",
+    "request_timeout_ms": 30000,
+    "processing_mode": "sequential",
+    "publishing_windows": [
+      {
+        "name": "morning",
+        "start": "09:17",
+        "end": "10:00"
+      },
+      {
+        "name": "midday",
+        "start": "12:07",
+        "end": "13:00"
+      },
+      {
+        "name": "afternoon",
+        "start": "15:02",
+        "end": "16:00"
+      },
+      {
+        "name": "evening",
+        "start": "18:07",
+        "end": "19:00"
+      }
+    ]
+  },
+  "paths": {
+    "posts": "posts",
+    "media": "media"
+  },
+  "platforms": {
+    "threads": {
+      "enabled": false,
+      "max_text_length": 500,
+      "max_media_items": 10,
+      "supported_media_types": ["image", "video"],
+      "auto_split_text": false
+    },
+    "bluesky": {
+      "enabled": false,
+      "service_url": "https://bsky.social",
+      "max_graphemes": 300,
+      "max_text_bytes": 3000,
+      "max_media_items": 4,
+      "supported_media_types": ["image"],
+      "auto_split_text": true
+    },
+    "mastodon": {
+      "enabled": false,
+      "fallback_max_text_length": 500,
+      "fallback_max_media_items": 4,
+      "discover_instance_limits": true,
+      "default_visibility": "public",
+      "supported_media_types": ["image"],
+      "auto_split_text": true
+    }
+  },
+  "publication": {
+    "save_progress": true,
+    "record_published_segments": true,
+    "retry_uncertain_publications": false,
+    "retry_partial_publications": false,
+    "mark_interrupted_publications_uncertain": true
+  }
+}

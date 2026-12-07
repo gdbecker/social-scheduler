@@ -1,0 +1,71 @@
+[
+  {
+    "id": "example-shared-001",
+    "account": "garretts_dev_desk",
+    "theme": "practical_workflows",
+    "series": "scheduler_examples",
+    "scheduled_at": "2099-01-05T09:15:00-05:00",
+    "posts": [
+      "A good system should make everyday work easier, not introduce another thing to maintain.\n\nThe most useful tools are often the ones that quietly help us do what we were already trying to accomplish."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "example-overrides-001",
+    "account": "garretts_dev_desk",
+    "theme": "thoughtful_technology",
+    "series": "scheduler_examples",
+    "scheduled_at": "2099-01-05T15:00:00-05:00",
+    "posts": [
+      "Technology is most useful when it helps us spend more time doing the things that matter."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued",
+        "scheduled_at": "2099-01-05T15:10:00-05:00"
+      },
+      "mastodon": {
+        "status": "queued",
+        "posts": [
+          "Technology is most useful when it helps us spend more time doing the things that matter.\n\n#Technology #IndieDev #DigitalTools"
+        ],
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "example-bluesky-only-001",
+    "account": "edge_studio",
+    "theme": "curiosity",
+    "series": "scheduler_examples",
+    "scheduled_at": "2099-01-06T09:15:00-05:00",
+    "posts": [
+      "Learning often begins with a better question.",
+      "Instead of asking how quickly we can find an answer, it might be worth asking what we can learn along the way."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "bluesky": {
+        "status": "queued"
+      }
+    }
+  }
+]

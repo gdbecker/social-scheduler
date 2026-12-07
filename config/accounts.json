@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "aliases": {
+    "garrett_dev_desk": "garretts_dev_desk"
+  },
+  "accounts": {
+    "garretts_dev_desk": {
+      "display_name": "Garrett's Dev Desk",
+      "enabled": true,
+      "platforms": {
+        "threads": {
+          "enabled": true,
+          "user_id_env": "THREADS_GARRETTS_DEV_DESK_USER_ID",
+          "access_token_env": "THREADS_GARRETTS_DEV_DESK_ACCESS_TOKEN"
+        },
+        "bluesky": {
+          "enabled": true,
+          "identifier_env": "BLUESKY_GDD_IDENTIFIER",
+          "app_password_env": "BLUESKY_GDD_APP_PASSWORD"
+        },
+        "mastodon": {
+          "enabled": false,
+          "instance_url_env": "MASTODON_GDD_INSTANCE_URL",
+          "access_token_env": "MASTODON_GDD_ACCESS_TOKEN"
+        }
+      }
+    },
+    "edge_studio": {
+      "display_name": "Edge Studio",
+      "enabled": true,
+      "platforms": {
+        "threads": {
+          "enabled": true,
+          "user_id_env": "THREADS_EDGE_STUDIO_USER_ID",
+          "access_token_env": "THREADS_EDGE_STUDIO_ACCESS_TOKEN"
+        },
+        "bluesky": {
+          "enabled": true,
+          "identifier_env": "BLUESKY_EDGE_IDENTIFIER",
+          "app_password_env": "BLUESKY_EDGE_APP_PASSWORD"
+        },
+        "mastodon": {
+          "enabled": false,
+          "instance_url_env": "MASTODON_EDGE_INSTANCE_URL",
+          "access_token_env": "MASTODON_EDGE_ACCESS_TOKEN"
+        }
+      }
+    }
+  }
+}

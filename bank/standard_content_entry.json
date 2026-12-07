@@ -1,0 +1,23 @@
+{
+  "id": "gdd-example-001",
+  "account": "garretts_dev_desk",
+  "theme": "practical_workflows",
+  "series": "gdd_tools",
+  "scheduled_at": "2026-12-08T09:15:00-05:00",
+  "posts": [
+    "Sometimes the hardest part of organizing your work isn't doing the work itself.\n\nIt's figuring out where to begin."
+  ],
+  "media": [],
+  "alt": [],
+  "platforms": {
+    "threads": {
+      "status": "queued"
+    },
+    "bluesky": {
+      "status": "queued"
+    },
+    "mastodon": {
+      "status": "queued"
+    }
+  }
+}
