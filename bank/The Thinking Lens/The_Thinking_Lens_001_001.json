@@ -1,0 +1,28 @@
+[
+  {
+    "id": "thinking-lens-changing-perspectives-05",
+    "account": "garretts_dev_desk",
+    "theme": "small_actions_create_clarity",
+    "series": "thinking_lens_changing_perspectives",
+    "scheduled_at": "2027-10-02T09:15:00-04:00",
+    "posts": [
+      "One small action can sometimes teach you more than another hour spent predicting every possible outcome.\n\nYou might ask someone a question, test an idea, gather one missing detail, or try a reversible first step. Each action can give you something real to work with instead of another hypothetical scenario.\n\nThe Thinking Lens helps you explore questions like these when your thinking feels stuck: https://thethinkinglens.garrettsdevdesk.com"
+    ],
+    "media": [],
+    "alt": [],
+    "status": "queued"
+  },
+  {
+    "id": "thinking-lens-changing-perspectives-06",
+    "account": "garretts_dev_desk",
+    "theme": "finding_clarity_through_perspective",
+    "series": "thinking_lens_changing_perspectives",
+    "scheduled_at": "2027-10-02T15:30:00-04:00",
+    "posts": [
+      "You may already know enough to take the next step. Sometimes you've just been looking at the problem from the same angle for too long.\n\nA change in perspective can help you recognize what matters, what remains uncertain, and what deserves your attention next. You don't always need a perfect answer before making progress.\n\nWhen you're stuck thinking through something, what helps you see it differently?"
+    ],
+    "media": [],
+    "alt": [],
+    "status": "queued"
+  }
+]

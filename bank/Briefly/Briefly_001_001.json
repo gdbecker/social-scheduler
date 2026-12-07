@@ -1,0 +1,28 @@
+[
+  {
+    "id": "briefly-clear-updates-05",
+    "account": "garretts_dev_desk",
+    "theme": "executive_briefs",
+    "series": "briefly_clear_updates",
+    "scheduled_at": "2026-11-20T09:15:00-05:00",
+    "posts": [
+      "Not every detail from your meeting notes deserves a place in the final update.\n\nKeep the information that explains a decision, highlights a risk, provides useful context, or helps someone take action. The rest can stay in your working notes.\n\nBuild a more focused brief with Briefly: https://briefly.garrettsdevdesk.com"
+    ],
+    "media": [],
+    "alt": [],
+    "status": "queued"
+  },
+  {
+    "id": "briefly-clear-updates-06",
+    "account": "garretts_dev_desk",
+    "theme": "workplace_productivity",
+    "series": "briefly_clear_updates",
+    "scheduled_at": "2026-11-20T15:30:00-05:00",
+    "posts": [
+      "A messy first draft is perfectly fine. Sometimes the best starting point is a pile of notes that barely resembles a finished document.\n\nGet everything down, sort through what matters, and shape it into something your reader can use.\n\nThat's why I built Briefly.\n\nhttps://briefly.garrettsdevdesk.com"
+    ],
+    "media": [],
+    "alt": [],
+    "status": "queued"
+  }
+]

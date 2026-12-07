@@ -47,7 +47,9 @@
       "max_graphemes": 300,
       "max_text_bytes": 3000,
       "max_media_items": 4,
+      "max_image_bytes": 2000000,
       "supported_media_types": ["image"],
+      "supported_mime_types": ["image/png", "image/jpeg", "image/webp"],
       "auto_split_text": true
     },
     "mastodon": {

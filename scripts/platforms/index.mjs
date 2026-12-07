@@ -3,6 +3,10 @@ import {
   SUPPORTED_PLATFORMS,
 } from "../shared/config.mjs";
 
+import {
+  createBlueskyAdapter,
+} from "./bluesky.mjs";
+
 // ==================================================
 // ADAPTER CONTRACT VALIDATION
 // ==================================================
@@ -72,14 +76,15 @@ export function createAdapterRegistry(
 // ==================================================
 
 export function createProductionRegistry() {
-  // Real adapters will be added during
-  // the following development milestones.
-  //
-  // Step 4: Bluesky
-  // Step 5: Threads
-  // Step 6: Mastodon
+  return createAdapterRegistry({
+    bluesky: createBlueskyAdapter(),
 
-  return createAdapterRegistry({});
+    // Step 5:
+    // threads: createThreadsAdapter(),
+
+    // Step 6:
+    // mastodon: createMastodonAdapter(),
+  });
 }
 
 // ==================================================

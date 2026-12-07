@@ -1,0 +1,28 @@
+[
+  {
+    "id": "budget-snapshot-hoa-clarity-05",
+    "account": "garretts_dev_desk",
+    "theme": "hoa_reserve_planning",
+    "series": "budget_snapshot_hoa_clarity",
+    "scheduled_at": "2027-01-23T09:15:00-05:00",
+    "posts": [
+      "Reserve contributions can feel like an abstract budget expense until homeowners understand what they're preparing for.\n\nPavement repairs, roofing, fencing, painting, and equipment replacement all have future costs. Connecting reserve contributions to those responsibilities helps explain why planning matters.\n\nExplore Budget Snapshot: https://budgetsnapshot.garrettsdevdesk.com"
+    ],
+    "media": [],
+    "alt": [],
+    "status": "queued"
+  },
+  {
+    "id": "budget-snapshot-hoa-clarity-06",
+    "account": "garretts_dev_desk",
+    "theme": "community_financial_communication",
+    "series": "budget_snapshot_hoa_clarity",
+    "scheduled_at": "2027-01-23T15:30:00-05:00",
+    "posts": [
+      "A good HOA budget presentation gives homeowners a doorway into the numbers.\n\nExplain what changed, what their money supports, and what the association is preparing for. Then make the detailed budget available for anyone who wants to explore further.\n\nThat's the kind of communication I want Budget Snapshot to support: https://budgetsnapshot.garrettsdevdesk.com"
+    ],
+    "media": [],
+    "alt": [],
+    "status": "queued"
+  }
+]

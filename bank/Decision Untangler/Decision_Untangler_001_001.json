@@ -1,0 +1,28 @@
+[
+  {
+    "id": "decision-untangler-hidden-tradeoffs-05",
+    "account": "garretts_dev_desk",
+    "theme": "emotional_cost_of_choices",
+    "series": "decision_untangler_hidden_tradeoffs",
+    "scheduled_at": "2027-05-29T09:15:00-04:00",
+    "posts": [
+      "A good decision can still come with a sense of loss.\n\nYou might be excited about a new opportunity while feeling sad about leaving something familiar. You might choose stability while wondering what could have happened if you'd taken a bigger risk.\n\nThose feelings don't automatically mean you made the wrong choice. Sometimes they simply reflect that both possibilities mattered to you."
+    ],
+    "media": [],
+    "alt": [],
+    "status": "queued"
+  },
+  {
+    "id": "decision-untangler-hidden-tradeoffs-06",
+    "account": "garretts_dev_desk",
+    "theme": "understanding_difficult_choices",
+    "series": "decision_untangler_hidden_tradeoffs",
+    "scheduled_at": "2027-05-29T15:30:00-04:00",
+    "posts": [
+      "When you're stuck between two reasonable options, try changing the question.\n\nInstead of asking which option is better, ask what you're actually choosing between. You may discover that the real tension involves values, priorities, or things you care about more deeply than you first realized.\n\nHave you ever struggled with a decision because both options offered something you genuinely wanted?"
+    ],
+    "media": [],
+    "alt": [],
+    "status": "queued"
+  }
+]

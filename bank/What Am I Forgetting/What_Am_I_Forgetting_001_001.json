@@ -1,0 +1,28 @@
+[
+  {
+    "id": "waf-forgotten-exceptions-05",
+    "account": "garretts_dev_desk",
+    "theme": "keeping_checklists_simple_and_relevant",
+    "series": "waf_forgotten_exceptions",
+    "scheduled_at": "2027-12-04T09:15:00-05:00",
+    "posts": [
+      "A useful checklist doesn't need to contain every possession you own.\n\nFor everyday routines, the most valuable reminders may be the things that are different today. The extra bag, the appointment paperwork, or the item you promised someone you'd bring.\n\nThat's the idea behind What Am I Forgetting?, a simple tool for thinking through what you might overlook: https://whatamiforgetting.garrettsdevdesk.com"
+    ],
+    "media": [],
+    "alt": [],
+    "status": "queued"
+  },
+  {
+    "id": "waf-forgotten-exceptions-06",
+    "account": "garretts_dev_desk",
+    "theme": "appreciating_simple_predeparture_checks",
+    "series": "waf_forgotten_exceptions",
+    "scheduled_at": "2027-12-04T15:30:00-05:00",
+    "posts": [
+      "Sometimes thirty quiet seconds before leaving can save you twenty minutes of turning around later.\n\nYou remember the important appointment, pack your bag, and get out the door on time. Then you realize the water bottle, lunch, or paperwork is still sitting exactly where you left it.\n\nWhat's the one thing you seem to forget most often when you're heading out? I'm curious whether everyone has their own version of the forgotten water bottle."
+    ],
+    "media": [],
+    "alt": [],
+    "status": "queued"
+  }
+]

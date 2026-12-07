@@ -1,0 +1,28 @@
+[
+  {
+    "id": "notice-writer-calm-violation-notices-05",
+    "account": "garretts_dev_desk",
+    "theme": "consistent_hoa_communication",
+    "series": "notice_writer_calm_violation_notices",
+    "scheduled_at": "2027-07-31T09:15:00-04:00",
+    "posts": [
+      "Residents experience an HOA one message at a time.\n\nA violation notice, a reminder, and a follow-up all contribute to how people perceive the association. Consistent language built around facts, expectations, actions, and dates can help make those communications feel more predictable and fair.\n\nNotice Writer helps volunteers prepare clear community messages: https://noticewriter.garrettsdevdesk.com"
+    ],
+    "media": [],
+    "alt": [],
+    "status": "queued"
+  },
+  {
+    "id": "notice-writer-calm-violation-notices-06",
+    "account": "garretts_dev_desk",
+    "theme": "respectful_community_enforcement",
+    "series": "notice_writer_calm_violation_notices",
+    "scheduled_at": "2027-07-31T15:30:00-04:00",
+    "posts": [
+      "A good violation notice doesn't need to prove who's in charge.\n\nIts purpose is to communicate a documented concern, explain what needs to happen, and provide a clear path toward resolution. When the message stays calm and specific, residents can focus on the issue rather than the tone of the letter.\n\nFor those who help manage HOAs or neighborhood associations, what's the hardest part of writing an effective violation notice?"
+    ],
+    "media": [],
+    "alt": [],
+    "status": "queued"
+  }
+]

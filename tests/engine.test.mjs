@@ -271,13 +271,28 @@ async function execute(
 // ADAPTER REGISTRY TESTS
 // ==================================================
 
-test("Production registry contains no live adapters yet", () => {
+test("Production registry contains the Bluesky adapter", () => {
   const registry =
     createProductionRegistry();
 
   assert.equal(
     registry.size,
-    0
+    1
+  );
+
+  assert.equal(
+    registry.has("bluesky"),
+    true
+  );
+
+  assert.equal(
+    registry.has("threads"),
+    false
+  );
+
+  assert.equal(
+    registry.has("mastodon"),
+    false
   );
 });
 

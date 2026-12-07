@@ -1,0 +1,28 @@
+[
+  {
+    "id": "community-minutes-not-a-transcript-05",
+    "account": "garretts_dev_desk",
+    "theme": "decisions_and_action_items",
+    "series": "community_minutes_not_a_transcript",
+    "scheduled_at": "2027-03-27T09:15:00-04:00",
+    "posts": [
+      "A decision and an action item serve different purposes in meeting minutes.\n\nThe decision records what the group agreed to. The action item identifies what still needs to happen, who is responsible, and when it's expected.\n\nKeeping those details separate makes follow-up easier for volunteer boards and committees.\n\nTry organizing your next meeting with Community Minutes: https://communityminutes.garrettsdevdesk.com"
+    ],
+    "media": [],
+    "alt": [],
+    "status": "queued"
+  },
+  {
+    "id": "community-minutes-not-a-transcript-06",
+    "account": "garretts_dev_desk",
+    "theme": "long_term_meeting_records",
+    "series": "community_minutes_not_a_transcript",
+    "scheduled_at": "2027-03-27T15:30:00-04:00",
+    "posts": [
+      "Write meeting minutes for someone who might read them six months from now.\n\nBy then, the conversation will have faded from memory. The record should still explain the important decisions, assigned responsibilities, and unfinished business without requiring someone to reconstruct the entire meeting.\n\nWhat's the most frustrating thing you've encountered when trying to understand old meeting minutes?"
+    ],
+    "media": [],
+    "alt": [],
+    "status": "queued"
+  }
+]

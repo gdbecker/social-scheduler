@@ -1,0 +1,28 @@
+[
+  {
+    "id": "home-systems-record-05",
+    "account": "garretts_dev_desk",
+    "theme": "preparing_home_maintenance_information_before_repairs_are_needed",
+    "series": "home_systems_record_home_organization",
+    "scheduled_at": "2028-11-25T09:15:00-05:00",
+    "posts": [
+      "A little home organization now can mean less scrambling when something goes wrong later.\n\nKnowing where to find equipment details, repair history, and important contacts won't prevent every problem. But it can make the next step easier to figure out.\n\nThe Home Systems Record includes 12 printable worksheets to help organize those details: https://garrettsdevdesk.etsy.com/listing/4596839999/home-maintenance-binder-printable-pdf"
+    ],
+    "media": [],
+    "alt": [],
+    "status": "queued"
+  },
+  {
+    "id": "home-systems-record-06",
+    "account": "garretts_dev_desk",
+    "theme": "discussing_the_home_information_people_wish_they_had_organized",
+    "series": "home_systems_record_home_organization",
+    "scheduled_at": "2028-11-25T15:30:00-05:00",
+    "posts": [
+      "Most of us don't think much about our home's equipment records until something stops working.\n\nThen we're looking for model numbers, manuals, warranties, and the name of the person who fixed it last time. Keeping a simple reference can make those situations less frustrating, especially when several people share responsibility for a home.\n\nHomeowners, what's one piece of information you've had to hunt down during an unexpected repair?"
+    ],
+    "media": [],
+    "alt": [],
+    "status": "queued"
+  }
+]

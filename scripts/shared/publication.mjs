@@ -1,4 +1,3 @@
-
 import {
   isPlatformEnabled,
   getCredentials,
@@ -38,6 +37,10 @@ import {
   getAdapter,
 } from "../platforms/index.mjs";
 
+import {
+  validateBlueskyMedia,
+} from "../platforms/bluesky.mjs";
+
 // ==================================================
 // OFFLINE CONTENT PREPARATION
 // ==================================================
@@ -65,6 +68,11 @@ export function createOfflinePreview(
       break;
 
     case "bluesky":
+      validateBlueskyMedia(
+        post.media,
+        config
+      );
+
       limits = {
         maxLength:
           settings.max_graphemes,
