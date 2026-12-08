@@ -1,6 +1,6 @@
 {
   "name": "social-scheduler",
-  "version": "0.8.0",
+  "version": "1.0.0",
   "description": "A lightweight multi-platform social media publishing engine with shared JSON content queues and modular platform adapters.",
   "type": "module",
   "private": true,

@@ -1,0 +1,377 @@
+# Social Scheduler — Operations Guide
+
+## 1. Overview
+
+This guide describes the routine operation of Social Scheduler,
+including content preparation, publishing, maintenance, and recovery.
+
+## 2. Normal Content Preparation
+
+Start from the latest repository state.
+
+```bash
+cd ~/GitHub/social-scheduler
+
+nvm use
+
+git pull --ff-only
+```
+
+Create or update the appropriate content JSON file under `posts/`.
+
+Add required media under `media/`.
+
+Validate the intended content:
+
+```bash
+npm run post:dry-run
+npm run queue:audit
+```
+
+Review changes:
+
+```bash
+git status
+git diff
+```
+
+Commit the intended content and media files:
+
+```bash
+git add posts media
+git diff --cached --stat
+
+git commit -m "Queue upcoming social content"
+git push origin main
+```
+
+Avoid editing or pushing queue files while a live publishing
+workflow is actively processing them.
+
+Never overwrite newer publication history with an older local copy.
+
+## 3. Publishing Schedule
+
+Default timezone:
+
+America/New_York
+
+| Suggested Content Time | Publishing Window |
+| --- | --- |
+| 9:15 AM | 9:17–10:00 AM |
+| 12:00 PM | 12:07–1:00 PM |
+| 3:00 PM | 3:02–4:00 PM |
+| 6:00 PM | 6:07–7:00 PM |
+
+The workflow requests multiple executions within each window.
+
+GitHub Actions may delay or omit scheduled executions.
+
+The default maximum lateness is 60 minutes.
+
+A post may remain queued until a permitted execution evaluates it.
+
+## 4. Operational Controls
+
+| Repository Variable | Purpose |
+| --- | --- |
+| SOCIAL_PUBLISHING_ENABLED | Permit live publishing |
+| SOCIAL_SCHEDULE_ENABLED | Permit scheduled publishing |
+| THREADS_TOKEN_REFRESH_ENABLED | Permit Threads token renewal |
+
+### Normal Production
+
+```text
+SOCIAL_PUBLISHING_ENABLED=true
+SOCIAL_SCHEDULE_ENABLED=true
+THREADS_TOKEN_REFRESH_ENABLED=true
+```
+
+### Pause Scheduled Publishing Only
+
+```text
+SOCIAL_PUBLISHING_ENABLED=true
+SOCIAL_SCHEDULE_ENABLED=false
+```
+
+Manual live publishing remains available.
+
+### Pause All Live GitHub Publishing
+
+```text
+SOCIAL_PUBLISHING_ENABLED=false
+SOCIAL_SCHEDULE_ENABLED=false
+```
+
+Manual dry runs remain available.
+
+### Pause Threads Renewal
+
+```text
+THREADS_TOKEN_REFRESH_ENABLED=false
+```
+
+Avoid leaving renewal disabled indefinitely.
+
+Repository variables do not necessarily stop an already running or
+previously queued workflow.
+
+Inspect active runs separately.
+
+These GitHub controls do not govern independently executed local
+publishing commands.
+
+## 5. Manual GitHub Actions Execution
+
+Navigate to:
+
+Actions > Social Scheduler > Run workflow
+
+Available filters:
+
+- Platform.
+- Account.
+- Specific content ID.
+- Dry-run mode.
+- Allow late posts.
+
+Use `main` as the workflow branch.
+
+For controlled testing, select one platform, one account, and
+one specific content ID.
+
+Manual live runs bypass the normal publishing windows but still
+require due content and applicable enablement settings.
+
+The late-post override is separate and should remain disabled
+unless intentionally recovering overdue content.
+
+## 6. Local Commands
+
+### Full Dry Run
+
+```bash
+npm run post:dry-run
+```
+
+### Platform-Specific Preview
+
+```bash
+TARGET_PLATFORM=mastodon npm run post:dry-run
+```
+
+### Account-Specific Preview
+
+```bash
+TARGET_ACCOUNT=garretts_dev_desk npm run post:dry-run
+```
+
+### Targeted Preview
+
+```bash
+TARGET_PLATFORM=bluesky \
+TARGET_ACCOUNT=garretts_dev_desk \
+TARGET_POST_ID=example-post-001 \
+npm run post:dry-run
+```
+
+Dry-run mode does not publish, upload media, or modify queue files.
+
+### Controlled Local Live Publication
+
+Only use this when explicitly intending to publish real content.
+
+```bash
+DRY_RUN=false \
+TARGET_PLATFORM=bluesky \
+TARGET_ACCOUNT=garretts_dev_desk \
+TARGET_POST_ID=example-post-001 \
+GITHUB_EVENT_NAME=workflow_dispatch \
+ALLOW_LATE_POSTS=false \
+npm run post:due
+```
+
+Replace the example ID with a real, eligible content entry.
+
+The platform and account must be enabled and credentials must be valid.
+
+Do not run local live publishing simultaneously with GitHub-hosted
+publishing.
+
+If a local live publication succeeds, its updated queue history must
+be committed and pushed before the automated scheduler resumes.
+
+## 7. Queue Auditing
+
+Run:
+
+```bash
+npm run queue:audit
+```
+
+The audit summarizes publication states by account and platform.
+
+Review:
+
+- Error states.
+- Partial publications.
+- Uncertain publications.
+- Interrupted publishing states.
+- Overdue queued content.
+- Invalid content entries.
+
+A successful audit does not establish that every publication succeeded.
+
+Missed publications can be reviewed separately when deciding whether
+to reschedule content.
+
+## 8. Publication State Management
+
+### Posted
+
+Do not reset a confirmed publication to queued.
+
+### Error
+
+Inspect the error phase and verify whether any remote publication
+occurred before requeuing.
+
+### Missed
+
+Decide whether the content is still relevant.
+
+If intentionally rescheduling, assign an appropriate future timestamp
+and restore the queued state after checking its history.
+
+### Partial
+
+Some publication segments have already succeeded.
+
+Do not automatically repeat the complete entry.
+
+Identify missing segments and create an intentional recovery plan.
+
+### Uncertain
+
+Verify the actual remote platform before attempting another publication.
+
+An uncertain request may have succeeded remotely.
+
+### Publishing
+
+A stale publishing state indicates an interrupted or incomplete
+execution and requires review.
+
+## 9. Threads Token Maintenance
+
+The renewal workflow requests execution every Sunday at
+6:17 AM Eastern Time.
+
+Review its execution history weekly.
+
+Successful renewal should update the appropriate GitHub Secrets.
+
+If renewal fails:
+
+1. Check token validity.
+2. Check configured account identity.
+3. Check the GitHub PAT expiration date.
+4. Verify repository Secrets permissions.
+5. Review sanitized workflow logs.
+6. Regenerate credentials when necessary.
+
+Local `.env` credentials are not synchronized automatically when
+GitHub Secrets are refreshed.
+
+## 10. Automated Testing
+
+Run the full test suite before changing publishing behavior:
+
+```bash
+npm ci
+npm run check:syntax
+npm test
+```
+
+The regression testing workflow also runs on relevant source,
+configuration, dependency, and workflow changes.
+
+Automated tests do not require live publication credentials.
+
+## 11. Routine Maintenance
+
+| Frequency | Task |
+| --- | --- |
+| Before content changes | Pull latest repository state |
+| Before pushing content | Run dry run and audit |
+| Daily during initial deployment | Review publishing outcomes |
+| Weekly | Review queue and token renewal |
+| Monthly | Review unresolved and missed publications |
+| Before PAT expiration | Replace the renewal PAT |
+| After API or dependency changes | Run regression and controlled live tests |
+
+## 12. Emergency Publishing Pause
+
+If duplicate posts, incorrect routing, or missing publication history
+are discovered:
+
+1. Set SOCIAL_PUBLISHING_ENABLED to false.
+2. Set SOCIAL_SCHEDULE_ENABLED to false.
+3. Disable the publishing workflow if additional isolation is needed.
+4. Inspect running and pending executions.
+5. Stop independent local publishing processes.
+6. Reconcile publication history with the actual social accounts.
+
+Cancellation can itself leave an ambiguous publication outcome.
+
+Re-enable publishing only after queue integrity has been restored.
+
+## 13. Failed Publication History Persistence
+
+If a GitHub publication succeeds but the history push fails:
+
+1. Pause live publishing immediately.
+2. Inspect the failed workflow.
+3. Download the recovery artifact if available.
+4. Identify confirmed remote publications.
+5. Pull the latest repository version.
+6. Merge the recovered history into the correct queue entries.
+7. Preserve unrelated content changes.
+8. Run a dry run and queue audit.
+9. Commit the reconciled history.
+10. Resume publishing after verification.
+
+Never assume a failed workflow means nothing was published.
+
+Never force-push an older recovery queue over newer repository data.
+
+Recovery artifacts are best-effort and may be unavailable after
+a runner crash or cancellation.
+
+## 14. Backups
+
+The Git repository provides version history for committed content
+and publication records.
+
+Periodic Git bundles can provide additional backups.
+
+```bash
+git bundle create /path/to/backup/social-scheduler.bundle --all
+```
+
+Ignored environment files, untracked media, and GitHub Secrets are
+not included in Git bundles.
+
+Maintain credential recovery procedures separately.
+
+## 15. Responsible Operation
+
+Social Scheduler is intended to support legitimate, reviewed
+publishing activity.
+
+Maintain a reasonable posting cadence.
+
+Respect platform-specific automation requirements and community rules.
+
+Do not use the scheduler to distribute spam or repeatedly retry
+ambiguous publications.
