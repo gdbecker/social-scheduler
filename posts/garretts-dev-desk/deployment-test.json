@@ -12,7 +12,16 @@
     "alt": [],
     "platforms": {
       "threads": {
-        "status": "queued"
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-12-08T19:49:33.748Z",
+            "id": "18472730614186522"
+          }
+        ],
+        "posted_at": "2026-12-08T19:49:33.750Z",
+        "posted_account": "garretts_dev_desk"
       },
       "bluesky": {
         "status": "queued"
