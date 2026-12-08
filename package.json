@@ -1,6 +1,6 @@
 {
   "name": "social-scheduler",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "A lightweight multi-platform social media publishing engine with shared JSON content queues and modular platform adapters.",
   "type": "module",
   "private": true,
@@ -19,6 +19,7 @@
     "test:bluesky": "node --test tests/bluesky.test.mjs",
     "test:threads": "node --test tests/threads.test.mjs",
     "test:threads-auth": "node --test tests/threads-auth.test.mjs",
+    "test:mastodon": "node --test tests/mastodon.test.mjs",
     "check:syntax": "find scripts tests -type f -name '*.mjs' -exec sh -c 'for file do node --check \"$file\" || exit 1; done' sh {} +"
   },
   "dependencies": {

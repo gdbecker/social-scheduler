@@ -2,7 +2,7 @@
   "schema_version": 1,
   "scheduler": {
     "timezone": "America/New_York",
-    "max_lateness_minutes": 500,
+    "max_lateness_minutes": 1500,
     "default_account": "garretts_dev_desk",
     "request_timeout_ms": 30000,
     "processing_mode": "sequential",
@@ -35,7 +35,7 @@
   },
   "platforms": {
     "threads": {
-      "enabled": true,
+      "enabled": false,
       "api_version": "v1.0",
       "max_text_length": 500,
       "max_media_items": 10,
@@ -66,10 +66,16 @@
       "enabled": false,
       "fallback_max_text_length": 500,
       "fallback_max_media_items": 4,
+      "fallback_characters_reserved_per_url": 23,
+      "fallback_max_image_bytes": 8000000,
+      "fallback_alt_text_limit": 1500,
       "discover_instance_limits": true,
       "default_visibility": "public",
       "supported_media_types": ["image"],
-      "auto_split_text": true
+      "supported_mime_types": ["image/png", "image/jpeg", "image/webp"],
+      "auto_split_text": true,
+      "media_poll_interval_ms": 3000,
+      "media_poll_timeout_ms": 120000
     }
   },
   "publication": {

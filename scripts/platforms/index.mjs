@@ -11,6 +11,10 @@ import {
   createThreadsAdapter,
 } from "./threads.mjs";
 
+import {
+  createMastodonAdapter,
+} from "./mastodon.mjs";
+
 // ==================================================
 // ADAPTER CONTRACT VALIDATION
 // ==================================================
@@ -85,8 +89,7 @@ export function createProductionRegistry() {
 
     threads: createThreadsAdapter(),
 
-    // Step 6:
-    // mastodon: createMastodonAdapter(),
+    mastodon: createMastodonAdapter(),
   });
 }
 

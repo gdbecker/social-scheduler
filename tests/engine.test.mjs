@@ -271,13 +271,13 @@ async function execute(
 // ADAPTER REGISTRY TESTS
 // ==================================================
 
-test("Production registry contains Bluesky and Threads adapters", () => {
+test("Production registry contains all three platform adapters", () => {
   const registry =
     createProductionRegistry();
 
   assert.equal(
     registry.size,
-    2
+    3
   );
 
   assert.equal(
@@ -292,7 +292,7 @@ test("Production registry contains Bluesky and Threads adapters", () => {
 
   assert.equal(
     registry.has("mastodon"),
-    false
+    true
   );
 });
 

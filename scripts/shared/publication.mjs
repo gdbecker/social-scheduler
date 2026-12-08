@@ -45,6 +45,13 @@ import {
   validateThreadsMedia,
 } from "../platforms/threads.mjs";
 
+import {
+  getMastodonFallbackLimits,
+  mastodonCharacterCount,
+  prepareMastodonText,
+  validateMastodonMedia,
+} from "../platforms/mastodon.mjs";
+
 // ==================================================
 // OFFLINE CONTENT PREPARATION
 // ==================================================
@@ -98,18 +105,48 @@ export function createOfflinePreview(
       };
       break;
 
-    case "mastodon":
-      limits = {
-        maxLength:
-          settings.fallback_max_text_length,
+    case "mastodon": {
+      const mastodonLimits =
+        getMastodonFallbackLimits(config);
 
-        countLength:
-          codePointCount,
+      validateMastodonMedia(
+        post.media,
+        config,
+        mastodonLimits
+      );
 
-        autoSplit:
-          settings.auto_split_text,
-      };
-      break;
+      const segments =
+        prepareMastodonText(
+          post,
+          config,
+          mastodonLimits
+        );
+
+      return segments.map(
+        (text, index) => ({
+          index,
+
+          text,
+
+          graphemes:
+            graphemeCount(text),
+
+          bytes:
+            utf8ByteCount(text),
+
+          mastodonCharacters:
+            mastodonCharacterCount(
+              text,
+              mastodonLimits.charactersPerUrl
+            ),
+
+          mediaCount:
+            index === 0
+              ? post.media.length
+              : 0,
+        })
+      );
+    }
 
     default:
       throw new Error(
@@ -376,6 +413,16 @@ export async function processPublication({
           `${segment.mediaCount} attachments`
         );
 
+        if (
+          platform === "mastodon" &&
+          Number.isInteger(segment.mastodonCharacters)
+        ) {
+          logger.info(
+            `Estimated Mastodon character count: ` +
+            `${segment.mastodonCharacters}`
+          );
+        }
+
         logger.info(
           segment.text || "[Media-only post]"
         );
@@ -550,6 +597,7 @@ export async function processPublication({
 
       state.pending_publication = {
         index,
+
         attempted_at: timestamp(),
 
         ...(
@@ -557,6 +605,16 @@ export async function processPublication({
           typeof segment.creationId === "string"
             ? {
                 creation_id: segment.creationId,
+              }
+            : {}
+        ),
+
+        ...(
+          platform === "mastodon" &&
+          typeof segment.idempotencyKey === "string"
+            ? {
+                idempotency_key:
+                  segment.idempotencyKey,
               }
             : {}
         ),

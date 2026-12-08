@@ -1,0 +1,36 @@
+[
+  {
+    "id": "gdd-mastodon-image-test-001",
+    "account": "garretts_dev_desk",
+    "theme": "data_visualization",
+    "series": "power_bi_dashboard_kits",
+    "scheduled_at": "2026-12-08T18:15:21Z",
+    "posts": [
+      "A dashboard can contain all the right numbers and still leave someone wondering what they're supposed to do next.\n\nI've been exploring this through a series of Power BI dashboard kits, focusing on how metrics can work together to tell a more useful story.\n\n#PowerBI #DataVisualization #DataAnalytics"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/power_bi/000a_cover.png",
+        "alt": "Preview of a Garrett's Dev Desk Power BI dashboard kit."
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "mastodon": {
+        "status": "posted",
+        "visibility": "public",
+        "sensitive": false,
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-12-08T18:15:54.536Z",
+            "id": "117752054012442084"
+          }
+        ],
+        "posted_at": "2026-12-08T18:15:54.543Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  }
+]

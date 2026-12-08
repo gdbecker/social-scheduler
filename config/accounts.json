@@ -19,7 +19,7 @@
           "app_password_env": "BLUESKY_GDD_APP_PASSWORD"
         },
         "mastodon": {
-          "enabled": false,
+          "enabled": true,
           "instance_url_env": "MASTODON_GDD_INSTANCE_URL",
           "access_token_env": "MASTODON_GDD_ACCESS_TOKEN"
         }

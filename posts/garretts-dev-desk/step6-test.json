@@ -1,0 +1,30 @@
+[
+  {
+    "id": "gdd-mastodon-introduction-001",
+    "account": "garretts_dev_desk",
+    "theme": "introduction",
+    "series": "building_in_public",
+    "scheduled_at": "2026-12-08T18:12:04Z",
+    "posts": [
+      "Hello Mastodon! I'm Garrett, an independent builder exploring how small, thoughtful tools can make everyday work a little easier.\n\nI work on practical web utilities, data analytics resources, and experiments in simpler digital workflows through Garrett's Dev Desk. Looking forward to meeting other builders and learning from this community.\n\nhttps://garrettsdevdesk.com\n\n#Introduction #IndieDev #BuildInPublic"
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "mastodon": {
+        "status": "posted",
+        "visibility": "public",
+        "sensitive": false,
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-12-08T18:12:41.445Z",
+            "id": "117752041386734924"
+          }
+        ],
+        "posted_at": "2026-12-08T18:12:41.451Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  }
+]
