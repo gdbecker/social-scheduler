@@ -24,7 +24,17 @@
         "posted_account": "garretts_dev_desk"
       },
       "bluesky": {
-        "status": "queued"
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-12-08T19:50:22.411Z",
+            "uri": "at://did:plc:ohrgfh64yex5eld6i65kbl6b/app.bsky.feed.post/3n46mnlw3v42l",
+            "cid": "bafyreic3lv7xdvzt4c7h6ljbdptqtenrtgx5n5kefgonsukdyeq3oxzmdu"
+          }
+        ],
+        "posted_at": "2026-12-08T19:50:22.413Z",
+        "posted_account": "garretts_dev_desk"
       },
       "mastodon": {
         "status": "queued",
