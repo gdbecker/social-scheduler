@@ -37,11 +37,20 @@
         "posted_account": "garretts_dev_desk"
       },
       "mastodon": {
-        "status": "queued",
+        "status": "posted",
         "posts": [
           "I've been gradually consolidating the small automations I use behind the scenes at Garrett's Dev Desk. My latest project brings Threads, Bluesky, and Mastodon into one shared content workflow, without needing three separate content queues.\n\n#IndieDev #Automation #BuildInPublic"
         ],
-        "visibility": "public"
+        "visibility": "public",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-12-08T19:51:08.046Z",
+            "id": "117752428488065295"
+          }
+        ],
+        "posted_at": "2026-12-08T19:51:08.048Z",
+        "posted_account": "garretts_dev_desk"
       }
     }
   }
