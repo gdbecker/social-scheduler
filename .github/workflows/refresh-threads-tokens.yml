@@ -1,0 +1,174 @@
+name: Refresh Threads Tokens
+
+on:
+  # ================================================
+  # WEEKLY TOKEN MAINTENANCE
+  # ================================================
+
+  schedule:
+    - cron: "17 6 * * 0"
+      timezone: "America/New_York"
+
+  # ================================================
+  # MANUAL EXECUTION
+  # ================================================
+
+  workflow_dispatch:
+    inputs:
+      refresh_tokens:
+        description: "Confirm live Threads token renewal"
+        required: true
+        default: false
+        type: boolean
+
+# ==================================================
+# REPOSITORY PERMISSIONS
+# ==================================================
+
+permissions:
+  contents: read
+
+# ==================================================
+# SHARED OPERATIONAL CONCURRENCY
+# ==================================================
+
+concurrency:
+  group: social-scheduler-operations
+  cancel-in-progress: false
+
+# ==================================================
+# TOKEN MAINTENANCE JOB
+# ==================================================
+
+jobs:
+  refresh:
+    name: Renew Threads Access Tokens
+
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (
+        vars.THREADS_TOKEN_REFRESH_ENABLED == 'true' ||
+        github.event_name == 'workflow_dispatch'
+      )
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 15
+
+    env:
+      TZ: America/New_York
+
+      REFRESH_THREADS_TOKENS: ${{ vars.THREADS_TOKEN_REFRESH_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.refresh_tokens == true) && 'true' || 'false' }}
+
+    steps:
+      # ============================================
+      # CHECKOUT CONFIGURATION AND AUTH MODULES
+      # ============================================
+
+      - name: Checkout latest main branch
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+
+      # ============================================
+      # NODE.JS ENVIRONMENT
+      # ============================================
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      # ============================================
+      # EXECUTION INFORMATION
+      # ============================================
+
+      - name: Display renewal context
+        run: |
+          echo "Threads Token Maintenance"
+          echo "========================================"
+          echo "UTC: $(date -u)"
+          echo "Eastern: $(date)"
+          echo "Node.js: $(node --version)"
+          echo "Renewal enabled: $REFRESH_THREADS_TOKENS"
+
+      # ============================================
+      # INSTALL DEPENDENCIES
+      # ============================================
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      # ============================================
+      # VALIDATE AUTHENTICATION MODULES
+      # ============================================
+
+      - name: Validate authentication syntax
+        run: |
+          node --check scripts/auth/get_threads_token.mjs
+
+          node --check scripts/auth/refresh_threads_tokens.mjs
+
+      # ============================================
+      # GITHUB CLI VERIFICATION
+      # ============================================
+
+      - name: Verify GitHub CLI
+        if: env.REFRESH_THREADS_TOKENS == 'true'
+        run: gh --version
+
+      # ============================================
+      # RENEW CONFIGURED THREADS TOKENS
+      # ============================================
+
+      - name: Refresh Threads credentials
+        id: refresh
+
+        env:
+          THREADS_GARRETTS_DEV_DESK_USER_ID: ${{ secrets.THREADS_GARRETTS_DEV_DESK_USER_ID }}
+          THREADS_GARRETTS_DEV_DESK_ACCESS_TOKEN: ${{ secrets.THREADS_GARRETTS_DEV_DESK_ACCESS_TOKEN }}
+
+          THREADS_EDGE_STUDIO_USER_ID: ${{ secrets.THREADS_EDGE_STUDIO_USER_ID }}
+          THREADS_EDGE_STUDIO_ACCESS_TOKEN: ${{ secrets.THREADS_EDGE_STUDIO_ACCESS_TOKEN }}
+
+          THREADS_SECRET_UPDATE_PAT: ${{ secrets.THREADS_SECRET_UPDATE_PAT }}
+
+        run: npm run tokens:refresh
+
+      # ============================================
+      # EXECUTION SUMMARY
+      # ============================================
+
+      - name: Write renewal summary
+        if: ${{ !cancelled() }}
+
+        env:
+          REFRESH_OUTCOME: ${{ steps.refresh.outcome }}
+
+        run: |
+          {
+            echo "## Threads Token Maintenance"
+            echo ""
+            echo "| Setting | Value |"
+            echo "|---|---|"
+            echo "| Live renewal enabled | $REFRESH_THREADS_TOKENS |"
+            echo "| Renewal step | $REFRESH_OUTCOME |"
+            echo "| Finished (UTC) | $(date -u) |"
+            echo "| Finished (Eastern) | $(date) |"
+
+            if [ "$REFRESH_THREADS_TOKENS" = "false" ]; then
+              echo ""
+              echo "No credentials were intentionally changed."
+            fi
+
+            if [ "$REFRESH_OUTCOME" = "failure" ]; then
+              echo ""
+              echo "### Renewal requires attention"
+              echo ""
+              echo "Review the sanitized authentication logs."
+            fi
+
+          } >> "$GITHUB_STEP_SUMMARY"

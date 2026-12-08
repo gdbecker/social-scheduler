@@ -1,0 +1,408 @@
+name: Social Scheduler
+
+on:
+  # ================================================
+  # AUTOMATED PUBLISHING SCHEDULE
+  # ================================================
+
+  schedule:
+    # Morning: 9:17 AM through 9:57 AM
+    - cron: "17-57/5 9 * * *"
+      timezone: "America/New_York"
+
+    # Midday: 12:07 PM through 12:57 PM
+    - cron: "7-57/10 12 * * *"
+      timezone: "America/New_York"
+
+    # Afternoon: 3:02 PM through 3:57 PM
+    - cron: "2-57/5 15 * * *"
+      timezone: "America/New_York"
+
+    # Evening: 6:07 PM through 6:57 PM
+    - cron: "7-57/10 18 * * *"
+      timezone: "America/New_York"
+
+  # ================================================
+  # MANUAL EXECUTION
+  # ================================================
+
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: "Target publishing platform"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - threads
+          - bluesky
+          - mastodon
+
+      account:
+        description: "Target publishing account"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - garretts_dev_desk
+          - edge_studio
+
+      post_id:
+        description: "Specific post ID (optional)"
+        required: false
+        default: ""
+        type: string
+
+      dry_run:
+        description: "Preview without publishing"
+        required: true
+        default: true
+        type: boolean
+
+      allow_late_posts:
+        description: "Allow overdue queued posts"
+        required: true
+        default: true
+        type: boolean
+
+# ==================================================
+# REPOSITORY PERMISSIONS
+# ==================================================
+
+permissions:
+  contents: write
+
+# ==================================================
+# CONCURRENCY
+# ==================================================
+
+concurrency:
+  group: social-scheduler-operations
+  cancel-in-progress: false
+
+# ==================================================
+# PUBLISHING JOB
+# ==================================================
+
+jobs:
+  publish:
+    name: Process Social Content Queue
+
+    # Scheduled publishing requires the repository
+    # publishing switch to be enabled.
+    #
+    # Manual dry runs are permitted while disabled.
+
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (
+        vars.SOCIAL_PUBLISHING_ENABLED == 'true' ||
+        (
+          github.event_name == 'workflow_dispatch' &&
+          inputs.dry_run == true
+        )
+      )
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 45
+
+    env:
+      TZ: America/New_York
+
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+
+      TARGET_PLATFORM: ${{ inputs.platform || 'all' }}
+
+      TARGET_ACCOUNT: ${{ inputs.account || 'all' }}
+
+      TARGET_POST_ID: ${{ inputs.post_id || '' }}
+
+      ALLOW_LATE_POSTS: ${{ inputs.allow_late_posts }}
+
+    steps:
+      # ============================================
+      # CHECKOUT CURRENT CONTENT QUEUE
+      # ============================================
+
+      - name: Checkout latest main branch
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: true
+
+      # ============================================
+      # NODE.JS ENVIRONMENT
+      # ============================================
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      # ============================================
+      # EXECUTION INFORMATION
+      # ============================================
+
+      - name: Display execution context
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE_EXPRESSION: ${{ github.event.schedule }}
+        run: |
+          echo "Social Scheduler"
+          echo "========================================"
+          echo "Event: $EVENT_NAME"
+          echo "Schedule: $SCHEDULE_EXPRESSION"
+          echo "UTC: $(date -u)"
+          echo "Eastern: $(date)"
+          echo "Node.js: $(node --version)"
+          echo "npm: $(npm --version)"
+          echo "Dry run: $DRY_RUN"
+          echo "Platform: $TARGET_PLATFORM"
+          echo "Account: $TARGET_ACCOUNT"
+          echo "Allow late posts: $ALLOW_LATE_POSTS"
+
+      # ============================================
+      # EARLY PUBLISHING WINDOW CHECK
+      # ============================================
+
+      - name: Check publishing window
+        id: window
+        run: |
+          node --input-type=module <<'EOF'
+          import fs from "node:fs";
+
+          import {
+            loadConfig
+          } from "./scripts/shared/config.mjs";
+
+          import {
+            isInsidePublishingWindow
+          } from "./scripts/shared/scheduling.mjs";
+
+          const config = loadConfig();
+
+          const manual =
+            process.env.GITHUB_EVENT_NAME ===
+            "workflow_dispatch";
+
+          const allowed =
+            manual ||
+            process.env.DRY_RUN === "true" ||
+            isInsidePublishingWindow(
+              config.scheduler.scheduler
+            );
+
+          console.log(
+            `Publishing window permitted: ${allowed}`
+          );
+
+          fs.appendFileSync(
+            process.env.GITHUB_OUTPUT,
+            `allowed=${allowed}\n`
+          );
+          EOF
+
+      # ============================================
+      # INSTALL DEPENDENCIES
+      # ============================================
+
+      - name: Install locked dependencies
+        if: steps.window.outputs.allowed == 'true'
+        run: npm ci
+
+      # ============================================
+      # SYNTAX VERIFICATION
+      # ============================================
+
+      - name: Validate JavaScript syntax
+        if: steps.window.outputs.allowed == 'true'
+        run: npm run check:syntax
+
+      # ============================================
+      # PIN THREADS MEDIA TO CHECKOUT COMMIT
+      # ============================================
+
+      - name: Resolve repository media reference
+        if: steps.window.outputs.allowed == 'true'
+        run: |
+          SHA="$(git rev-parse HEAD)"
+
+          echo "MEDIA_COMMIT_SHA=$SHA" >> "$GITHUB_ENV"
+
+          echo "Media checkout commit: $SHA"
+
+      # ============================================
+      # FINAL WINDOW CHECK
+      # ============================================
+
+      - name: Recheck publishing window
+        id: final_window
+        if: steps.window.outputs.allowed == 'true'
+        run: |
+          node --input-type=module <<'EOF'
+          import fs from "node:fs";
+
+          import {
+            loadConfig
+          } from "./scripts/shared/config.mjs";
+
+          import {
+            isInsidePublishingWindow
+          } from "./scripts/shared/scheduling.mjs";
+
+          const config = loadConfig();
+
+          const manual =
+            process.env.GITHUB_EVENT_NAME ===
+            "workflow_dispatch";
+
+          const allowed =
+            manual ||
+            process.env.DRY_RUN === "true" ||
+            isInsidePublishingWindow(
+              config.scheduler.scheduler
+            );
+
+          console.log(
+            `Final publishing window permitted: ${allowed}`
+          );
+
+          fs.appendFileSync(
+            process.env.GITHUB_OUTPUT,
+            `allowed=${allowed}\n`
+          );
+          EOF
+
+      # ============================================
+      # EXECUTE SOCIAL SCHEDULER
+      # ============================================
+
+      - name: Process due publications
+        id: publish
+        if: steps.final_window.outputs.allowed == 'true'
+
+        env:
+          # Threads — Garrett's Dev Desk
+          THREADS_GARRETTS_DEV_DESK_USER_ID: ${{ secrets.THREADS_GARRETTS_DEV_DESK_USER_ID }}
+          THREADS_GARRETTS_DEV_DESK_ACCESS_TOKEN: ${{ secrets.THREADS_GARRETTS_DEV_DESK_ACCESS_TOKEN }}
+
+          # Threads — Edge Studio
+          THREADS_EDGE_STUDIO_USER_ID: ${{ secrets.THREADS_EDGE_STUDIO_USER_ID }}
+          THREADS_EDGE_STUDIO_ACCESS_TOKEN: ${{ secrets.THREADS_EDGE_STUDIO_ACCESS_TOKEN }}
+
+          # Bluesky — Garrett's Dev Desk
+          BLUESKY_GDD_IDENTIFIER: ${{ secrets.BLUESKY_GDD_IDENTIFIER }}
+          BLUESKY_GDD_APP_PASSWORD: ${{ secrets.BLUESKY_GDD_APP_PASSWORD }}
+
+          # Bluesky — Edge Studio
+          BLUESKY_EDGE_IDENTIFIER: ${{ secrets.BLUESKY_EDGE_IDENTIFIER }}
+          BLUESKY_EDGE_APP_PASSWORD: ${{ secrets.BLUESKY_EDGE_APP_PASSWORD }}
+
+          # Mastodon — Garrett's Dev Desk
+          MASTODON_GDD_INSTANCE_URL: ${{ secrets.MASTODON_GDD_INSTANCE_URL }}
+          MASTODON_GDD_ACCESS_TOKEN: ${{ secrets.MASTODON_GDD_ACCESS_TOKEN }}
+
+          # Mastodon — Edge Studio
+          MASTODON_EDGE_INSTANCE_URL: ${{ secrets.MASTODON_EDGE_INSTANCE_URL }}
+          MASTODON_EDGE_ACCESS_TOKEN: ${{ secrets.MASTODON_EDGE_ACCESS_TOKEN }}
+
+        run: npm run post:due
+
+      # ============================================
+      # PERSIST PUBLICATION HISTORY
+      # ============================================
+
+      - name: Commit publication history
+        id: persist
+
+        # Preserve successful and failed publication
+        # records even if the scheduler exits nonzero.
+
+        if: >-
+          ${{ !cancelled() &&
+              env.DRY_RUN == 'false' &&
+              (
+                steps.publish.outcome == 'success' ||
+                steps.publish.outcome == 'failure'
+              ) }}
+
+        run: |
+          set -euo pipefail
+
+          git add -- ':(glob)posts/**/*.json'
+
+          if git diff --cached --quiet; then
+            echo "No publication history changes."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git commit -m \
+            "Update social publication history [skip ci]"
+
+          # Never force-push publication history.
+          #
+          # If main changed during publication,
+          # stop and preserve recovery information.
+
+          git push origin HEAD:main
+
+      # ============================================
+      # RECOVERY ARTIFACT
+      # ============================================
+
+      - name: Preserve queue recovery artifact
+        if: >-
+          ${{ !cancelled() &&
+              steps.persist.outcome == 'failure' }}
+
+        uses: actions/upload-artifact@v7
+        with:
+          name: social-scheduler-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: posts/**/*.json
+          retention-days: 7
+          if-no-files-found: warn
+
+      # ============================================
+      # EXECUTION SUMMARY
+      # ============================================
+
+      - name: Write workflow summary
+        if: ${{ !cancelled() }}
+
+        env:
+          PUBLISH_OUTCOME: ${{ steps.publish.outcome }}
+          PERSIST_OUTCOME: ${{ steps.persist.outcome }}
+
+        run: |
+          {
+            echo "## Social Scheduler"
+            echo ""
+            echo "| Setting | Value |"
+            echo "|---|---|"
+            echo "| Dry run | $DRY_RUN |"
+            echo "| Platform | $TARGET_PLATFORM |"
+            echo "| Account | $TARGET_ACCOUNT |"
+            echo "| Publishing step | $PUBLISH_OUTCOME |"
+            echo "| Persistence step | $PERSIST_OUTCOME |"
+            echo "| Finished (UTC) | $(date -u) |"
+            echo "| Finished (Eastern) | $(date) |"
+
+            if [ "$PERSIST_OUTCOME" = "failure" ]; then
+              echo ""
+              echo "### Publication history recovery required"
+              echo ""
+              echo "Pause publishing before retrying."
+              echo "Review the recovery artifact and actual social accounts."
+            fi
+
+          } >> "$GITHUB_STEP_SUMMARY"

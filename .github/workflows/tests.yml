@@ -1,0 +1,149 @@
+name: Social Scheduler Tests
+
+on:
+  push:
+    branches:
+      - main
+
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - "config/**"
+      - "examples/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".nvmrc"
+      - ".github/workflows/**"
+
+  pull_request:
+    branches:
+      - main
+
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - "config/**"
+      - "examples/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".nvmrc"
+      - ".github/workflows/**"
+
+  workflow_dispatch:
+
+# ==================================================
+# READ-ONLY REPOSITORY ACCESS
+# ==================================================
+
+permissions:
+  contents: read
+
+# ==================================================
+# TEST CONCURRENCY
+# ==================================================
+
+concurrency:
+  group: social-scheduler-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+# ==================================================
+# AUTOMATED TEST JOB
+# ==================================================
+
+jobs:
+  test:
+    name: Node.js 24 Regression Tests
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 15
+
+    env:
+      TZ: America/New_York
+      CI: "true"
+      DRY_RUN: "true"
+      REFRESH_THREADS_TOKENS: "false"
+
+    steps:
+      # ============================================
+      # CHECKOUT CODE
+      # ============================================
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # ============================================
+      # NODE.JS ENVIRONMENT
+      # ============================================
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      # ============================================
+      # RUNTIME INFORMATION
+      # ============================================
+
+      - name: Display runtime information
+        run: |
+          echo "Node.js: $(node --version)"
+          echo "npm: $(npm --version)"
+
+      # ============================================
+      # INSTALL DEPENDENCIES
+      # ============================================
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      # ============================================
+      # SYNTAX VALIDATION
+      # ============================================
+
+      - name: Check JavaScript syntax
+        run: npm run check:syntax
+
+      # ============================================
+      # AUTOMATED REGRESSION TESTS
+      # ============================================
+
+      - name: Run complete test suite
+        id: tests
+        run: npm test
+
+      # ============================================
+      # EXECUTION SUMMARY
+      # ============================================
+
+      - name: Write test summary
+        if: ${{ !cancelled() }}
+
+        env:
+          TEST_OUTCOME: ${{ steps.tests.outcome }}
+
+        run: |
+          {
+            echo "## Social Scheduler Regression Tests"
+            echo ""
+            echo "| Setting | Value |"
+            echo "|---|---|"
+            echo "| Node.js | $(node --version) |"
+            echo "| Test outcome | $TEST_OUTCOME |"
+            echo "| Live publication | Disabled |"
+            echo "| Token renewal | Disabled |"
+            echo ""
+            echo "### Test coverage"
+            echo ""
+            echo "- Repository foundation"
+            echo "- Shared utilities"
+            echo "- Central publishing engine"
+            echo "- Bluesky adapter"
+            echo "- Threads adapter"
+            echo "- Threads authentication"
+            echo "- Mastodon adapter"
+
+          } >> "$GITHUB_STEP_SUMMARY"
