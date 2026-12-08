@@ -1,0 +1,1 @@
+[![Social Scheduler Tests](https://github.com/gdbecker/social-scheduler/actions/workflows/tests.yml/badge.svg)](https://github.com/YOUR_USERNAME/social-scheduler/actions/workflows/tests.yml)
