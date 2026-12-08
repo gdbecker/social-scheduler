@@ -1,0 +1,29 @@
+[
+  {
+    "id": "gdd-social-scheduler-deployment-001",
+    "account": "garretts_dev_desk",
+    "theme": "building_in_public",
+    "series": "practical_automation",
+    "scheduled_at": "2026-12-08T19:46:45Z",
+    "posts": [
+      "I've been gradually consolidating the small automations I use behind the scenes at Garrett's Dev Desk. My latest project brings Threads, Bluesky, and Mastodon into one shared content workflow, without needing three separate content queues."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "posts": [
+          "I've been gradually consolidating the small automations I use behind the scenes at Garrett's Dev Desk. My latest project brings Threads, Bluesky, and Mastodon into one shared content workflow, without needing three separate content queues.\n\n#IndieDev #Automation #BuildInPublic"
+        ],
+        "visibility": "public"
+      }
+    }
+  }
+]

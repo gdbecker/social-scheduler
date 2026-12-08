@@ -35,7 +35,7 @@
   },
   "platforms": {
     "threads": {
-      "enabled": false,
+      "enabled": true,
       "api_version": "v1.0",
       "max_text_length": 500,
       "max_media_items": 10,
@@ -52,7 +52,7 @@
       "repository_branch": "main"
     },
     "bluesky": {
-      "enabled": false,
+      "enabled": true,
       "service_url": "https://bsky.social",
       "max_graphemes": 300,
       "max_text_bytes": 3000,
@@ -63,7 +63,7 @@
       "auto_split_text": true
     },
     "mastodon": {
-      "enabled": false,
+      "enabled": true,
       "fallback_max_text_length": 500,
       "fallback_max_media_items": 4,
       "fallback_characters_reserved_per_url": 23,
