@@ -30,12 +30,12 @@
       "enabled": true,
       "platforms": {
         "threads": {
-          "enabled": true,
+          "enabled": false,
           "user_id_env": "THREADS_EDGE_STUDIO_USER_ID",
           "access_token_env": "THREADS_EDGE_STUDIO_ACCESS_TOKEN"
         },
         "bluesky": {
-          "enabled": true,
+          "enabled": false,
           "identifier_env": "BLUESKY_EDGE_IDENTIFIER",
           "app_password_env": "BLUESKY_EDGE_APP_PASSWORD"
         },

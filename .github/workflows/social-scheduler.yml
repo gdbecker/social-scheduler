@@ -98,10 +98,17 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' &&
       (
-        vars.SOCIAL_PUBLISHING_ENABLED == 'true' ||
         (
           github.event_name == 'workflow_dispatch' &&
-          inputs.dry_run == true
+          (
+            inputs.dry_run == true ||
+            vars.SOCIAL_PUBLISHING_ENABLED == 'true'
+          )
+        ) ||
+        (
+          github.event_name == 'schedule' &&
+          vars.SOCIAL_PUBLISHING_ENABLED == 'true' &&
+          vars.SOCIAL_SCHEDULE_ENABLED == 'true'
         )
       )
 

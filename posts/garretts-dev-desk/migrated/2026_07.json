@@ -1,0 +1,702 @@
+[
+  {
+    "id": "overwhelm-2026-07-01-007",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-01T07:36:00-04:00",
+    "posts": [
+      "Field note: Fragmentation quietly becomes mental overhead."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-07-01T12:16:00.753Z",
+            "id": "18107284286513769",
+            "creation_id": "18113030857792961"
+          }
+        ],
+        "posted_at": "2026-07-01T12:16:03.754Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-01-007-bsky",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-01T07:36:00-04:00",
+    "posts": [
+      "Field note: Fragmentation quietly becomes mental overhead."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-07-01T13:39:19.503Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-01-008",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-01T14:07:00-04:00",
+    "posts": [
+      "One thing I appreciate about recent research is how ordinary the frustrations sound. People aren't describing dramatic failures. They're describing little interruptions that happen dozens of times a day. That's often where overwhelm begins."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-07-01T19:22:18.196Z",
+            "id": "18112312391483067",
+            "creation_id": "18113107474792961"
+          }
+        ],
+        "posted_at": "2026-07-01T19:22:21.198Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-01-008-bsky",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-01T14:07:00-04:00",
+    "posts": [
+      "One thing I appreciate about recent research is how ordinary the frustrations sound.",
+      "People aren't describing dramatic failures. They're describing little interruptions that happen dozens of times a day. That's often where overwhelm begins."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-07-01T18:14:25.048Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-01-009",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-01T20:14:00-04:00",
+    "posts": [
+      "The best workflow improvements don't always remove work. Sometimes they simply remove uncertainty. And uncertainty can be surprisingly exhausting."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-07-02T04:17:18.702Z",
+            "id": "18083908517561408",
+            "creation_id": "18113176672792961"
+          }
+        ],
+        "posted_at": "2026-07-02T04:17:21.703Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-01-009-bsky",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-01T20:14:00-04:00",
+    "posts": [
+      "The best workflow improvements don't always remove work.",
+      "Sometimes they simply remove uncertainty. And uncertainty can be surprisingly exhausting."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-07-02T01:34:50.573Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-02-010",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-02T07:49:00-04:00",
+    "posts": [
+      "Field note: Every extra place you have to check asks for a little more attention."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-07-02T13:04:08.070Z",
+            "id": "18067583909443047",
+            "creation_id": "18113248591792961"
+          }
+        ],
+        "posted_at": "2026-07-02T13:04:11.072Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-02-010-bsky",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-02T07:49:00-04:00",
+    "posts": [
+      "Field note: Every extra place you have to check asks for a little more attention."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-07-02T13:20:31.669Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-02-011",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-02T13:32:00-04:00",
+    "posts": [
+      "Many people assume information overload means having too much information. It can also mean having too many places to look. Searching becomes another recurring task instead of a rare one."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-07-02T19:01:51.355Z",
+            "id": "18112087969936901",
+            "creation_id": "18113314609792961"
+          }
+        ],
+        "posted_at": "2026-07-02T19:01:54.358Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-02-011-bsky",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-02T13:32:00-04:00",
+    "posts": [
+      "Many people assume information overload means having too much information.",
+      "It can also mean having too many places to look. Searching becomes another recurring task instead of a rare one."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-07-02T17:59:44.052Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-02-012",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-02T19:22:00-04:00",
+    "posts": [
+      "Something I've come to appreciate: Simple doesn't always mean doing less. Sometimes it means spending less energy deciding, searching, remembering, and switching between tools. That energy matters too."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-07-03T01:13:57.624Z",
+            "id": "18130073521613428",
+            "creation_id": "18113355694792961"
+          }
+        ],
+        "posted_at": "2026-07-03T01:14:00.626Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-02-012-bsky",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-02T19:22:00-04:00",
+    "posts": [
+      "Something I've come to appreciate: Simple doesn't always mean doing less.",
+      "Sometimes it means spending less energy deciding, searching, remembering, and switching between tools. That energy matters too."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-07-03T00:16:44.869Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-03-013",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-03T08:10:00-04:00",
+    "posts": [
+      "Field note: The hidden job behind many jobs is keeping everything organized well enough to keep moving."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-07-03T13:22:15.784Z",
+            "id": "18125597239658776",
+            "creation_id": "18113455348792961"
+          }
+        ],
+        "posted_at": "2026-07-03T13:22:18.787Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-03-013-bsky",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-03T08:10:00-04:00",
+    "posts": [
+      "Field note: The hidden job behind many jobs is keeping everything organized well enough to keep moving."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-07-03T13:04:08.447Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-03-014",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-03T13:06:00-04:00",
+    "posts": [
+      "Teachers often talk about paperwork as though it's separate from teaching. But it isn't separate. It's time, attention, and energy that has to come from somewhere. The same pattern appears in many professions."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-07-03T18:21:58.149Z",
+            "id": "18409113559144545",
+            "creation_id": "18113509240792961"
+          }
+        ],
+        "posted_at": "2026-07-03T18:22:01.151Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-03-014-bsky",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-03T13:06:00-04:00",
+    "posts": [
+      "Teachers often talk about paperwork as though it's separate from teaching.",
+      "But it isn't. It's time, attention, and energy that has to come from somewhere. The same pattern appears in many professions."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-07-03T18:21:51.649Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-03-015",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-03T19:37:00-04:00",
+    "posts": [
+      "I've been thinking about the phrase 'mental load.' A lot of it isn't carrying information. It's carrying unfinished decisions. That's a much quieter kind of weight, but it's still weight."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-07-03T23:39:35.249Z",
+            "id": "17951613639078278",
+            "creation_id": "18113542771792961"
+          }
+        ],
+        "posted_at": "2026-07-03T23:39:38.251Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-03-015-bsky",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-03T19:37:00-04:00",
+    "posts": [
+      "I've been thinking about the phrase 'mental load.'",
+      "A lot of it isn't carrying information. It's carrying unfinished decisions. That's a much quieter kind of weight, but it's still weight."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-07-03T23:39:21.356Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-04-016",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-04T09:04:00-04:00",
+    "posts": [
+      "Field note: Good systems don't just help people work. They help people worry less about the work."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-07-04T13:54:22.236Z",
+            "id": "17959841762964733",
+            "creation_id": "18113661916792961"
+          }
+        ],
+        "posted_at": "2026-07-04T13:54:25.238Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-04-016-bsky",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-04T09:04:00-04:00",
+    "posts": [
+      "Field note: Good systems don't just help people work. They help people worry less about the work."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-07-04T13:54:11.244Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-04-017",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-04T14:23:00-04:00",
+    "posts": [
+      "One thing that stands out across different communities is that people rarely ask for more complexity. They usually hope everyday tasks feel a little lighter. That's a worthwhile goal."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-07-04T18:37:13.133Z",
+            "id": "18107499229954603",
+            "creation_id": "18113710933792961"
+          }
+        ],
+        "posted_at": "2026-07-04T18:37:16.134Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-04-017-bsky",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-04T14:23:00-04:00",
+    "posts": [
+      "One thing that stands out across different communities is that people rarely ask for more complexity.",
+      "They usually hope everyday tasks feel a little lighter. That's a worthwhile goal."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-07-04T18:37:03.814Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-04-018",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-04T20:18:00-04:00",
+    "posts": [
+      "The more I study overwhelm, the less I think it's about motivation. Most people are already trying very hard. Often they just need fewer obstacles between deciding and doing."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-07-05T01:21:01.003Z",
+            "id": "17937994779273151",
+            "creation_id": "18113753590792961"
+          }
+        ],
+        "posted_at": "2026-07-05T01:21:04.003Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-04-018-bsky",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-04T20:18:00-04:00",
+    "posts": [
+      "The more I study overwhelm, the less I think it's about motivation.",
+      "Most people are already trying very hard. Often they just need fewer obstacles between deciding and doing."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-07-05T01:22:22.909Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-05-019",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-05T08:18:00-04:00",
+    "posts": [
+      "Field note: Clarity isn't just helpful. It's restful."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-07-05T12:51:11.435Z",
+            "id": "18116453918492270",
+            "creation_id": "18113845690792961"
+          }
+        ],
+        "posted_at": "2026-07-05T12:51:14.438Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-05-019-bsky",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-05T08:18:00-04:00",
+    "posts": [
+      "Field note: Clarity isn't just helpful. It's restful."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-07-05T12:51:07.627Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-05-020",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-05T13:47:00-04:00",
+    "posts": [
+      "A question I've been carrying this week: If a workflow regularly leaves people wondering what deserves attention first, is the problem really the people? Or is it the workflow? hat feels worth exploring."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-07-05T18:42:16.983Z",
+            "id": "18098249120241348",
+            "creation_id": "18113907727792961"
+          }
+        ],
+        "posted_at": "2026-07-05T18:42:19.986Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-05-020-bsky",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-05T13:47:00-04:00",
+    "posts": [
+      "A question I've been carrying this week:",
+      "If a workflow regularly leaves people wondering what deserves attention first, is the problem really the people? Or is it the workflow? That feels worth exploring."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-07-05T18:42:13.214Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-05-021",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-05T19:41:00-04:00",
+    "posts": [
+      "This week's biggest takeaway: The people describing overwhelm didn't sound like they wanted more productivity. They sounded like they wanted a little more breathing room. I think software should aim for that."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-07-06T01:21:08.504Z",
+            "id": "18110947589477291",
+            "creation_id": "18113951689792961"
+          }
+        ],
+        "posted_at": "2026-07-06T01:21:11.506Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  },
+  {
+    "id": "overwhelm-2026-07-05-021-bsky",
+    "account": "garretts_dev_desk",
+    "theme": "Overwhelm",
+    "series": "Week 2 - Problem Analysis",
+    "scheduled_at": "2026-07-05T19:41:00-04:00",
+    "posts": [
+      "This week's biggest takeaway:",
+      "The people describing overwhelm didn't sound like they wanted more productivity. They sounded like they wanted a little more breathing room. I think software should aim for that."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-07-06T01:20:46.173Z",
+        "posted_account": "garretts_dev_desk"
+      }
+    }
+  }
+]

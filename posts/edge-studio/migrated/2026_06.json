@@ -1,0 +1,520 @@
+[
+  {
+    "id": "edge-studio-2026-06-22-001",
+    "account": "edge_studio",
+    "theme": "Summer Curiosity",
+    "series": "AI as Exploration Partner",
+    "scheduled_at": "2026-06-22T09:04:00-04:00",
+    "posts": [
+      "One thing I've been thinking about lately: People often compare AI to a search engine.\n\nBut some of the most interesting uses feel closer to having an exploration guide.\n\nA search engine helps you find what you're looking for. A guide helps you discover things you didn't know to look for."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-06-23T18:08:39.931Z",
+            "id": "17869893333625454",
+            "creation_id": "18098306540001926"
+          }
+        ],
+        "posted_at": "2026-06-23T18:08:42.933Z",
+        "posted_account": "edge_studio"
+      },
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-06-23T18:08:30.123Z",
+        "posted_account": "edge_studio",
+        "scheduled_at": "2026-06-22T09:01:00-04:00",
+        "posts": [
+          "People often compare AI to a search engine. But some of the most interesting uses feel closer to having an exploration guide. A search engine helps you find what you're looking for. A guide helps you discover things you didn't know to look for."
+        ]
+      }
+    }
+  },
+  {
+    "id": "edge-studio-2026-06-22-002",
+    "account": "edge_studio",
+    "theme": "Better Questions",
+    "series": "Curiosity as a Learning Habit",
+    "scheduled_at": "2026-06-22T13:02:00-04:00",
+    "posts": [
+      "Tiny curiosity exercise: Pick a topic you already enjoy.\n\nThen ask AI: 'What is something surprising about this subject that most beginners never think to ask?'\n\nI've found that one question often leads to a far more interesting conversation than asking for facts. Sometimes the best discoveries begin with a question you didn't know existed."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-06-23T18:08:51.031Z",
+            "id": "17978438427029402",
+            "creation_id": "18098306549001926"
+          }
+        ],
+        "posted_at": "2026-06-23T18:08:54.031Z",
+        "posted_account": "edge_studio"
+      },
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-06-23T18:08:30.444Z",
+        "posted_account": "edge_studio",
+        "posts": [
+          "Tiny curiosity exercise: pick a topic you already enjoy and ask AI, 'What is something surprising about this subject that most beginners never think to ask?'",
+          "I've found that one question often leads to a far more interesting conversation than asking for facts. Sometimes the best discoveries begin with a question you didn't know existed."
+        ]
+      }
+    }
+  },
+  {
+    "id": "edge-studio-2026-06-23-001",
+    "account": "edge_studio",
+    "theme": "Summer Curiosity",
+    "series": "AI as Exploration Partner",
+    "scheduled_at": "2026-06-23T09:14:00-04:00",
+    "posts": [
+      "A small shift I've been experimenting with: Instead of asking AI, 'Teach me this topic,' try asking, 'What are three directions I could explore if I become curious about this subject?'\n\nOne approach delivers information. The other creates a map.\n\nMaps tend to lead to better adventures."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-06-23T18:09:02.485Z",
+            "id": "18089597276571966",
+            "creation_id": "18098306558001926"
+          }
+        ],
+        "posted_at": "2026-06-23T18:09:05.487Z",
+        "posted_account": "edge_studio"
+      },
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-06-23T18:08:30.600Z",
+        "posted_account": "edge_studio",
+        "scheduled_at": "2026-06-23T09:04:00-04:00",
+        "posts": [
+          "A small shift I've been experimenting with: instead of asking AI, 'Teach me this topic,' try asking, 'What are three directions I could explore if I become curious about this subject?'",
+          "One approach delivers information. The other creates a map. Maps tend to lead to better adventures."
+        ]
+      }
+    }
+  },
+  {
+    "id": "edge-studio-2026-06-23-002",
+    "account": "edge_studio",
+    "theme": "Summer Curiosity",
+    "series": "Prompt Lab Notes",
+    "scheduled_at": "2026-06-23T13:06:00-04:00",
+    "posts": [
+      "Prompt lab note: I compared two versions of the same question.\n\nVersion A: 'Explain black holes.'\n\nVersion B: 'What is the strangest thing about black holes, and what question should I investigate next?'\n\nThe second conversation was far more memorable. Sometimes curiosity needs a doorway more than an explanation."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-06-23T18:09:13.830Z",
+            "id": "18113425421302982",
+            "creation_id": "18098306570001926"
+          }
+        ],
+        "posted_at": "2026-06-23T18:09:16.832Z",
+        "posted_account": "edge_studio"
+      },
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-06-23T18:08:30.853Z",
+        "posted_account": "edge_studio",
+        "scheduled_at": "2026-06-23T13:12:00-04:00",
+        "posts": [
+          "Prompt lab note: I compared two versions of the same question.",
+          "Version A: 'Explain black holes.' Version B: 'What is the strangest thing about black holes, and what question should I investigate next?'",
+          "The second conversation was far more memorable. Sometimes curiosity needs a doorway more than an explanation."
+        ]
+      }
+    }
+  },
+  {
+    "id": "edge-studio-2026-06-24-001",
+    "account": "edge_studio",
+    "theme": "Summer Curiosity",
+    "series": "Learning Beyond School",
+    "scheduled_at": "2026-06-24T08:47:00-04:00",
+    "posts": [
+      "One thing summer does especially well is remove the pressure to know where a question is going.\n\nYou can spend twenty minutes wondering why octopuses solve problems, why old cities developed where they did, or why certain games stay popular for years.\n\nCuriosity doesn't always need a destination."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-06-24T15:21:53.181Z",
+            "id": "17991786035796777",
+            "creation_id": "18098441891001926"
+          }
+        ],
+        "posted_at": "2026-06-24T15:21:56.182Z",
+        "posted_account": "edge_studio"
+      },
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-06-24T15:21:36.833Z",
+        "posted_account": "edge_studio",
+        "scheduled_at": "2026-06-24T09:36:00-04:00",
+        "posts": [
+          "One thing summer does especially well is remove the pressure to know where a question is going.",
+          "You can spend twenty minutes wondering why octopuses solve problems, why old cities developed where they did, or why certain games stay popular for years.",
+          "Curiosity doesn't always need a destination."
+        ]
+      }
+    }
+  },
+  {
+    "id": "edge-studio-2026-06-24-002",
+    "account": "edge_studio",
+    "theme": "Student Thinking",
+    "series": "Better Questions",
+    "scheduled_at": "2026-06-24T12:49:00-04:00",
+    "posts": [
+      "A question I've been thinking about: If AI can help us find information faster, what kinds of questions become more valuable?\n\nMy guess: Questions that compare ideas.\n\nQuestions that explore tradeoffs. Questions that begin with 'why' or 'what if.' Those seem harder to outsource."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-06-24T17:29:47.605Z",
+            "id": "18113412550907320",
+            "creation_id": "18098460017001926"
+          }
+        ],
+        "posted_at": "2026-06-24T17:29:50.606Z",
+        "posted_account": "edge_studio"
+      },
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-06-24T17:29:30.137Z",
+        "posted_account": "edge_studio",
+        "scheduled_at": "2026-06-24T13:14:00-04:00",
+        "posts": [
+          "A question I've been thinking about: if AI can help us find information faster, what kinds of questions become more valuable?",
+          "My guess: questions that compare ideas, explore tradeoffs, and begin with 'why' or 'what if.' Those seem harder to outsource."
+        ]
+      }
+    }
+  },
+  {
+    "id": "edge-studio-2026-06-25-001",
+    "account": "edge_studio",
+    "theme": "Summer Curiosity",
+    "series": "Field Notes",
+    "scheduled_at": "2026-06-25T09:02:00-04:00",
+    "posts": [
+      "Small observation from recent research: Many conversations about AI focus on getting answers.\n\nFar fewer focus on deciding which question is worth chasing in the first place. That feels like an underrated skill. Good exploration often starts before the search begins."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-06-25T13:38:40.723Z",
+            "id": "17979292038043924",
+            "creation_id": "18098589347001926"
+          }
+        ],
+        "posted_at": "2026-06-25T13:38:43.726Z",
+        "posted_account": "edge_studio"
+      },
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-06-25T16:07:41.000Z",
+        "posted_account": "edge_studio",
+        "scheduled_at": "2026-06-25T09:46:00-04:00",
+        "posts": [
+          "Small observation from recent research: many conversations about AI focus on getting answers. Far fewer focus on deciding which question is worth chasing in the first place.",
+          "That feels like an underrated skill. Good exploration often starts before the search begins."
+        ]
+      }
+    }
+  },
+  {
+    "id": "edge-studio-2026-06-25-002",
+    "account": "edge_studio",
+    "theme": "Ethical AI Use",
+    "series": "AI as Study Partner",
+    "scheduled_at": "2026-06-25T13:09:00-04:00",
+    "posts": [
+      "One practical use for AI that I don't think gets enough attention: Asking it to challenge your assumptions.\n\n'What might I be overlooking?'\n\n'What would someone disagree with here?'\n\n'What's another way to interpret this?'\n\nExploration becomes much more interesting when the path isn't one-directional."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-06-25T18:23:46.658Z",
+            "id": "17909932215241471",
+            "creation_id": "18098625662001926"
+          }
+        ],
+        "posted_at": "2026-06-25T18:23:49.661Z",
+        "posted_account": "edge_studio"
+      },
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-06-25T18:26:15.240Z",
+        "posted_account": "edge_studio",
+        "scheduled_at": "2026-06-25T13:03:00-04:00",
+        "posts": [
+          "One practical use for AI that doesn't get enough attention: asking it to challenge your assumptions.",
+          "Questions like 'What might I be overlooking?', 'What would someone disagree with here?' and 'What's another way to interpret this?' make exploration much more interesting."
+        ]
+      }
+    }
+  },
+  {
+    "id": "edge-studio-2026-06-26-001",
+    "account": "edge_studio",
+    "theme": "Learning Habits",
+    "series": "Curiosity as a Learning Habit",
+    "scheduled_at": "2026-06-26T09:24:00-04:00",
+    "posts": [
+      "Counterintuitive thing I've learned: The fastest route to an answer is not always the fastest route to understanding.\n\nSometimes taking a detour through questions, examples, and experiments creates learning that actually sticks. Exploration can look inefficient from the outside. That's often where the value is."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-06-26T13:34:55.293Z",
+            "id": "18129222094722293",
+            "creation_id": "18098750447001926"
+          }
+        ],
+        "posted_at": "2026-06-26T13:34:58.295Z",
+        "posted_account": "edge_studio"
+      },
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-06-26T13:34:46.766Z",
+        "posted_account": "edge_studio",
+        "scheduled_at": "2026-06-26T09:06:00-04:00",
+        "posts": [
+          "Counterintuitive thing I've learned: the fastest route to an answer is not always the fastest route to understanding.",
+          "Sometimes taking a detour through questions, examples, and experiments creates learning that actually sticks. Exploration can look inefficient from the outside. That's often where the value is."
+        ]
+      }
+    }
+  },
+  {
+    "id": "edge-studio-2026-06-26-002",
+    "account": "edge_studio",
+    "theme": "Summer Curiosity",
+    "series": "Conversation Starter",
+    "scheduled_at": "2026-06-26T12:54:00-04:00",
+    "posts": [
+      "What's a question you've gone down a rabbit hole researching recently?\n\nNot because you had to. Just because you wanted to understand it better.\n\nThose are often the most interesting learning stories."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-06-26T18:01:43.156Z",
+            "id": "18071030630356711",
+            "creation_id": "18098789237001926"
+          }
+        ],
+        "posted_at": "2026-06-26T18:01:46.158Z",
+        "posted_account": "edge_studio"
+      },
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-06-26T18:01:28.167Z",
+        "posted_account": "edge_studio",
+        "scheduled_at": "2026-06-26T13:01:00-04:00",
+        "posts": [
+          "What's a question you've gone down a rabbit hole researching recently?",
+          "Not because you had to. Just because you wanted to understand it better. Those are often the most interesting learning stories."
+        ]
+      }
+    }
+  },
+  {
+    "id": "edge-studio-2026-06-27-001",
+    "account": "edge_studio",
+    "theme": "Product Field Notes",
+    "series": "Product Field Notes",
+    "scheduled_at": "2026-06-27T08:34:00-04:00",
+    "posts": [
+      "While refining curiosity-focused prompts, I keep removing instructions rather than adding them.\n\nToo much structure can accidentally turn exploration back into homework. Interesting balance. Students need enough guidance to begin but enough freedom to wander."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-06-27T14:03:32.582Z",
+            "id": "18542564155078693",
+            "creation_id": "18098952794001926"
+          }
+        ],
+        "posted_at": "2026-06-27T14:03:35.584Z",
+        "posted_account": "edge_studio"
+      },
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-06-27T14:03:12.772Z",
+        "posted_account": "edge_studio",
+        "scheduled_at": "2026-06-27T09:01:00-04:00",
+        "posts": [
+          "While refining curiosity-focused prompts, I keep removing instructions rather than adding them.",
+          "Too much structure can accidentally turn exploration back into homework. Students need enough guidance to begin, but enough freedom to wander."
+        ]
+      }
+    }
+  },
+  {
+    "id": "edge-studio-2026-06-27-002",
+    "account": "edge_studio",
+    "theme": "Better Questions",
+    "series": "Prompt Lab Notes",
+    "scheduled_at": "2026-06-27T13:03:00-04:00",
+    "posts": [
+      "Try this prompt sometime: 'Act like a museum guide for this topic. Show me the three exhibits I shouldn't miss and let me choose where to go next.'\n\nIt's a surprisingly fun way to learn something new. The conversation feels more like exploring than studying."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-06-27T18:14:56.756Z",
+            "id": "18078326222653771",
+            "creation_id": "18098992895001926"
+          }
+        ],
+        "posted_at": "2026-06-27T18:14:59.758Z",
+        "posted_account": "edge_studio"
+      },
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-06-27T18:14:48.299Z",
+        "posted_account": "edge_studio",
+        "scheduled_at": "2026-06-27T13:18:00-04:00",
+        "posts": [
+          "Try this prompt sometime: 'Act like a museum guide for this topic. Show me the three exhibits I shouldn't miss and let me choose where to go next.'",
+          "It's a surprisingly fun way to learn something new. The conversation feels more like exploring than studying."
+        ]
+      }
+    }
+  },
+  {
+    "id": "edge-studio-2026-06-28-001",
+    "account": "edge_studio",
+    "theme": "Summer Curiosity",
+    "series": "AI as Exploration Partner",
+    "scheduled_at": "2026-06-28T09:06:00-04:00",
+    "posts": [
+      "The AI conversations I remember most are rarely the ones that delivered the best answer.\n\nThey're usually the ones that left me with a better question. That's the part of AI-assisted learning that keeps interesting me."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-06-28T14:10:38.067Z",
+            "id": "18134180164582012",
+            "creation_id": "18099123890001926"
+          }
+        ],
+        "posted_at": "2026-06-28T14:10:41.069Z",
+        "posted_account": "edge_studio"
+      },
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-06-28T14:54:31.994Z",
+        "posted_account": "edge_studio",
+        "scheduled_at": "2026-06-28T09:04:00-04:00",
+        "posts": [
+          "The AI conversations I remember most are rarely the ones that delivered the best answer.",
+          "They're usually the ones that left me with a better question. That's the part of AI-assisted learning that keeps interesting me."
+        ]
+      }
+    }
+  },
+  {
+    "id": "edge-studio-2026-06-28-002",
+    "account": "edge_studio",
+    "theme": "Summer Curiosity",
+    "series": "Preserving Human Learning",
+    "scheduled_at": "2026-06-28T18:46:00-04:00",
+    "posts": [
+      "A thought to end the week: Maybe the goal isn't for AI to become better at answering questions.\n\nMaybe the more interesting goal is helping people become better explorers.\n\nCuriosity still decides where the journey goes."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-06-28T23:45:17.835Z",
+            "id": "18155327761485265",
+            "creation_id": "18099215360001926"
+          }
+        ],
+        "posted_at": "2026-06-28T23:45:20.837Z",
+        "posted_account": "edge_studio"
+      },
+      "bluesky": {
+        "status": "posted",
+        "posted_at": "2026-06-28T23:44:50.106Z",
+        "posted_account": "edge_studio",
+        "scheduled_at": "2026-06-28T19:09:00-04:00",
+        "posts": [
+          "A thought to end the week: maybe the goal isn't for AI to become better at answering questions.",
+          "Maybe the more interesting goal is helping people become better explorers. Curiosity still decides where the journey goes."
+        ]
+      }
+    }
+  }
+]
