@@ -23,7 +23,8 @@
     "check:syntax": "find scripts tests -type f -name '*.mjs' -exec sh -c 'for file do node --check \"$file\" || exit 1; done' sh {} +",
     "migrate:media": "node scripts/migration/merge_media.mjs",
     "migrate:posts": "node scripts/migration/migrate_posts.mjs",
-    "queue:audit": "node scripts/audit_queue.mjs"
+    "queue:audit": "node scripts/audit_queue.mjs",
+    "bank:convert": "node scripts/utilities/convert_bank.mjs"
   },
   "dependencies": {
     "@atproto/api": "^0.15.0"

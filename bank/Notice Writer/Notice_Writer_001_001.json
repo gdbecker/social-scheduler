@@ -10,7 +10,18 @@
     ],
     "media": [],
     "alt": [],
-    "status": "queued"
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
   },
   {
     "id": "notice-writer-calm-violation-notices-06",
@@ -23,6 +34,17 @@
     ],
     "media": [],
     "alt": [],
-    "status": "queued"
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
   }
 ]

@@ -10,7 +10,18 @@
     ],
     "media": [],
     "alt": [],
-    "status": "queued"
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
   },
   {
     "id": "briefly-monday-morning-02",
@@ -23,7 +34,18 @@
     ],
     "media": [],
     "alt": [],
-    "status": "queued"
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
   },
   {
     "id": "briefly-monday-morning-03",
@@ -36,7 +58,18 @@
     ],
     "media": [],
     "alt": [],
-    "status": "queued"
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
   },
   {
     "id": "briefly-monday-morning-04",
@@ -49,7 +82,18 @@
     ],
     "media": [],
     "alt": [],
-    "status": "queued"
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
   },
   {
     "id": "briefly-monday-morning-05",
@@ -62,7 +106,18 @@
     ],
     "media": [],
     "alt": [],
-    "status": "queued"
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
   },
   {
     "id": "briefly-monday-morning-06",
@@ -75,6 +130,17 @@
     ],
     "media": [],
     "alt": [],
-    "status": "queued"
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
   }
 ]

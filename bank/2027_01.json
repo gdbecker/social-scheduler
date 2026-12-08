@@ -16,7 +16,18 @@
       }
     ],
     "alt": [],
-    "status": "queued"
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
   },
   {
     "id": "pbi-bd-pipeline-06",
@@ -29,6 +40,17 @@
     ],
     "media": [],
     "alt": [],
-    "status": "queued"
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
   }
 ]
