@@ -1,0 +1,1547 @@
+[
+  {
+    "id": "briefly-status-updates-20270104-01",
+    "account": "garretts_dev_desk",
+    "theme": "status_updates",
+    "series": "briefly_status_reporting",
+    "scheduled_at": "2027-01-04T09:44:00-05:00",
+    "posts": [
+      "A useful project update tells me three things: what changed, what might affect the plan, and what happens next. The rest depends on who is reading it. Before writing your next update, try answering those three questions in your notes."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-workflow-20270104-02",
+    "account": "garretts_dev_desk",
+    "theme": "briefly_workflow",
+    "series": "briefly_practical_workflows",
+    "scheduled_at": "2027-01-04T13:34:00-05:00",
+    "posts": [
+      "I built Briefly for the moment when you have meeting notes, a few metrics, and a deadline, but no clear way to turn them into an update. Choose a format, organize your notes, and edit the result. It's free to use:\n\nhttps://briefly.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/briefly/briefly_social_preview.png",
+        "alt": "Preview of the Briefly web app for better project and status updates"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-discussion-20270104-03",
+    "account": "garretts_dev_desk",
+    "theme": "discussion",
+    "series": "briefly_community_discussion",
+    "scheduled_at": "2027-01-04T19:35:00-05:00",
+    "posts": [
+      "For project leads and managers: when you receive a weekly status report, what do you look for first? Progress against milestones, emerging risks, decisions that need your attention, or something else?"
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-executive-summaries-20270105-01",
+    "account": "garretts_dev_desk",
+    "theme": "executive_summaries",
+    "series": "briefly_leadership_communication",
+    "scheduled_at": "2027-01-05T09:30:00-05:00",
+    "posts": [
+      "An executive brief doesn't need to contain everything the project team knows. It needs enough context for leadership to understand what matters and why. I find it useful to ask what the reader would need to know if this were their only update all week."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-status-updates-20270105-02",
+    "account": "garretts_dev_desk",
+    "theme": "status_updates",
+    "series": "briefly_status_reporting",
+    "scheduled_at": "2027-01-05T13:43:00-05:00",
+    "posts": [
+      "Instead of writing “testing is underway,” try “testing began Monday; two scenarios remain, and sign-off is expected Thursday.” A small amount of specificity can make a status update much more useful without making it longer."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "gdd-development-20270105-03",
+    "account": "garretts_dev_desk",
+    "theme": "gdd_development",
+    "series": "gdd_independent_development",
+    "scheduled_at": "2027-01-05T19:49:00-05:00",
+    "posts": [
+      "One thing I enjoy about building small web apps is deciding what not to build. A tool that does one familiar task well can fit into someone's existing routine without asking them to adopt an entirely new system. That's the idea behind Garrett's Dev Desk."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-client-communication-20270106-01",
+    "account": "garretts_dev_desk",
+    "theme": "client_communication",
+    "series": "briefly_client_communication",
+    "scheduled_at": "2027-01-06T09:22:00-05:00",
+    "posts": [
+      "After a client meeting, try separating your notes into what was agreed, what remains open, and who is doing what next. Those distinctions can make the follow-up easier to write and give everyone something concrete to refer back to."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-workflow-20270106-02",
+    "account": "garretts_dev_desk",
+    "theme": "briefly_workflow",
+    "series": "briefly_practical_workflows",
+    "scheduled_at": "2027-01-06T13:34:00-05:00",
+    "posts": [
+      "A client recap and a project status update can start with the same notes and end up looking quite different. Briefly gives you separate formats for both, with editable sections so you can make the result your own. Try it free:\n\nhttps://briefly.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/briefly/briefly_social_preview.png",
+        "alt": "Preview of the Briefly web app for better project and status updates"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-discussion-20270106-03",
+    "account": "garretts_dev_desk",
+    "theme": "discussion",
+    "series": "briefly_community_discussion",
+    "scheduled_at": "2027-01-06T19:37:00-05:00",
+    "posts": [
+      "Consultants, how do you handle client follow-ups after meetings? Do you have a recurring recap template, start with your meeting notes, or write a fresh email each time? I'm curious which approach holds up best across different clients."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-project-reporting-20270107-01",
+    "account": "garretts_dev_desk",
+    "theme": "project_reporting",
+    "series": "briefly_status_reporting",
+    "scheduled_at": "2027-01-07T09:46:00-05:00",
+    "posts": [
+      "A project can be on schedule and still have a risk worth mentioning. If a dependency hasn't been confirmed, explain when you need it and what could change if it slips. A useful status report leaves room for uncertainty."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-executive-summaries-20270107-02",
+    "account": "garretts_dev_desk",
+    "theme": "executive_summaries",
+    "series": "briefly_leadership_communication",
+    "scheduled_at": "2027-01-07T13:55:00-05:00",
+    "posts": [
+      "When drafting an executive summary, imagine the reader has two minutes before their next meeting. Can they identify the situation, its significance, and whether they need to act? That is a helpful editing test, even when nobody has imposed a word limit."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "gdd-tools-20270107-03",
+    "account": "garretts_dev_desk",
+    "theme": "gdd_tools",
+    "series": "gdd_tools",
+    "scheduled_at": "2027-01-07T19:49:00-05:00",
+    "posts": [
+      "I built Decision Untangler because some decisions are difficult to think through when all the options and considerations are competing for attention. It shares a philosophy with Briefly: give the information a useful structure while leaving the judgment with the person using it."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-weekly-updates-20270108-01",
+    "account": "garretts_dev_desk",
+    "theme": "weekly_updates",
+    "series": "briefly_weekly_reporting",
+    "scheduled_at": "2027-01-08T09:55:00-05:00",
+    "posts": [
+      "If Friday's update feels like a reconstruction of the entire week, try keeping a running list of changes, decisions and blockers as they happen. When it's time to write, you'll have a much better starting point than your calendar alone."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-workflow-20270108-02",
+    "account": "garretts_dev_desk",
+    "theme": "briefly_workflow",
+    "series": "briefly_practical_workflows",
+    "scheduled_at": "2027-01-08T13:57:00-05:00",
+    "posts": [
+      "For your next Friday update, try Briefly's Weekly Update format. You can organize the information, edit the wording, and copy the finished brief into whatever channel your team already uses. No new team workspace to set up.\n\nhttps://briefly.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/briefly/briefly_social_preview.png",
+        "alt": "Preview of the Briefly web app for better project and status updates"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-discussion-20270108-03",
+    "account": "garretts_dev_desk",
+    "theme": "discussion",
+    "series": "briefly_community_discussion",
+    "scheduled_at": "2027-01-08T19:26:00-05:00",
+    "posts": [
+      "Does your team send weekly updates on Friday or Monday? I can see the appeal of both: Friday closes the loop on the week, while Monday gives people a shared picture of what they're heading into."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-workplace-communication-20270109-01",
+    "account": "garretts_dev_desk",
+    "theme": "workplace_communication",
+    "series": "briefly_workplace_communication",
+    "scheduled_at": "2027-01-09T09:06:00-05:00",
+    "posts": [
+      "A meeting summary records what happened. A follow-up message helps people understand what happens next. Sometimes one document can do both, but distinguishing those purposes makes it easier to decide what belongs in each section."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-features-20270109-02",
+    "account": "garretts_dev_desk",
+    "theme": "briefly_features",
+    "series": "briefly_product_design",
+    "scheduled_at": "2027-01-09T14:30:00-05:00",
+    "posts": [
+      "Briefly isn't an AI writing assistant. It gives your information a structure and lets you edit the result yourself. I wanted the person who understands the work to remain responsible for the wording and context. It's free:\n\nhttps://briefly.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/briefly/briefly_social_preview.png",
+        "alt": "Preview of the Briefly web app for better project and status updates"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "gdd-development-20270109-03",
+    "account": "garretts_dev_desk",
+    "theme": "gdd_development",
+    "series": "gdd_independent_development",
+    "scheduled_at": "2027-01-09T19:08:00-05:00",
+    "posts": [
+      "Building Garrett's Dev Desk has made me appreciate how much of software development is understanding the task before touching the code. A useful interface starts with knowing what someone is trying to accomplish and where their current process gets awkward."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-weekly-updates-20270110-01",
+    "account": "garretts_dev_desk",
+    "theme": "weekly_updates",
+    "series": "briefly_weekly_reporting",
+    "scheduled_at": "2027-01-10T09:14:00-05:00",
+    "posts": [
+      "If you're preparing a recurring update tomorrow, consider keeping the same section headings from week to week. Readers learn where to find the information they need, and you spend less time deciding how to organize each new report."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-discussion-20270110-02",
+    "account": "garretts_dev_desk",
+    "theme": "discussion",
+    "series": "briefly_community_discussion",
+    "scheduled_at": "2027-01-10T14:15:00-05:00",
+    "posts": [
+      "What's the most useful section in a project update that you've received? I'm interested in the small details that make a report worth reading rather than something people skim out of habit."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "gdd-tools-20270110-03",
+    "account": "garretts_dev_desk",
+    "theme": "gdd_tools",
+    "series": "gdd_tools",
+    "scheduled_at": "2027-01-10T19:31:00-05:00",
+    "posts": [
+      "The Thinking Lens and Briefly approach different kinds of work. One encourages looking at a problem from another perspective; the other helps organize information for a reader. I'm interested in building tools that support thinking rather than taking it over."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-decision-briefs-20270111-01",
+    "account": "garretts_dev_desk",
+    "theme": "decision_briefs",
+    "series": "briefly_leadership_communication",
+    "scheduled_at": "2027-01-11T09:05:00-05:00",
+    "posts": [
+      "A decision brief is especially useful when everyone knows the background but nobody is quite sure what is being asked. Try stating the decision in one sentence, then describing the options, trade-offs and recommendation. Make the request easy to find."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-workflow-20270111-02",
+    "account": "garretts_dev_desk",
+    "theme": "briefly_workflow",
+    "series": "briefly_practical_workflows",
+    "scheduled_at": "2027-01-11T14:27:00-05:00",
+    "posts": [
+      "Not sure whether you need a status update, executive brief or decision brief? Start with the reader's question: Where are we? What matters? What should we do? Briefly has a format for each, free to use:\n\nhttps://briefly.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/briefly/briefly_social_preview.png",
+        "alt": "Preview of the Briefly web app for better project and status updates"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-discussion-20270111-03",
+    "account": "garretts_dev_desk",
+    "theme": "discussion",
+    "series": "briefly_community_discussion",
+    "scheduled_at": "2027-01-11T19:47:00-05:00",
+    "posts": [
+      "Managers who receive updates from several teams: would you rather have everyone follow the same reporting structure or let each team choose its own? Where does consistency help, and where does it become restrictive?"
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-project-reporting-20270112-01",
+    "account": "garretts_dev_desk",
+    "theme": "project_reporting",
+    "series": "briefly_status_reporting",
+    "scheduled_at": "2027-01-12T09:45:00-05:00",
+    "posts": [
+      "When a milestone moves, the date is only part of the update. Explain what caused the change, which other work is affected, and whether the team needs help. That gives the reader enough information to respond constructively."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-client-communication-20270112-02",
+    "account": "garretts_dev_desk",
+    "theme": "client_communication",
+    "series": "briefly_client_communication",
+    "scheduled_at": "2027-01-12T13:56:00-05:00",
+    "posts": [
+      "A good client recap can be short and still establish a useful record. Confirm the shared understanding, note any unresolved questions, and distinguish agreed actions from ideas that were simply discussed. Those details matter when people revisit the conversation later."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "gdd-development-20270112-03",
+    "account": "garretts_dev_desk",
+    "theme": "gdd_development",
+    "series": "gdd_independent_development",
+    "scheduled_at": "2027-01-12T19:15:00-05:00",
+    "posts": [
+      "My background in analytics consulting influences the way I build web apps. A dashboard and a written brief both need thoughtful information design. In either case, the goal is to help someone understand the situation without making them reconstruct it from the source material."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-executive-summaries-20270113-01",
+    "account": "garretts_dev_desk",
+    "theme": "executive_summaries",
+    "series": "briefly_leadership_communication",
+    "scheduled_at": "2027-01-13T09:47:00-05:00",
+    "posts": [
+      "If an executive brief contains a recommendation, explain the reason behind it. “Approve the revised timeline” is easier to evaluate when the reader also knows what the revision protects and what alternatives were considered."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-workflow-20270113-02",
+    "account": "garretts_dev_desk",
+    "theme": "briefly_workflow",
+    "series": "briefly_practical_workflows",
+    "scheduled_at": "2027-01-13T14:10:00-05:00",
+    "posts": [
+      "If your leadership update begins as a collection of project notes, Briefly's Executive Brief format offers a structured place to start. Edit the result, check the details, and take it into your usual reporting workflow.\n\nhttps://briefly.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/briefly/briefly_social_preview.png",
+        "alt": "Preview of the Briefly web app for better project and status updates"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-discussion-20270113-03",
+    "account": "garretts_dev_desk",
+    "theme": "discussion",
+    "series": "briefly_community_discussion",
+    "scheduled_at": "2027-01-13T19:57:00-05:00",
+    "posts": [
+      "What makes an executive summary genuinely useful to you? Is it brevity, a clear recommendation, the right context, or knowing exactly which decisions need your involvement?"
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-status-updates-20270114-01",
+    "account": "garretts_dev_desk",
+    "theme": "status_updates",
+    "series": "briefly_status_reporting",
+    "scheduled_at": "2027-01-14T09:04:00-05:00",
+    "posts": [
+      "A status report should make changes visible. If a risk appeared last week and is resolved this week, say so. Otherwise a reader following the project over time may be left wondering whether the issue is still outstanding."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-features-20270114-02",
+    "account": "garretts_dev_desk",
+    "theme": "briefly_features",
+    "series": "briefly_product_design",
+    "scheduled_at": "2027-01-14T13:30:00-05:00",
+    "posts": [
+      "One reason I included editable output in Briefly is that the first organized version of a document is rarely the final one. You can refine individual sections before copying, downloading or printing the brief.\n\nhttps://briefly.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/briefly/briefly_social_preview.png",
+        "alt": "Preview of the Briefly web app for better project and status updates"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "gdd-tools-20270114-03",
+    "account": "garretts_dev_desk",
+    "theme": "gdd_tools",
+    "series": "gdd_tools",
+    "scheduled_at": "2027-01-14T19:57:00-05:00",
+    "posts": [
+      "Community Minutes grew out of the need to keep useful meeting records without requiring a complicated system. I like the idea that a small committee or volunteer group can have a purpose-built tool even if it doesn't have a software budget."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-weekly-updates-20270115-01",
+    "account": "garretts_dev_desk",
+    "theme": "weekly_updates",
+    "series": "briefly_weekly_reporting",
+    "scheduled_at": "2027-01-15T09:31:00-05:00",
+    "posts": [
+      "Try writing your weekly update with next week's reader in mind as well as today's. A clear record of decisions, open questions and upcoming work makes it easier to understand why plans changed when you look back later."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-discussion-20270115-02",
+    "account": "garretts_dev_desk",
+    "theme": "discussion",
+    "series": "briefly_community_discussion",
+    "scheduled_at": "2027-01-15T13:42:00-05:00",
+    "posts": [
+      "Do you keep past weekly reports somewhere searchable, or do they mostly live in email and chat history? I'm curious how teams balance the usefulness of a historical record with the effort of maintaining one."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-workflow-20270115-03",
+    "account": "garretts_dev_desk",
+    "theme": "briefly_workflow",
+    "series": "briefly_practical_workflows",
+    "scheduled_at": "2027-01-15T19:42:00-05:00",
+    "posts": [
+      "If you regularly prepare similar updates, Briefly supports saving and reopening briefs in your browser. You can also export saved work as a JSON backup. It is a free tool for recurring communication tasks, not another subscription.\n\nhttps://briefly.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/briefly/briefly_social_preview.png",
+        "alt": "Preview of the Briefly web app for better project and status updates"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-handoffs-20270116-01",
+    "account": "garretts_dev_desk",
+    "theme": "handoffs",
+    "series": "briefly_workplace_communication",
+    "scheduled_at": "2027-01-16T09:58:00-05:00",
+    "posts": [
+      "A handoff should tell the next person more than what has been completed. Include what's still open, where to find the relevant materials, and which decisions shouldn't be revisited without new information. Think about what you would want to know on your first day."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-features-20270116-02",
+    "account": "garretts_dev_desk",
+    "theme": "briefly_features",
+    "series": "briefly_product_design",
+    "scheduled_at": "2027-01-16T13:37:00-05:00",
+    "posts": [
+      "Briefly includes a Handoff Document format alongside its project and executive updates. If you're handing work to a colleague, it's a free way to give your notes a starting structure before checking and sharing them.\n\nhttps://briefly.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/briefly/briefly_social_preview.png",
+        "alt": "Preview of the Briefly web app for better project and status updates"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "gdd-development-20270116-03",
+    "account": "garretts_dev_desk",
+    "theme": "gdd_development",
+    "series": "gdd_independent_development",
+    "scheduled_at": "2027-01-16T19:51:00-05:00",
+    "posts": [
+      "A design principle I'm trying to carry across Garrett's Dev Desk is portability. If someone creates something useful in one of my apps, they should be able to take it into a document, email or other tool they already rely on."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-workplace-communication-20270117-01",
+    "account": "garretts_dev_desk",
+    "theme": "workplace_communication",
+    "series": "briefly_workplace_communication",
+    "scheduled_at": "2027-01-17T09:50:00-05:00",
+    "posts": [
+      "A useful editing exercise: read your update as someone who wasn't in the meeting. Are there unexplained acronyms, assumptions or references to earlier conversations? A little added context can prevent a surprising amount of back-and-forth."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-discussion-20270117-02",
+    "account": "garretts_dev_desk",
+    "theme": "discussion",
+    "series": "briefly_community_discussion",
+    "scheduled_at": "2027-01-17T13:42:00-05:00",
+    "posts": [
+      "For anyone who manages projects across several departments, what's harder about writing updates: collecting accurate information or deciding how much context each audience needs?"
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "gdd-tools-20270117-03",
+    "account": "garretts_dev_desk",
+    "theme": "gdd_tools",
+    "series": "gdd_tools",
+    "scheduled_at": "2027-01-17T19:33:00-05:00",
+    "posts": [
+      "I built What Am I Forgetting? around a familiar feeling: getting ready for something and wondering whether an important detail has slipped through the cracks. Small, focused tools are an interesting way to help with those everyday moments without creating more administrative work."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-project-reporting-20270118-01",
+    "account": "garretts_dev_desk",
+    "theme": "project_reporting",
+    "series": "briefly_status_reporting",
+    "scheduled_at": "2027-01-18T09:24:00-05:00",
+    "posts": [
+      "When reporting a project risk, try distinguishing what you know from what you expect. “The supplier hasn't confirmed delivery” is a fact. “We may need to move installation” is a possible consequence. Keeping those separate helps readers assess the situation."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-workflow-20270118-02",
+    "account": "garretts_dev_desk",
+    "theme": "briefly_workflow",
+    "series": "briefly_practical_workflows",
+    "scheduled_at": "2027-01-18T14:30:00-05:00",
+    "posts": [
+      "A project summary can be useful at a milestone, during a handoff, or when someone new joins the work. Briefly provides a Project Summary format that you can adapt to the situation. It's free, and no account is required:\n\nhttps://briefly.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/briefly/briefly_social_preview.png",
+        "alt": "Preview of the Briefly web app for better project and status updates"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-discussion-20270118-03",
+    "account": "garretts_dev_desk",
+    "theme": "discussion",
+    "series": "briefly_community_discussion",
+    "scheduled_at": "2027-01-18T19:28:00-05:00",
+    "posts": [
+      "How do you report project risks without making every update sound alarming? I'd love to hear how people communicate uncertainty while keeping leadership informed about what actually needs attention."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-executive-summaries-20270119-01",
+    "account": "garretts_dev_desk",
+    "theme": "executive_summaries",
+    "series": "briefly_leadership_communication",
+    "scheduled_at": "2027-01-19T09:41:00-05:00",
+    "posts": [
+      "When including metrics in an executive brief, add the comparison that makes them meaningful. A number on its own may be accurate but difficult to interpret. How does it compare with the target, last period, or the original plan?"
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-features-20270119-02",
+    "account": "garretts_dev_desk",
+    "theme": "briefly_features",
+    "series": "briefly_product_design",
+    "scheduled_at": "2027-01-19T14:26:00-05:00",
+    "posts": [
+      "I added a readiness indicator to Briefly as a prompt to review your work before sharing it. It can support that final check, but it cannot know whether the facts are right or whether your reader has enough context. That part remains yours."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "gdd-development-20270119-03",
+    "account": "garretts_dev_desk",
+    "theme": "gdd_development",
+    "series": "gdd_independent_development",
+    "scheduled_at": "2027-01-19T19:01:00-05:00",
+    "posts": [
+      "Working on independent apps has reminded me that technical simplicity and user simplicity aren't always the same thing. Sometimes extra care in the implementation is what allows someone to open a tool and immediately understand what to do."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-client-communication-20270120-01",
+    "account": "garretts_dev_desk",
+    "theme": "client_communication",
+    "series": "briefly_client_communication",
+    "scheduled_at": "2027-01-20T09:33:00-05:00",
+    "posts": [
+      "A client update is a good place to clarify dependencies without assigning blame. Explain what information or approval is needed, when it's needed, and how it affects the work. That gives everyone a shared problem to solve."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-workflow-20270120-02",
+    "account": "garretts_dev_desk",
+    "theme": "briefly_workflow",
+    "series": "briefly_practical_workflows",
+    "scheduled_at": "2027-01-20T13:43:00-05:00",
+    "posts": [
+      "Preparing a client recap from rough meeting notes? Briefly has a dedicated format for that. Organize the important details, adjust the wording to fit the relationship, and copy the finished version into your email.\n\nhttps://briefly.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/briefly/briefly_social_preview.png",
+        "alt": "Preview of the Briefly web app for better project and status updates"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "gdd-tools-20270120-03",
+    "account": "garretts_dev_desk",
+    "theme": "gdd_tools",
+    "series": "gdd_tools",
+    "scheduled_at": "2027-01-20T19:54:00-05:00",
+    "posts": [
+      "Budget Snapshot and Briefly reflect two sides of the same interest for me: making information easier to understand. Sometimes that information is financial; sometimes it's a collection of project notes. In both cases, useful structure matters more than adding another layer of complexity."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-weekly-updates-20270121-01",
+    "account": "garretts_dev_desk",
+    "theme": "weekly_updates",
+    "series": "briefly_weekly_reporting",
+    "scheduled_at": "2027-01-21T09:44:00-05:00",
+    "posts": [
+      "Before sending a recurring status update, check whether any action still lacks an owner or a date. You don't need to manufacture certainty where it doesn't exist. If ownership is unresolved, identifying that gap is itself a useful part of the report."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-discussion-20270121-02",
+    "account": "garretts_dev_desk",
+    "theme": "discussion",
+    "series": "briefly_community_discussion",
+    "scheduled_at": "2027-01-21T14:05:00-05:00",
+    "posts": [
+      "For people who write weekly status reports: do you reuse last week's document, maintain a blank template, or start from a running set of notes? What has made your routine easier to sustain?"
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-workflow-20270121-03",
+    "account": "garretts_dev_desk",
+    "theme": "briefly_workflow",
+    "series": "briefly_practical_workflows",
+    "scheduled_at": "2027-01-21T19:06:00-05:00",
+    "posts": [
+      "If you're looking for a repeatable starting point for weekly reporting, Briefly is free to keep in your bookmarks. Choose the format that fits the update and take the finished document wherever it needs to go.\n\nhttps://briefly.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/briefly/briefly_social_preview.png",
+        "alt": "Preview of the Briefly web app for better project and status updates"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-workplace-communication-20270122-01",
+    "account": "garretts_dev_desk",
+    "theme": "workplace_communication",
+    "series": "briefly_workplace_communication",
+    "scheduled_at": "2027-01-22T09:58:00-05:00",
+    "posts": [
+      "A long update can sometimes be made clearer simply by moving the most important information higher up. Before cutting details, ask whether the reader can find the main point without working through the entire chronology."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-features-20270122-02",
+    "account": "garretts_dev_desk",
+    "theme": "briefly_features",
+    "series": "briefly_product_design",
+    "scheduled_at": "2027-01-22T14:26:00-05:00",
+    "posts": [
+      "Briefly keeps the content you're working on in your browser rather than requiring you to upload your notes to a hosted workspace. That was an intentional design choice. As always, use workplace tools in accordance with your organization's data policies.\n\nhttps://briefly.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/briefly/briefly_social_preview.png",
+        "alt": "Preview of the Briefly web app for better project and status updates"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "gdd-development-20270122-03",
+    "account": "garretts_dev_desk",
+    "theme": "gdd_development",
+    "series": "gdd_independent_development",
+    "scheduled_at": "2027-01-22T19:02:00-05:00",
+    "posts": [
+      "I want Garrett's Dev Desk to be a collection of useful tools people return to when a particular need comes up. Not every app needs to become a daily habit. Sometimes being worth bookmarking is a perfectly good goal for a product."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-learning-20270123-01",
+    "account": "garretts_dev_desk",
+    "theme": "briefly_learning",
+    "series": "briefly_learning",
+    "scheduled_at": "2027-01-23T09:36:00-05:00",
+    "posts": [
+      "The Learn section of Briefly is meant to be useful even if you prefer writing updates in your own documents. It covers organizing scattered notes, preparing status updates, and choosing between different brief formats. Explore it free:\n\nhttps://briefly.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/briefly/briefly_social_preview.png",
+        "alt": "Preview of the Briefly web app for better project and status updates"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-workplace-communication-20270123-02",
+    "account": "garretts_dev_desk",
+    "theme": "workplace_communication",
+    "series": "briefly_workplace_communication",
+    "scheduled_at": "2027-01-23T14:00:00-05:00",
+    "posts": [
+      "One question worth asking before sending a brief: what do I want the reader to understand or do afterward? The answer might be as simple as staying informed. Being clear about the purpose helps you decide what belongs in the message."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "gdd-development-20270123-03",
+    "account": "garretts_dev_desk",
+    "theme": "gdd_development",
+    "series": "gdd_independent_development",
+    "scheduled_at": "2027-01-23T19:34:00-05:00",
+    "posts": [
+      "As an independent developer, I'm experimenting with making my apps free and supporting them through website traffic and eventually advertising. My priority is keeping the tools useful enough that people want to return to them, without making ads the center of the experience."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-workflow-20270124-01",
+    "account": "garretts_dev_desk",
+    "theme": "briefly_workflow",
+    "series": "briefly_practical_workflows",
+    "scheduled_at": "2027-01-24T09:59:00-05:00",
+    "posts": [
+      "If you're heading into another week of project updates, client recaps or leadership summaries, I built Briefly as a free starting point for those recurring tasks. Give your notes some structure, review the result, and share it your way.\n\nhttps://briefly.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/briefly/briefly_social_preview.png",
+        "alt": "Preview of the Briefly web app for better project and status updates"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "briefly-discussion-20270124-02",
+    "account": "garretts_dev_desk",
+    "theme": "discussion",
+    "series": "briefly_community_discussion",
+    "scheduled_at": "2027-01-24T14:28:00-05:00",
+    "posts": [
+      "If you've tried Briefly, I'd love to know which kind of brief you'd return to most often. If you haven't, what recurring workplace document do you wish were easier to put together? Feedback is welcome:\n\nhttps://briefly.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/briefly/briefly_social_preview.png",
+        "alt": "Preview of the Briefly web app for better project and status updates"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "id": "gdd-development-20270124-03",
+    "account": "garretts_dev_desk",
+    "theme": "gdd_development",
+    "series": "gdd_independent_development",
+    "scheduled_at": "2027-01-24T19:43:00-05:00",
+    "posts": [
+      "The more I work on Garrett's Dev Desk, the more interested I become in the ordinary tasks that sit between bigger systems. A clear update, a meeting record, a difficult decision. There's plenty of room to make those moments a little easier."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued"
+      }
+    }
+  }
+]
