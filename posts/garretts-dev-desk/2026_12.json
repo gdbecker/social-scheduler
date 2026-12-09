@@ -754,7 +754,23 @@
         "posted_account": "garretts_dev_desk"
       },
       "bluesky": {
-        "status": "queued"
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-12-09T11:43:26.492Z",
+            "uri": "at://did:plc:ohrgfh64yex5eld6i65kbl6b/app.bsky.feed.post/3n4abvsvx3c25",
+            "cid": "bafyreigxkzavczkwoy5jlnoichjti7igj7ekgifg4bc7r56idcj2i4ngvy"
+          },
+          {
+            "index": 1,
+            "posted_at": "2026-12-09T11:43:26.738Z",
+            "uri": "at://did:plc:ohrgfh64yex5eld6i65kbl6b/app.bsky.feed.post/3n4abvt5bue2q",
+            "cid": "bafyreibgdp5stpvcyy4rxkr3kbllxjkcrfs5m4aaos7ekubryrvamer2l4"
+          }
+        ],
+        "posted_at": "2026-12-09T11:43:26.739Z",
+        "posted_account": "garretts_dev_desk"
       }
     }
   },
