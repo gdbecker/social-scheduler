@@ -793,10 +793,41 @@
     "alt": [],
     "platforms": {
       "threads": {
-        "status": "queued"
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-12-09T19:20:34.504Z",
+            "id": "18119011745117922"
+          }
+        ],
+        "posted_at": "2026-12-09T19:20:34.505Z",
+        "posted_account": "garretts_dev_desk"
       },
       "bluesky": {
-        "status": "queued"
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-12-09T19:20:21.623Z",
+            "uri": "at://did:plc:ohrgfh64yex5eld6i65kbl6b/app.bsky.feed.post/3n4b3gtzhpz2r",
+            "cid": "bafyreihyi5lqz2flziqysiiacwic4ed2e5q3ulseoyc2og4qoumtq2l5mq"
+          },
+          {
+            "index": 1,
+            "posted_at": "2026-12-09T19:20:21.685Z",
+            "uri": "at://did:plc:ohrgfh64yex5eld6i65kbl6b/app.bsky.feed.post/3n4b3gu3k4z2r",
+            "cid": "bafyreihbcdrpiu65iatio62pkqxf4xbxsawovyx5dxtvvct5agefxad5zq"
+          },
+          {
+            "index": 2,
+            "posted_at": "2026-12-09T19:20:21.760Z",
+            "uri": "at://did:plc:ohrgfh64yex5eld6i65kbl6b/app.bsky.feed.post/3n4b3gu5nbk2t",
+            "cid": "bafyreidrp6hooyuwb4un7wadhkefhvlpni3vgixh5kbyzyw3iwzoifpzfq"
+          }
+        ],
+        "posted_at": "2026-12-09T19:20:21.761Z",
+        "posted_account": "garretts_dev_desk"
       }
     }
   },
