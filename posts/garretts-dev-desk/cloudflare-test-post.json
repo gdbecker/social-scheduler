@@ -1,0 +1,22 @@
+[
+  {
+    "id": "gdd-cloudflare-launch-001",
+    "account": "garretts_dev_desk",
+    "theme": "building_in_public",
+    "series": "practical_automation",
+    "scheduled_at": "2026-12-11T09:15:00-05:00",
+    "posts": [
+      "One thing I've enjoyed about building my own tools is discovering how much unnecessary work can be removed by connecting the right systems together.\n\nSometimes the best improvement isn't another feature. It's a process you no longer have to think about."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      }
+    }
+  }
+]
