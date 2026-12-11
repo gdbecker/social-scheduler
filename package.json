@@ -30,7 +30,9 @@
     "cloudflare:tail": "wrangler tail --config cloudflare/scheduler-trigger/wrangler.jsonc",
     "analytics:export": "node --env-file-if-exists=.env scripts/analytics/export_insights.mjs",
     "test:analytics": "node --test tests/analytics.test.mjs",
-    "test:analytics-threads": "node --test tests/analytics-threads.test.mjs"
+    "test:analytics-threads": "node --test tests/analytics-threads.test.mjs",
+    "test:analytics-bluesky": "node --test tests/analytics-bluesky.test.mjs",
+    "test:analytics-mastodon": "node --test tests/analytics-mastodon.test.mjs"
   },
   "dependencies": {
     "@atproto/api": "^0.15.0"

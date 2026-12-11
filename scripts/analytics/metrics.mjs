@@ -362,7 +362,9 @@ export function normalizeCollectionStatus(
 // BUILD A COMPLETE ANALYTICS ROW
 // ==================================================
 
-export function normalizeCollectionError(error) {
+export function normalizeCollectionError(
+  error
+) {
   if (!error) {
     return null;
   }
@@ -372,6 +374,7 @@ export function normalizeCollectionError(error) {
     "authentication_failed",
     "permission_denied",
     "publication_unavailable",
+    "publication_identity_mismatch",
     "invalid_parameter",
     "request_timeout",
     "server_error",
@@ -389,16 +392,18 @@ export function normalizeCollectionError(error) {
     const categories =
       error.split(";");
 
-    const valid = categories.every(
-      (category) => {
-        const base = category.replace(
-          /^(metadata_|insights_)/,
-          ""
-        );
+    const valid =
+      categories.every(
+        (category) => {
+          const base =
+            category.replace(
+              /^(metadata_|insights_|source_)/,
+              ""
+            );
 
-        return allowed.has(base);
-      }
-    );
+          return allowed.has(base);
+        }
+      );
 
     if (valid) {
       return error;

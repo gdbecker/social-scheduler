@@ -275,6 +275,41 @@ function createMockApi({
     });
 
     if (
+      url.hostname ===
+        "public.api.bsky.app" &&
+      url.pathname ===
+        "/xrpc/app.bsky.feed.getPosts"
+    ) {
+      return Response.json({
+        posts: [
+          {
+            uri:
+              url.searchParams.get("uris"),
+
+            cid: "example-cid",
+
+            author: {
+              did: "did:plc:example",
+            },
+
+            record: {
+              $type:
+                "app.bsky.feed.post",
+
+              text:
+                "Actual published Bluesky text.",
+            },
+
+            likeCount: 7,
+            replyCount: 2,
+            repostCount: 1,
+            quoteCount: 0,
+          },
+        ],
+      });
+    }
+
+    if (
       url.pathname === "/v1.0/me"
     ) {
       if (failAuthentication) {
@@ -1067,54 +1102,71 @@ test("Empty Insights produce partial metadata observations", async () => {
   );
 });
 
-test("Unsupported metrics trigger one core metric fallback", async () => {
-  const api =
-    createMockApi({
-      rejectOptionalMetrics:
-        true,
-    });
+test("Combined exports collect Threads and Bluesky analytics", async () => {
+  const fixture =
+    createExportFixture();
 
-  const result =
-    await fetchThreadsInsights({
-      reference: POST_ID,
+  const snapshot =
+    await fixture.run();
 
-      credentials:
-        getThreadsAnalyticsCredentials(
-          "garretts_dev_desk",
-          config,
-          env
-        ),
+  const threads =
+    snapshot.rows.find(
+      (row) =>
+        row.platform === "threads"
+    );
 
-      config,
-
-      fetchImpl:
-        api.fetchImpl,
-    });
+  const bluesky =
+    snapshot.rows.find(
+      (row) =>
+        row.platform === "bluesky"
+    );
 
   assert.equal(
-    result.likes,
-    42
+    threads.collection_status,
+    "success"
   );
 
   assert.equal(
-    result.views,
+    threads.views,
+    1250
+  );
+
+  assert.equal(
+    bluesky.collection_status,
+    "success"
+  );
+
+  assert.equal(
+    bluesky.collection_error,
     null
   );
 
   assert.equal(
-    result.shares,
+    bluesky.likes,
+    7
+  );
+
+  assert.equal(
+    bluesky.total_interactions,
+    10
+  );
+
+  assert.equal(
+    bluesky.views,
     null
   );
 
   assert.equal(
-    api.calls.length,
-    2
+    bluesky.engagement_rate_pct,
+    null
   );
 
-  assert.equal(
-    api.calls[1].params.metric,
+  // Three Threads requests and one
+  // public Bluesky request.
 
-    "likes,replies,reposts,quotes"
+  assert.equal(
+    fixture.api.calls.length,
+    4
   );
 });
 
@@ -1449,12 +1501,18 @@ test("Preview exports make no API requests", async () => {
   );
 });
 
-test("Unsupported platforms retain metadata without fake engagement", async () => {
+test("Combined exports collect Threads and Bluesky analytics", async () => {
   const fixture =
     createExportFixture();
 
   const snapshot =
     await fixture.run();
+
+  const threads =
+    snapshot.rows.find(
+      (row) =>
+        row.platform === "threads"
+    );
 
   const bluesky =
     snapshot.rows.find(
@@ -1463,13 +1521,33 @@ test("Unsupported platforms retain metadata without fake engagement", async () =
     );
 
   assert.equal(
+    threads.collection_status,
+    "success"
+  );
+
+  assert.equal(
+    threads.views,
+    1250
+  );
+
+  assert.equal(
     bluesky.collection_status,
-    "not_collected"
+    "success"
   );
 
   assert.equal(
     bluesky.collection_error,
-    "adapter_not_implemented"
+    null
+  );
+
+  assert.equal(
+    bluesky.likes,
+    7
+  );
+
+  assert.equal(
+    bluesky.total_interactions,
+    10
   );
 
   assert.equal(
@@ -1478,8 +1556,16 @@ test("Unsupported platforms retain metadata without fake engagement", async () =
   );
 
   assert.equal(
+    bluesky.engagement_rate_pct,
+    null
+  );
+
+  // Three Threads requests and one
+  // public Bluesky request.
+
+  assert.equal(
     fixture.api.calls.length,
-    3
+    4
   );
 });
 

@@ -27,27 +27,33 @@ Modules are located under `scripts/analytics/`.
 
 ## Current Implementation
 
-The analytics component supports live, read-only Threads
-performance collection.
+Social Scheduler supports live, read-only analytics
+collection across Threads, Bluesky, and Mastodon.
 
-The following Threads observations are supported:
+Each analytics adapter retrieves available platform
+metrics and publication metadata using remote
+identifiers stored in the scheduler's publication history.
 
-- Actual published text.
-- Publication permalink.
-- Media attachment count.
-- Views.
-- Likes.
-- Replies.
-- Reposts.
-- Quotes.
-- Shares.
+All platforms use the same normalized CSV schema.
 
-Metrics that are unavailable or unsupported remain null
-in JSON and blank in CSV.
+| Capability | Threads | Bluesky | Mastodon |
+| --- | --- | --- | --- |
+| Views | Where available | Unavailable | Unavailable |
+| Likes or favorites | Yes | Yes | Yes |
+| Replies | Yes | Yes | Yes |
+| Reposts or boosts | Yes | Yes | Yes |
+| Quotes | Yes | Yes | Server-dependent |
+| Shares | Where available | Unavailable | Unavailable |
+| Published text | Yes | Yes | Source endpoint |
+| Publication URL | Yes | Yes | Yes |
+| Media count | Yes | Yes | Yes |
 
-Bluesky and Mastodon currently support offline publication
-history exports. Live engagement collection will be added
-through their respective analytics adapters.
+Unavailable metrics remain null in JSON and blank in CSV.
+
+Successful collection does not require metrics that
+the corresponding platform does not expose.
+
+Offline exports and previews remain available.
 
 ## Usage
 
@@ -384,3 +390,193 @@ npm test
 
 Automated tests use mocked API responses and do not
 require production credentials.
+
+## Bluesky Analytics
+
+### Authentication
+
+Bluesky analytics uses the public Bluesky AppView API.
+
+No access token or application password is required.
+
+Requests are sent to:
+
+https://public.api.bsky.app
+
+The analytics adapter does not use production Bluesky
+publishing credentials.
+
+### Publication Identity
+
+Publications are retrieved using their stored AT URIs.
+
+Returned author DIDs and known historical CIDs are
+validated before assigning engagement metrics.
+
+Publication links use persistent DIDs rather than
+potentially changing account handles.
+
+### Metrics
+
+The following fields are normalized:
+
+- likeCount
+- replyCount
+- repostCount
+- quoteCount
+
+Views and shares are not exposed through the selected
+endpoint and remain unavailable.
+
+The returned post record supplies actual segment text.
+
+Uploaded media is counted independently of external
+link previews.
+
+### Failure Handling
+
+Deleted, restricted, or inaccessible publications
+may not be returned by the public API.
+
+Rate limits stop additional Bluesky requests during
+the current export.
+
+No engagement values are fabricated.
+
+### Usage
+
+```bash
+npm run analytics:export -- \
+  --days=21 \
+  --platform=bluesky
+```
+
+## Mastodon Analytics
+
+### Authentication
+
+Mastodon analytics uses a dedicated local read-only
+access token for each configured account.
+
+Recommended scopes:
+
+- read:accounts
+- read:statuses
+
+Local analytics credentials:
+
+- MASTODON_GDD_ANALYTICS_ACCESS_TOKEN
+- MASTODON_EDGE_ANALYTICS_ACCESS_TOKEN
+
+Existing configured instance URLs are reused.
+
+Analytics credentials do not fall back to publishing
+access tokens.
+
+### Publication Identity
+
+The authenticated account is verified before collecting
+publication data.
+
+Returned status identifiers and account ownership are
+validated against the requested publication.
+
+Mastodon identifiers are local to their home instances.
+
+### Metrics
+
+The following status fields are normalized:
+
+- favourites_count
+- replies_count
+- reblogs_count
+- quotes_count
+
+Quote counts depend on server support.
+
+Views and shares are not available through the selected
+endpoint.
+
+### Published Text
+
+Original plain-text content is requested through the
+status source endpoint.
+
+When source text is unavailable, engagement metrics
+are retained and the observation may be marked partial.
+
+Rendered HTML is not represented as confirmed original
+source text.
+
+The source queue text remains available separately.
+
+### Rate Limits
+
+Rate limits are tracked by instance during an export.
+
+A rate-limited Mastodon instance does not automatically
+block another instance, Threads, or Bluesky.
+
+### Usage
+
+```bash
+npm run analytics:export -- \
+  --days=21 \
+  --platform=mastodon
+```
+
+### Limitations
+
+Federated engagement counts reflect the information
+available to the queried Mastodon instance.
+
+Remote interactions may not be fully synchronized.
+
+Server versions and configuration can affect endpoint
+availability and quote metrics.
+
+## Combined Collection
+
+To collect available analytics for every supported
+platform:
+
+```bash
+npm run analytics:export -- --days=21
+```
+
+To restrict the export to Garrett's Dev Desk:
+
+```bash
+npm run analytics:export -- \
+  --days=21 \
+  --account=garretts_dev_desk
+```
+
+Rows represent individual published segments rather
+than unique content entries.
+
+Group by content ID, account, and platform when
+analyzing multi-segment content.
+
+Do not interpret interaction counts as unique engaged
+users.
+
+View-based engagement rates should only be calculated
+when valid view counts are available.
+
+Repeated exports contain cumulative observations and
+must not be summed without accounting for collection
+time.
+
+## Analytics Regression Tests
+
+```bash
+npm run test:analytics
+npm run test:analytics-threads
+npm run test:analytics-bluesky
+npm run test:analytics-mastodon
+npm test
+```
+
+The analytics test suites use mocked API responses
+and synthetic publication records.

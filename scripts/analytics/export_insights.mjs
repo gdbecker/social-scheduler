@@ -46,6 +46,14 @@ import {
   createThreadsAnalyticsAdapter,
 } from "./platforms/threads.mjs";
 
+import {
+  createBlueskyAnalyticsAdapter,
+} from "./platforms/bluesky.mjs";
+
+import {
+  createMastodonAnalyticsAdapter,
+} from "./platforms/mastodon.mjs";
+
 // ==================================================
 // ANALYTICS CONFIGURATION
 // ==================================================
@@ -224,6 +232,23 @@ export function createObservationCollector({
       "threads",
 
       createThreadsAnalyticsAdapter({
+        env,
+        fetchImpl,
+      }),
+    ],
+
+    [
+      "bluesky",
+
+      createBlueskyAnalyticsAdapter({
+        fetchImpl,
+      }),
+    ],
+
+    [
+      "mastodon",
+
+      createMastodonAnalyticsAdapter({
         env,
         fetchImpl,
       }),
@@ -636,8 +661,9 @@ Examples:
   npm run analytics:export -- --from=2027-01-04 --to=2027-01-24
   npm run analytics:export -- --days=14 --preview
 
-Threads analytics is available in live mode.
-Bluesky and Mastodon currently retain offline metadata.
+Live analytics is available for Threads, Bluesky and Mastodon.
+Bluesky public reads do not require authentication.
+Threads and Mastodon require configured analytics credentials.
 Use --offline to export without API requests.
 Use --preview to inspect the queue without API requests or file writes.
 `);
@@ -805,18 +831,17 @@ async function main() {
   );
 
   console.log("");
-  if (snapshot.collection_mode === "offline") {
+  if (
+    snapshot.collection_mode === "offline"
+  ) {
     console.log(
       "Offline export: no API metrics requested."
     );
+
   } else {
     console.log(
-      "Threads analytics collection enabled."
-    );
-
-    console.log(
-      "Bluesky and Mastodon analytics " +
-      "are not yet implemented."
+      "Live analytics collection enabled for " +
+      "Threads, Bluesky and Mastodon."
     );
 
     const counts =
