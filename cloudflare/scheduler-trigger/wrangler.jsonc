@@ -27,7 +27,7 @@
 
     "SCHEDULER_TIMEZONE": "America/New_York",
 
-    "SCHEDULER_MODE": "disabled"
+    "SCHEDULER_MODE": "live"
   },
 
   "observability": {

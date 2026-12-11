@@ -375,3 +375,64 @@ Respect platform-specific automation requirements and community rules.
 
 Do not use the scheduler to distribute spam or repeatedly retry
 ambiguous publications.
+
+## Cloudflare-Based Scheduling
+
+Scheduled publishing is initiated by a Cloudflare Worker rather
+than GitHub's native publishing cron.
+
+The Worker checks its dispatch schedule every minute using the
+America/New_York timezone.
+
+GitHub Actions still executes all publication tasks.
+
+Manual workflow dispatch remains available.
+
+### Execution Sources
+
+- manual: Human-triggered workflow.
+- cloudflare: Externally scheduled workflow.
+
+Cloudflare-triggered workflows enforce normal publishing windows
+and do not permit overdue publication overrides.
+
+### Worker Modes
+
+The SCHEDULER_MODE configuration supports disabled, preview,
+and live operation.
+
+### Pause Automatic Publishing
+
+Set SOCIAL_SCHEDULE_ENABLED=false in GitHub.
+
+To stop Cloudflare from requesting workflows entirely, change
+SCHEDULER_MODE to disabled in the Wrangler configuration and
+redeploy the Worker.
+
+Existing active workflows require separate review.
+
+### Troubleshooting
+
+If Cloudflare accepts a cron invocation but GitHub does not
+create a workflow, inspect the Worker logs, GitHub PAT permissions,
+token expiration, and workflow configuration.
+
+If GitHub creates a workflow but publishing fails, investigate
+the GitHub Actions execution logs.
+
+If publication history cannot be persisted, pause live publishing
+and reconcile the actual platform results before retrying.
+
+### Maintenance
+
+Keep publishing windows synchronized between:
+
+- config/scheduler.json
+- cloudflare/scheduler-trigger/worker.js
+
+Review Cloudflare dispatch activity periodically.
+
+Renew the GitHub dispatch PAT before expiration.
+
+The separate Threads token renewal workflow continues using
+GitHub's native weekly schedule.
