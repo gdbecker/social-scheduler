@@ -84,3 +84,8 @@ build/
 .wrangler/
 .dev.vars
 .dev.vars.*
+
+# ==================================================
+# Local social media analytics
+# ==================================================
+/analytics/

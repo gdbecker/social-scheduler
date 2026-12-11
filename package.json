@@ -27,7 +27,9 @@
     "bank:convert": "node scripts/utilities/convert_bank.mjs",
     "test:cloudflare": "node --test tests/cloudflare-trigger.test.mjs",
     "cloudflare:deploy": "wrangler deploy --config cloudflare/scheduler-trigger/wrangler.jsonc",
-    "cloudflare:tail": "wrangler tail --config cloudflare/scheduler-trigger/wrangler.jsonc"
+    "cloudflare:tail": "wrangler tail --config cloudflare/scheduler-trigger/wrangler.jsonc",
+    "analytics:export": "node --env-file-if-exists=.env scripts/analytics/export_insights.mjs",
+    "test:analytics": "node --test tests/analytics.test.mjs"
   },
   "dependencies": {
     "@atproto/api": "^0.15.0"
