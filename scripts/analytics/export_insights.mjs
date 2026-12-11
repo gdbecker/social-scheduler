@@ -54,6 +54,12 @@ import {
   createMastodonAnalyticsAdapter,
 } from "./platforms/mastodon.mjs";
 
+import {
+  buildQualityReport,
+  createProgressReporter,
+  printQualityReport,
+} from "./reporting.mjs";
+
 // ==================================================
 // ANALYTICS CONFIGURATION
 // ==================================================
@@ -70,9 +76,19 @@ const DEFAULT_OUTPUT_DIRECTORY =
 export function parseArguments(args = []) {
   const options = {
     platform: "all",
+
     account: "all",
+
+    theme: null,
+
+    series: null,
+
     preview: false,
+
     offline: false,
+
+    quiet: false,
+
     help: false,
   };
 
@@ -146,8 +162,33 @@ export function parseArguments(args = []) {
 
         break;
 
+      case "--theme":
+        if (!value?.trim()) {
+          throw new Error(
+            "--theme requires a value."
+          );
+        }
+
+        options.theme =
+          value.trim();
+
+        break;
+
+      case "--series":
+        if (!value?.trim()) {
+          throw new Error(
+            "--series requires a value."
+          );
+        }
+
+        options.series =
+          value.trim();
+
+        break;
+
       case "--preview":
       case "--offline":
+      case "--quiet":
       case "--help":
         if (value !== undefined) {
           throw new Error(
@@ -182,7 +223,9 @@ function safeFilenamePart(value) {
 
 export function createExportFilename({
   range,
+
   filters,
+
   collectedAt,
 
   uniqueId =
@@ -196,13 +239,35 @@ export function createExportFilename({
       ? "social"
       : filters.platform;
 
-  return [
+  const parts = [
     safeFilenamePart(platform),
 
     safeFilenamePart(
       filters.account
     ),
+  ];
 
+  if (filters.theme) {
+    parts.push(
+      "theme",
+
+      safeFilenamePart(
+        filters.theme
+      ).slice(0, 32)
+    );
+  }
+
+  if (filters.series) {
+    parts.push(
+      "series",
+
+      safeFilenamePart(
+        filters.series
+      ).slice(0, 32)
+    );
+  }
+
+  parts.push(
     range.from,
 
     "to",
@@ -213,10 +278,11 @@ export function createExportFilename({
 
     timestamp,
 
-    safeFilenamePart(uniqueId),
-  ].join("_");
-}
+    safeFilenamePart(uniqueId)
+  );
 
+  return parts.join("_");
+}
 
 // ==================================================
 // PLATFORM OBSERVATION COLLECTION
@@ -324,6 +390,8 @@ export async function buildAnalyticsExport({
     createObservationCollector(),
 
   observationClock,
+
+  onProgress = null,
 } = {}) {
   if (
     !(now instanceof Date) ||
@@ -377,6 +445,12 @@ export async function buildAnalyticsExport({
 
       account:
         options.account ?? "all",
+
+      theme:
+        options.theme ?? null,
+
+      series:
+        options.series ?? null,
     });
 
   const rows = [];
@@ -459,6 +533,22 @@ export async function buildAnalyticsExport({
           observedAt,
       })
     );
+
+    if (typeof onProgress === "function") {
+      onProgress({
+        completed:
+          rows.length,
+
+        total:
+          discovery.publications.length,
+
+        platform:
+          publication.platform,
+
+        status:
+          rows.at(-1).collection_status,
+      });
+    }
   }
 
   const collectionCounts = {
@@ -519,6 +609,9 @@ export async function buildAnalyticsExport({
 
       byAccount,
     },
+
+    quality_report:
+      buildQualityReport(rows),
 
     warnings,
 
@@ -651,6 +744,9 @@ Options:
   --to=YYYY-MM-DD
   --platform=all|threads|bluesky|mastodon
   --account=all|ACCOUNT_ID
+  --theme=THEME
+  --series=SERIES
+  --quiet
   --preview
   --offline
   --help
@@ -660,6 +756,15 @@ Examples:
   npm run analytics:export -- --days=21 --platform=threads
   npm run analytics:export -- --from=2027-01-04 --to=2027-01-24
   npm run analytics:export -- --days=14 --preview
+  npm run analytics:export -- --days=21 --series=home_systems_record
+  npm run analytics:export -- --days=30 --theme=workplace_productivity
+  npm run analytics:export -- --days=21 --quiet
+
+Theme and series filters match queue metadata exactly,
+ignoring capitalization and surrounding whitespace.
+
+Use --quiet to suppress intermediate progress messages.
+The final export summary is still displayed.
 
 Live analytics is available for Threads, Bluesky and Mastodon.
 Bluesky public reads do not require authentication.
@@ -693,6 +798,14 @@ function printSummary(snapshot) {
 
   console.log(
     `Account: ${snapshot.filters.account}`
+  );
+
+  console.log(
+    `Theme: ${snapshot.filters.theme ?? "all"}`
+  );
+
+  console.log(
+    `Series: ${snapshot.filters.series ?? "all"}`
   );
 
   console.log("");
@@ -730,6 +843,9 @@ function printSummary(snapshot) {
 
     warnings:
       snapshot.warnings.length,
+
+    excludedByMetadataFilter:
+      snapshot.summary.excludedByMetadataFilter,
   });
 
   console.log("");
@@ -778,6 +894,14 @@ function printSummary(snapshot) {
       );
     }
   }
+
+  if (
+    snapshot.collection_mode === "live"
+  ) {
+    printQualityReport(
+      snapshot.quality_report
+    );
+  }
 }
 
 // ==================================================
@@ -795,6 +919,21 @@ async function main() {
     return;
   }
 
+  const showProgress =
+    !options.quiet &&
+    !options.preview &&
+    !options.offline;
+
+  if (showProgress) {
+    console.log(
+      "Collecting social media analytics..."
+    );
+
+    console.log(
+      "Publication history will not be modified."
+    );
+  }
+
   const snapshot =
     await buildAnalyticsExport({
       options,
@@ -803,6 +942,13 @@ async function main() {
         options.offline || options.preview
           ? undefined
           : () => new Date(),
+
+      onProgress:
+        showProgress
+          ? createProgressReporter({
+              interval: 10,
+            })
+          : null,
     });
 
   printSummary(snapshot);

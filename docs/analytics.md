@@ -24,6 +24,7 @@ Modules are located under `scripts/analytics/`.
 | csv.mjs | CSV serialization |
 | export_insights.mjs | Export orchestration |
 | platforms/ | Platform-specific analytics adapters |
+| reporting.mjs | Progress reporting and metric completeness analysis |
 
 ## Current Implementation
 
@@ -580,3 +581,222 @@ npm test
 
 The analytics test suites use mocked API responses
 and synthetic publication records.
+
+## Campaign Filters
+
+Analytics exports support optional theme and series
+filters in addition to date, platform, and account filters.
+
+Filters use metadata stored in the original content queue.
+
+Matching is case-insensitive and otherwise exact.
+
+Multiple filters use AND matching.
+
+### Export a Campaign
+
+```bash
+npm run analytics:export -- \
+  --days=21 \
+  --series=home_systems_record
+```
+
+### Export a Content Theme
+
+```bash
+npm run analytics:export -- \
+  --days=30 \
+  --theme=workplace_productivity
+```
+
+### Combined Campaign Filters
+
+```bash
+npm run analytics:export -- \
+  --from=2027-01-04 \
+  --to=2027-01-24 \
+  --account=garretts_dev_desk \
+  --series=home_systems_record
+```
+
+Campaign and theme filters are applied before requesting
+platform analytics.
+
+Filtered export filenames include the selected metadata.
+
+The full filter values remain available in JSON snapshots.
+
+An unmatched filter produces an empty dataset rather than
+an API failure.
+
+## Collection Progress
+
+Live analytics exports display periodic progress messages.
+
+Progress represents completed observation attempts,
+including unsuccessful or partial observations.
+
+It does not represent the percentage of successful
+API requests.
+
+Use quiet mode to suppress intermediate progress:
+
+```bash
+npm run analytics:export -- --days=21 --quiet
+```
+
+Final summaries and warnings remain visible.
+
+Offline exports and previews do not display intermediate
+API collection progress.
+
+## Data Quality Reporting
+
+The JSON snapshot includes a quality_report property
+containing overall, platform-specific, and account-specific
+summaries.
+
+Reporting includes:
+
+- Publication row counts.
+- Unique content entry counts.
+- Root and additional segment counts.
+- Collection status counts.
+- Rows with core interaction totals.
+- Rows with known view counts.
+- Rows with calculated engagement rates.
+- Rows with confirmed publication text.
+- Metric completeness.
+- Expected platform metric coverage.
+
+A confirmed zero is considered an available metric.
+
+Unsupported platform metrics are excluded from the
+expected platform coverage calculation.
+
+Expected metrics for Threads:
+
+- Views.
+- Likes.
+- Replies.
+- Reposts.
+- Quotes.
+- Shares.
+
+Expected metrics for Bluesky:
+
+- Likes.
+- Replies.
+- Reposts.
+- Quotes.
+
+Expected metrics for Mastodon:
+
+- Favorites.
+- Replies.
+- Boosts.
+
+Mastodon quote counts are optional.
+
+Threads expected coverage is a reporting benchmark,
+not a guarantee that every metric will be returned.
+
+A partial observation may still contain sufficient
+information for a particular analytical purpose.
+
+Offline exports intentionally have no collected
+engagement metrics.
+
+## Analytical Grain
+
+A publication row represents one platform post or
+published segment at a particular observation time.
+
+A universal content entry can produce multiple rows.
+
+Use content_id, account, platform, and segment_index
+to distinguish content-level and publication-level
+analysis.
+
+Use platform_post_id and collected_at to distinguish
+repeated observations of the same publication.
+
+For Mastodon, platform identifiers must be interpreted
+in their account and instance context.
+
+Aggregated engagement counts represent interactions,
+not unique engaged individuals.
+
+## Comparing Historical Snapshots
+
+Repeated exports contain cumulative observations.
+
+Only calculate changes between matching publications
+with valid metric values.
+
+Do not sum repeated cumulative observations as if
+they represent independent engagement events.
+
+Consider the age of each publication and the time
+between observations when interpreting results.
+
+## Recommended Campaign Review Workflow
+
+1. Synchronize the local Git repository.
+2. Preview the desired campaign period.
+3. Collect available platform analytics.
+4. Review collection status and metric completeness.
+5. Open the generated CSV.
+6. Analyze the CSV using ChatGPT or another analytical tool.
+7. Preserve the dated JSON snapshot for historical reference.
+8. Apply useful findings to future content preparation.
+
+Reusable ChatGPT analysis prompts are available in:
+
+docs/analytics-prompts.md
+
+## Current Limitations
+
+Analytics discovery is based on the scheduler's stored
+publication history.
+
+Manually published posts absent from the content queue
+are not automatically discovered.
+
+Missing historical identifiers and timestamps may require
+manual reconciliation.
+
+Bluesky and Mastodon do not provide view counts through
+the selected collection endpoints.
+
+Mastodon results depend on the information available
+to the queried instance.
+
+Analytics exports do not measure sales, website
+conversions, or reliable post-level link attribution.
+
+The component does not automatically modify future
+content based on engagement metrics.
+
+## Final Regression Testing
+
+Run every analytics test suite:
+
+```bash
+npm run test:analytics-all
+```
+
+Run three-platform integration tests:
+
+```bash
+npm run test:analytics-integration
+```
+
+Run the complete scheduler test suite:
+
+```bash
+npm test
+```
+
+Integration tests use synthetic publication histories
+and mocked platform API responses.

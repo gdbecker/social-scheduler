@@ -2,9 +2,13 @@
 
 [![Social Scheduler Tests](https://github.com/gdbecker/social-scheduler/actions/workflows/tests.yml/badge.svg)](https://github.com/YOUR_USERNAME/social-scheduler/actions/workflows/tests.yml)
 
-A lightweight, multi-account social media publishing engine for Threads, Bluesky, and Mastodon.
+Social Scheduler is a lightweight, configuration-driven social media publishing and analytics system for Threads, Bluesky, and Mastodon.
 
-Built with Node.js and GitHub Actions, Social Scheduler allows content to be prepared once, organized in a shared JSON queue, and published across multiple social media platforms without maintaining separate scheduling systems.
+Developed as part of Garrett's Dev Desk, it consolidates multi-account content distribution, scheduled publishing, publication history, credential maintenance, and campaign performance collection into one maintainable Node.js project.
+
+Publishing is orchestrated through Cloudflare Workers and GitHub Actions, while read-only analytics can be exported locally as CSV and JSON for content performance analysis.
+
+The project prioritizes practical automation, transparent data structures, and minimal infrastructure requirements.
 
 Developed as part of [Garrett's Dev Desk](https://garrettsdevdesk.com).
 
@@ -313,6 +317,73 @@ An ambiguous publication attempt requires manual verification before retrying.
 The scheduler records publication progress locally, commits queue updates to GitHub, and attempts to preserve recovery artifacts when publication history cannot be pushed.
 
 These safeguards reduce duplicate-publication risks but do not provide an exactly-once delivery guarantee.
+
+## Social Media Analytics
+
+Social Scheduler includes a read-only analytics component
+for Threads, Bluesky, and Mastodon.
+
+The analytics subsystem connects existing publication
+history with available platform engagement metrics.
+
+Exports include:
+
+- Content identifiers and campaign metadata.
+- Actual publication text where available.
+- Publication timestamps and URLs.
+- Scheduling delay and post age.
+- Content characteristics.
+- Likes, replies, reposts, and other supported metrics.
+- Calculated core interaction totals.
+- View-based engagement rates where available.
+- Collection status and data quality summaries.
+
+### Export Analytics
+
+Synchronize publication history:
+
+```bash
+git pull --ff-only
+```
+
+Export the last 21 calendar dates:
+
+```bash
+npm run analytics:export -- --days=21
+```
+
+Export a particular account and campaign:
+
+```bash
+npm run analytics:export -- \
+  --days=21 \
+  --account=garretts_dev_desk \
+  --series=example_campaign
+```
+
+Preview eligible publications:
+
+```bash
+npm run analytics:export -- --days=21 --preview
+```
+
+Export without contacting platform APIs:
+
+```bash
+npm run analytics:export -- --days=21 --offline
+```
+
+Generated CSV and JSON files are stored locally and
+excluded from Git.
+
+### Analytics Documentation
+
+- [Analytics guide](docs/analytics.md)
+- [Campaign analysis prompts](docs/analytics-prompts.md)
+- [Account setup](docs/account-setup.md)
+
+The analytics subsystem does not publish content or
+modify existing publication history.
 
 ## Security and Privacy
 

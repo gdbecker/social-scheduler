@@ -191,6 +191,10 @@ export function normalizeAnalyticsFilters({
   platform = "all",
 
   account = "all",
+
+  theme = null,
+
+  series = null,
 }) {
   if (
     platform !== "all" &&
@@ -209,9 +213,47 @@ export function normalizeAnalyticsFilters({
           config
         ).id;
 
+  function normalizeMetadataFilter(
+    value,
+    label
+  ) {
+    if (
+      value === null ||
+      value === undefined
+    ) {
+      return null;
+    }
+
+    if (
+      typeof value !== "string" ||
+      !value.trim()
+    ) {
+      throw new Error(
+        `Invalid analytics ${label} filter.`
+      );
+    }
+
+    return value
+      .trim()
+      .toLowerCase();
+  }
+
   return {
     platform,
+
     account: accountId,
+
+    theme:
+      normalizeMetadataFilter(
+        theme,
+        "theme"
+      ),
+
+    series:
+      normalizeMetadataFilter(
+        series,
+        "series"
+      ),
   };
 }
 
@@ -229,6 +271,10 @@ export function collectPublications({
   platform = "all",
 
   account = "all",
+
+  theme = null,
+
+  series = null,
 }) {
   if (!Array.isArray(documents)) {
     throw new Error(
@@ -245,6 +291,8 @@ export function collectPublications({
       config,
       platform,
       account,
+      theme,
+      series,
     });
 
   const publications = [];
@@ -265,6 +313,7 @@ export function collectPublications({
     duplicateReference: 0,
     invalidEntries: 0,
     invalidRecords: 0,
+    excludedByMetadataFilter: 0,
   };
 
   for (const document of documents) {
@@ -305,6 +354,36 @@ export function collectPublications({
         filters.account !== "all" &&
         accountId !== filters.account
       ) {
+        continue;
+      }
+
+      // Apply campaign metadata filters before
+      // processing individual platform states.
+
+      const itemTheme =
+        typeof item.theme === "string"
+          ? item.theme.trim().toLowerCase()
+          : null;
+
+      const itemSeries =
+        typeof item.series === "string"
+          ? item.series.trim().toLowerCase()
+          : null;
+
+      const themeMatches =
+        filters.theme === null ||
+        itemTheme === filters.theme;
+
+      const seriesMatches =
+        filters.series === null ||
+        itemSeries === filters.series;
+
+      if (
+        !themeMatches ||
+        !seriesMatches
+      ) {
+        stats.excludedByMetadataFilter += 1;
+
         continue;
       }
 

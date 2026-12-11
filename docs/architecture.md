@@ -402,3 +402,86 @@ operational requirements, or collaboration needs increase.
 
 Future improvements should address demonstrated operational needs
 rather than introduce unnecessary infrastructure.
+
+## Analytics Architecture
+
+Social Scheduler includes an independent read-only
+analytics subsystem.
+
+The analytics subsystem reuses the existing scheduler
+configuration, account mappings, HTTP client, publication
+history, and shared validation utilities.
+
+It does not execute publishing operations.
+
+### Analytics Data Flow
+
+1. Load existing publication queue documents.
+2. Validate universal content identifiers.
+3. Discover confirmed remote publication references.
+4. Apply publication date and metadata filters.
+5. Route observations to platform analytics adapters.
+6. Retrieve available publication metadata and metrics.
+7. Normalize metrics into the shared analytics schema.
+8. Calculate descriptive content characteristics.
+9. Generate collection quality summaries.
+10. Write local CSV exports and JSON snapshots.
+
+### Analytics Adapters
+
+Each analytics adapter exposes a common collection
+interface:
+
+collect(publication, context)
+
+The adapter returns normalized metrics, optional actual
+publication text, publication URL, media count, collection
+status, and sanitized error categories.
+
+Analytics adapters are separate from publishing adapters.
+
+### Platform Authentication
+
+Threads uses dedicated local Insights credentials.
+
+Bluesky uses unauthenticated public AppView requests.
+
+Mastodon uses dedicated local read-only application
+credentials and configured instance origins.
+
+### Persistence
+
+Generated CSV and JSON analytics files are stored locally
+under the ignored analytics directory.
+
+Publication queue documents remain unchanged.
+
+Each export receives a unique filename.
+
+The JSON snapshot retains observation metadata,
+collection settings, warnings, and completeness summaries.
+
+The CSV retains the detailed normalized analytical rows.
+
+### Failure Isolation
+
+Individual observations are collected sequentially.
+
+Platform-specific errors are retained without automatically
+terminating unrelated platform collections.
+
+Detected rate limits may stop further requests to the
+affected platform or Mastodon instance.
+
+Unavailable metrics are represented as missing values
+rather than fabricated zeroes.
+
+### Infrastructure
+
+Analytics collection is initiated locally.
+
+No additional GitHub Actions workflow, Cloudflare Worker,
+database, or paid hosting service is required.
+
+The existing Cloudflare scheduling infrastructure remains
+responsible only for initiating publishing workflows.

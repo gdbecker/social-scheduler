@@ -436,3 +436,72 @@ Renew the GitHub dispatch PAT before expiration.
 
 The separate Threads token renewal workflow continues using
 GitHub's native weekly schedule.
+
+## Campaign Analytics Collection
+
+Before generating analytics, synchronize the local
+repository with the latest publication history.
+
+```bash
+git pull --ff-only
+```
+
+Preview the intended export:
+
+```bash
+npm run analytics:export -- \
+  --days=21 \
+  --account=garretts_dev_desk \
+  --preview
+```
+
+Collect live analytics:
+
+```bash
+npm run analytics:export -- \
+  --days=21 \
+  --account=garretts_dev_desk
+```
+
+For campaign-specific analysis, include a series filter:
+
+```bash
+npm run analytics:export -- \
+  --days=21 \
+  --series=home_systems_record
+```
+
+Review:
+
+- Number of exported publication rows.
+- Collection status counts.
+- Missing publication references.
+- Invalid or missing timestamps.
+- Platform metric completeness.
+- Available core interaction totals.
+- Available actual publication text.
+
+The exporter can retain useful observations even when
+some API requests fail.
+
+Generated files are stored under:
+
+analytics/exports/
+
+analytics/snapshots/
+
+Keep generated performance reports private.
+
+The analytics component must not be used to reset,
+requeue, or modify existing publication history.
+
+Review dedicated local analytics credentials when
+authentication or permission failures occur.
+
+Production publishing and token renewal remain independent.
+
+See docs/analytics.md for detailed command usage and
+metric interpretation.
+
+See docs/analytics-prompts.md for reusable campaign
+review prompts.

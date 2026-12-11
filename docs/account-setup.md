@@ -351,5 +351,68 @@ Credentials must remain outside that public data.
 - Bluesky documentation: https://docs.bsky.app/
 - Mastodon documentation: https://docs.joinmastodon.org/
 - GitHub documentation: https://docs.github.com/
-```
 
+## Local Analytics Credentials
+
+Social Scheduler supports optional read-only analytics
+collection.
+
+Analytics credentials are independent of production
+publishing credentials where supported.
+
+### Threads
+
+Required analytics scopes:
+
+- threads_basic
+- threads_manage_insights
+
+Local environment variables:
+
+- THREADS_GARRETTS_DEV_DESK_ANALYTICS_ACCESS_TOKEN
+- THREADS_EDGE_STUDIO_ANALYTICS_ACCESS_TOKEN
+
+Existing configured Threads user IDs are reused for
+identity verification.
+
+The automated production Threads renewal workflow does
+not automatically renew dedicated local analytics tokens.
+
+Refresh or reauthorize these credentials as needed.
+
+### Bluesky
+
+No additional credentials are required for public
+analytics collection.
+
+Existing publishing application passwords are not used
+by the public analytics adapter.
+
+### Mastodon
+
+Recommended analytics scopes:
+
+- read:accounts
+- read:statuses
+
+Local environment variables:
+
+- MASTODON_GDD_ANALYTICS_ACCESS_TOKEN
+- MASTODON_EDGE_ANALYTICS_ACCESS_TOKEN
+
+The configured Mastodon instance URLs are reused.
+
+Dedicated analytics tokens should not be granted write
+permissions unnecessarily.
+
+### Security
+
+Analytics tokens remain in the ignored local .env file.
+
+They are not required in GitHub Secrets or Cloudflare.
+
+Verify token ownership and maintain credential expiration
+records privately.
+
+Do not revoke or replace working publishing credentials
+when troubleshooting analytics access.

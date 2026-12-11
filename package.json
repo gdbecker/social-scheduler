@@ -1,6 +1,6 @@
 {
   "name": "social-scheduler",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A lightweight multi-platform social media publishing engine with shared JSON content queues and modular platform adapters.",
   "type": "module",
   "private": true,
@@ -32,7 +32,9 @@
     "test:analytics": "node --test tests/analytics.test.mjs",
     "test:analytics-threads": "node --test tests/analytics-threads.test.mjs",
     "test:analytics-bluesky": "node --test tests/analytics-bluesky.test.mjs",
-    "test:analytics-mastodon": "node --test tests/analytics-mastodon.test.mjs"
+    "test:analytics-mastodon": "node --test tests/analytics-mastodon.test.mjs",
+    "test:analytics-integration": "node --test tests/analytics-integration.test.mjs",
+    "test:analytics-all": "node --test tests/analytics*.test.mjs"
   },
   "dependencies": {
     "@atproto/api": "^0.15.0"

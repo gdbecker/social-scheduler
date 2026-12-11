@@ -1712,3 +1712,365 @@ test("Repeated observations do not overwrite earlier exports", async (t) => {
     fs.existsSync(second.csvPath)
   );
 });
+
+test("Analytics filters normalize theme and series metadata", () => {
+  const filters =
+    normalizeAnalyticsFilters({
+      config,
+
+      theme:
+        " Practical_Workflows ",
+
+      series:
+        " EXAMPLE_CAMPAIGN ",
+    });
+
+  assert.equal(
+    filters.theme,
+    "practical_workflows"
+  );
+
+  assert.equal(
+    filters.series,
+    "example_campaign"
+  );
+});
+
+test("Analytics rejects blank metadata filters", () => {
+  assert.throws(
+    () =>
+      normalizeAnalyticsFilters({
+        config,
+        theme: " ",
+      })
+  );
+
+  assert.throws(
+    () =>
+      normalizeAnalyticsFilters({
+        config,
+        series: "",
+      })
+  );
+});
+
+test("Theme filters select matching content", () => {
+  const first =
+    createPost();
+
+  const second =
+    createPost({
+      id: "other-theme-post",
+
+      theme:
+        "unrelated_theme",
+    });
+
+  const result =
+    discover(
+      [first, second],
+
+      {
+        theme:
+          "practical_workflows",
+      }
+    );
+
+  assert.equal(
+    result.publications.length,
+    3
+  );
+
+  assert.equal(
+    result.stats
+      .excludedByMetadataFilter,
+    1
+  );
+});
+
+test("Series filters select matching content", () => {
+  const first =
+    createPost();
+
+  const second =
+    createPost({
+      id: "other-series-post",
+
+      series:
+        "unrelated_series",
+    });
+
+  const result =
+    discover(
+      [first, second],
+
+      {
+        series:
+          "example_campaign",
+      }
+    );
+
+  assert.equal(
+    result.publications.length,
+    3
+  );
+});
+
+test("Metadata filters ignore capitalization", () => {
+  const result =
+    discover(
+      [createPost()],
+
+      {
+        theme:
+          "PRACTICAL_WORKFLOWS",
+
+        series:
+          "EXAMPLE_CAMPAIGN",
+      }
+    );
+
+  assert.equal(
+    result.publications.length,
+    3
+  );
+});
+
+test("Theme and series filters use AND matching", () => {
+  const result =
+    discover(
+      [createPost()],
+
+      {
+        theme:
+          "practical_workflows",
+
+        series:
+          "unrelated_series",
+      }
+    );
+
+  assert.equal(
+    result.publications.length,
+    0
+  );
+});
+
+test("Metadata filters do not use partial matches", () => {
+  const result =
+    discover(
+      [createPost()],
+
+      {
+        series: "example",
+      }
+    );
+
+  assert.equal(
+    result.publications.length,
+    0
+  );
+});
+
+test("Unfiltered exports include entries without campaign metadata", () => {
+  const item =
+    createPost({
+      theme: null,
+      series: null,
+    });
+
+  assert.equal(
+    discover([item])
+      .publications.length,
+    3
+  );
+
+  assert.equal(
+    discover(
+      [item],
+
+      {
+        series: "example_campaign",
+      }
+    ).publications.length,
+
+    0
+  );
+});
+
+test("Analytics CLI accepts campaign and quiet options", () => {
+  const options =
+    parseArguments([
+      "--days=21",
+
+      "--theme=practical_workflows",
+
+      "--series=example_campaign",
+
+      "--quiet",
+    ]);
+
+  assert.equal(
+    options.theme,
+    "practical_workflows"
+  );
+
+  assert.equal(
+    options.series,
+    "example_campaign"
+  );
+
+  assert.equal(
+    options.quiet,
+    true
+  );
+});
+
+test("Analytics CLI rejects empty campaign options", () => {
+  assert.throws(
+    () => parseArguments([
+      "--series=",
+    ])
+  );
+
+  assert.throws(
+    () => parseArguments([
+      "--theme",
+    ])
+  );
+});
+
+test("Filtered export filenames include campaign metadata", () => {
+  const filename =
+    createExportFilename({
+      range: RANGE,
+
+      filters: {
+        platform: "all",
+
+        account:
+          "garretts_dev_desk",
+
+        theme:
+          "practical_workflows",
+
+        series:
+          "example_campaign",
+      },
+
+      collectedAt:
+        NOW.toISOString(),
+
+      uniqueId:
+        "test-id",
+    });
+
+  assert.ok(
+    filename.includes(
+      "theme_practical_workflows"
+    )
+  );
+
+  assert.ok(
+    filename.includes(
+      "series_example_campaign"
+    )
+  );
+});
+
+test("Exporter passes series filters into publication discovery", async () => {
+  const snapshot =
+    await createSnapshot({
+      options: {
+        series:
+          "example_campaign",
+      },
+    });
+
+  assert.equal(
+    snapshot.rows.length,
+    3
+  );
+
+  assert.equal(
+    snapshot.filters.series,
+    "example_campaign"
+  );
+});
+
+test("Unmatched campaign filters produce empty exports", async () => {
+  const snapshot =
+    await createSnapshot({
+      options: {
+        series:
+          "unrelated_campaign",
+      },
+    });
+
+  assert.equal(
+    snapshot.rows.length,
+    0
+  );
+
+  assert.equal(
+    snapshot.quality_report
+      .overall.rows,
+    0
+  );
+});
+
+test("Progress callbacks report each completed observation", async () => {
+  const progress = [];
+
+  await createSnapshot({
+    onProgress(event) {
+      progress.push(event);
+    },
+  });
+
+  assert.deepEqual(
+    progress.map(
+      (event) =>
+        event.completed
+    ),
+
+    [1, 2, 3]
+  );
+
+  assert.ok(
+    progress.every(
+      (event) =>
+        event.total === 3
+    )
+  );
+});
+
+test("Offline exports contain a quality report", async () => {
+  const snapshot =
+    await createSnapshot();
+
+  assert.equal(
+    snapshot.quality_report
+      .overall.rows,
+    3
+  );
+
+  assert.equal(
+    snapshot.quality_report
+      .overall.unique_content,
+    1
+  );
+
+  assert.equal(
+    snapshot.quality_report
+      .overall.rows_with_core_interactions,
+    0
+  );
+
+  assert.equal(
+    snapshot.quality_report
+      .overall.collection_status
+      .not_collected,
+    3
+  );
+});
