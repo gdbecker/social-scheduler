@@ -110,33 +110,33 @@ jobs:
     #
     # Manual dry runs are permitted while disabled.
 
-        if: >-
-          github.ref == 'refs/heads/main' &&
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (
+        (
+          github.event_name == 'workflow_dispatch' &&
+          inputs.dry_run == true
+        ) ||
+        (
+          vars.SOCIAL_PUBLISHING_ENABLED == 'true' &&
           (
             (
               github.event_name == 'workflow_dispatch' &&
-              inputs.dry_run == true
+              inputs.execution_source == 'manual'
             ) ||
             (
-              vars.SOCIAL_PUBLISHING_ENABLED == 'true' &&
+              vars.SOCIAL_SCHEDULE_ENABLED == 'true' &&
               (
+                github.event_name == 'schedule' ||
                 (
                   github.event_name == 'workflow_dispatch' &&
-                  inputs.execution_source == 'manual'
-                ) ||
-                (
-                  vars.SOCIAL_SCHEDULE_ENABLED == 'true' &&
-                  (
-                    github.event_name == 'schedule' ||
-                    (
-                      github.event_name == 'workflow_dispatch' &&
-                      inputs.execution_source == 'cloudflare'
-                    )
-                  )
+                  inputs.execution_source == 'cloudflare'
                 )
               )
             )
           )
+        )
+      )
 
     runs-on: ubuntu-latest
 
@@ -211,7 +211,7 @@ jobs:
 
       - name: Check publishing window
         id: window
-        
+
         run: |
           node --input-type=module <<'EOF'
           import fs from "node:fs";
@@ -322,7 +322,6 @@ jobs:
             `allowed=${allowed}\n`
           );
           EOF
-
 
       # ============================================
       # INSTALL DEPENDENCIES
@@ -360,7 +359,7 @@ jobs:
       - name: Recheck publishing window
         id: final_window
         if: steps.window.outputs.allowed == 'true'
-        
+
         run: |
           node --input-type=module <<'EOF'
           import fs from "node:fs";
@@ -471,7 +470,6 @@ jobs:
             `allowed=${allowed}\n`
           );
           EOF
-
 
       # ============================================
       # EXECUTE SOCIAL SCHEDULER
