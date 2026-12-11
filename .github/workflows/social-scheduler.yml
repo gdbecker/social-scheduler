@@ -1,31 +1,6 @@
 name: Social Scheduler
 
 on:
-  # ================================================
-  # AUTOMATED PUBLISHING SCHEDULE
-  # ================================================
-
-  schedule:
-    # Morning: 9:17 AM through 9:57 AM
-    - cron: "17-57/5 9 * * *"
-      timezone: "America/New_York"
-
-    # Midday: 12:07 PM through 12:57 PM
-    - cron: "7-57/10 12 * * *"
-      timezone: "America/New_York"
-
-    # Afternoon: 3:02 PM through 3:57 PM
-    - cron: "2-57/5 15 * * *"
-      timezone: "America/New_York"
-
-    # Evening: 6:07 PM through 6:57 PM
-    - cron: "7-57/10 18 * * *"
-      timezone: "America/New_York"
-
-  # ================================================
-  # MANUAL EXECUTION
-  # ================================================
-
   workflow_dispatch:
     inputs:
       platform:
