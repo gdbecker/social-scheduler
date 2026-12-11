@@ -12,10 +12,29 @@
     "alt": [],
     "platforms": {
       "threads": {
-        "status": "queued"
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-12-11T17:58:01.052Z",
+            "id": "18122181080594748"
+          }
+        ],
+        "posted_at": "2026-12-11T17:58:01.053Z",
+        "posted_account": "garretts_dev_desk"
       },
       "bluesky": {
-        "status": "queued"
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-12-11T17:57:50.059Z",
+            "uri": "at://did:plc:ohrgfh64yex5eld6i65kbl6b/app.bsky.feed.post/3n4fxr4r2542s",
+            "cid": "bafyreiaobcxqbxsiep2l7gqkczcmfo5ufxaas5q5shtf6vvt7m44ew435u"
+          }
+        ],
+        "posted_at": "2026-12-11T17:57:50.061Z",
+        "posted_account": "garretts_dev_desk"
       }
     }
   }
