@@ -1097,3 +1097,136 @@ test("Logger redacts bearer authorization values", () => {
     "Authorization: Bearer [REDACTED]"
   );
 });
+
+
+test("Cloudflare dispatches are not treated as manual runs", () => {
+  const runtimeConfig = loadConfig();
+
+  const options = getRuntimeOptions(
+    runtimeConfig,
+    {
+      GITHUB_EVENT_NAME:
+        "workflow_dispatch",
+
+      EXECUTION_SOURCE:
+        "cloudflare",
+
+      DRY_RUN:
+        "false",
+
+      ALLOW_LATE_POSTS:
+        "true",
+    }
+  );
+
+  assert.equal(
+    options.manualRun,
+    false
+  );
+
+  assert.equal(
+    options.allowLatePosts,
+    false
+  );
+});
+
+test("Human workflow dispatches retain manual behavior", () => {
+  const runtimeConfig = loadConfig();
+
+  const options = getRuntimeOptions(
+    runtimeConfig,
+    {
+      GITHUB_EVENT_NAME:
+        "workflow_dispatch",
+
+      EXECUTION_SOURCE:
+        "manual",
+
+      ALLOW_LATE_POSTS:
+        "true",
+    }
+  );
+
+  assert.equal(
+    options.manualRun,
+    true
+  );
+
+  assert.equal(
+    options.allowLatePosts,
+    true
+  );
+});
+
+test("Legacy local manual commands remain compatible", () => {
+  const runtimeConfig = loadConfig();
+
+  const options = getRuntimeOptions(
+    runtimeConfig,
+    {
+      GITHUB_EVENT_NAME:
+        "workflow_dispatch",
+    }
+  );
+
+  assert.equal(
+    options.manualRun,
+    true
+  );
+});
+
+test("Native GitHub schedules remain non-manual", () => {
+  const runtimeConfig = loadConfig();
+
+  const options = getRuntimeOptions(
+    runtimeConfig,
+    {
+      GITHUB_EVENT_NAME:
+        "schedule",
+
+      EXECUTION_SOURCE:
+        "github_schedule",
+
+      ALLOW_LATE_POSTS:
+        "true",
+    }
+  );
+
+  assert.equal(
+    options.manualRun,
+    false
+  );
+
+  assert.equal(
+    options.allowLatePosts,
+    false
+  );
+});
+
+test("Unknown execution sources cannot enable manual overrides", () => {
+  const runtimeConfig = loadConfig();
+
+  const options = getRuntimeOptions(
+    runtimeConfig,
+    {
+      GITHUB_EVENT_NAME:
+        "workflow_dispatch",
+
+      EXECUTION_SOURCE:
+        "unexpected_source",
+
+      ALLOW_LATE_POSTS:
+        "true",
+    }
+  );
+
+  assert.equal(
+    options.manualRun,
+    false
+  );
+
+  assert.equal(
+    options.allowLatePosts,
+    false
+  );
+});

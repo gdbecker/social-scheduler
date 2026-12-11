@@ -67,6 +67,21 @@ on:
         default: true
         type: boolean
 
+      execution_source:
+        description: "Execution source"
+        required: true
+        default: "manual"
+        type: choice
+        options:
+          - manual
+          - cloudflare
+
+      dispatch_time:
+        description: "External scheduled trigger time (UTC)"
+        required: false
+        default: ""
+        type: string
+
 # ==================================================
 # REPOSITORY PERMISSIONS
 # ==================================================
@@ -95,22 +110,33 @@ jobs:
     #
     # Manual dry runs are permitted while disabled.
 
-    if: >-
-      github.ref == 'refs/heads/main' &&
-      (
-        (
-          github.event_name == 'workflow_dispatch' &&
+        if: >-
+          github.ref == 'refs/heads/main' &&
           (
-            inputs.dry_run == true ||
-            vars.SOCIAL_PUBLISHING_ENABLED == 'true'
+            (
+              github.event_name == 'workflow_dispatch' &&
+              inputs.dry_run == true
+            ) ||
+            (
+              vars.SOCIAL_PUBLISHING_ENABLED == 'true' &&
+              (
+                (
+                  github.event_name == 'workflow_dispatch' &&
+                  inputs.execution_source == 'manual'
+                ) ||
+                (
+                  vars.SOCIAL_SCHEDULE_ENABLED == 'true' &&
+                  (
+                    github.event_name == 'schedule' ||
+                    (
+                      github.event_name == 'workflow_dispatch' &&
+                      inputs.execution_source == 'cloudflare'
+                    )
+                  )
+                )
+              )
+            )
           )
-        ) ||
-        (
-          github.event_name == 'schedule' &&
-          vars.SOCIAL_PUBLISHING_ENABLED == 'true' &&
-          vars.SOCIAL_SCHEDULE_ENABLED == 'true'
-        )
-      )
 
     runs-on: ubuntu-latest
 
@@ -128,6 +154,10 @@ jobs:
       TARGET_POST_ID: ${{ inputs.post_id || '' }}
 
       ALLOW_LATE_POSTS: ${{ inputs.allow_late_posts }}
+
+      EXECUTION_SOURCE: ${{ github.event_name == 'schedule' && 'github_schedule' || inputs.execution_source || 'manual' }}
+
+      DISPATCH_TIME: ${{ inputs.dispatch_time || '' }}
 
     steps:
       # ============================================
@@ -172,6 +202,8 @@ jobs:
           echo "Platform: $TARGET_PLATFORM"
           echo "Account: $TARGET_ACCOUNT"
           echo "Allow late posts: $ALLOW_LATE_POSTS"
+          echo "Execution source: $EXECUTION_SOURCE"
+          echo "External dispatch time: $DISPATCH_TIME"
 
       # ============================================
       # EARLY PUBLISHING WINDOW CHECK
@@ -179,6 +211,7 @@ jobs:
 
       - name: Check publishing window
         id: window
+        
         run: |
           node --input-type=module <<'EOF'
           import fs from "node:fs";
@@ -188,31 +221,108 @@ jobs:
           } from "./scripts/shared/config.mjs";
 
           import {
-            isInsidePublishingWindow
+            getPublishingWindow
           } from "./scripts/shared/scheduling.mjs";
 
           const config = loadConfig();
 
+          const settings =
+            config.scheduler.scheduler;
+
+          const source =
+            process.env.EXECUTION_SOURCE;
+
           const manual =
             process.env.GITHUB_EVENT_NAME ===
-            "workflow_dispatch";
+              "workflow_dispatch" &&
+            source === "manual";
 
-          const allowed =
-            manual ||
-            process.env.DRY_RUN === "true" ||
-            isInsidePublishingWindow(
-              config.scheduler.scheduler
+          const dryRun =
+            process.env.DRY_RUN === "true";
+
+          const now = new Date();
+
+          const currentWindow =
+            getPublishingWindow(
+              settings,
+              now
             );
+
+          let allowed =
+            manual ||
+            dryRun ||
+            Boolean(currentWindow);
+
+          let reason =
+            allowed
+              ? "Execution permitted."
+              : "Outside publishing window.";
+
+          // Cloudflare-triggered live executions
+          // must have a recent dispatch timestamp.
+
+          if (
+            source === "cloudflare" &&
+            !dryRun
+          ) {
+            const dispatchTime = Date.parse(
+              process.env.DISPATCH_TIME || ""
+            );
+
+            const ageMinutes =
+              (now.getTime() - dispatchTime) /
+              60_000;
+
+            const originalWindow =
+              Number.isFinite(dispatchTime)
+                ? getPublishingWindow(
+                    settings,
+                    new Date(dispatchTime)
+                  )
+                : null;
+
+            if (
+              !Number.isFinite(dispatchTime) ||
+              ageMinutes < 0 ||
+              ageMinutes > 120
+            ) {
+              allowed = false;
+
+              reason =
+                "External dispatch is missing, invalid or stale.";
+
+            } else if (
+              !currentWindow ||
+              !originalWindow ||
+              currentWindow.name !== originalWindow.name
+            ) {
+              allowed = false;
+
+              reason =
+                "External dispatch is outside its original publishing window.";
+            }
+
+            console.log(
+              `External dispatch age: ${ageMinutes.toFixed(2)} minutes`
+            );
+          }
+
+          console.log(
+            `Execution source: ${source}`
+          );
 
           console.log(
             `Publishing window permitted: ${allowed}`
           );
+
+          console.log(reason);
 
           fs.appendFileSync(
             process.env.GITHUB_OUTPUT,
             `allowed=${allowed}\n`
           );
           EOF
+
 
       # ============================================
       # INSTALL DEPENDENCIES
@@ -250,6 +360,7 @@ jobs:
       - name: Recheck publishing window
         id: final_window
         if: steps.window.outputs.allowed == 'true'
+        
         run: |
           node --input-type=module <<'EOF'
           import fs from "node:fs";
@@ -259,31 +370,108 @@ jobs:
           } from "./scripts/shared/config.mjs";
 
           import {
-            isInsidePublishingWindow
+            getPublishingWindow
           } from "./scripts/shared/scheduling.mjs";
 
           const config = loadConfig();
 
+          const settings =
+            config.scheduler.scheduler;
+
+          const source =
+            process.env.EXECUTION_SOURCE;
+
           const manual =
             process.env.GITHUB_EVENT_NAME ===
-            "workflow_dispatch";
+              "workflow_dispatch" &&
+            source === "manual";
 
-          const allowed =
-            manual ||
-            process.env.DRY_RUN === "true" ||
-            isInsidePublishingWindow(
-              config.scheduler.scheduler
+          const dryRun =
+            process.env.DRY_RUN === "true";
+
+          const now = new Date();
+
+          const currentWindow =
+            getPublishingWindow(
+              settings,
+              now
             );
 
+          let allowed =
+            manual ||
+            dryRun ||
+            Boolean(currentWindow);
+
+          let reason =
+            allowed
+              ? "Execution permitted."
+              : "Outside publishing window.";
+
+          // Cloudflare-triggered live executions
+          // must have a recent dispatch timestamp.
+
+          if (
+            source === "cloudflare" &&
+            !dryRun
+          ) {
+            const dispatchTime = Date.parse(
+              process.env.DISPATCH_TIME || ""
+            );
+
+            const ageMinutes =
+              (now.getTime() - dispatchTime) /
+              60_000;
+
+            const originalWindow =
+              Number.isFinite(dispatchTime)
+                ? getPublishingWindow(
+                    settings,
+                    new Date(dispatchTime)
+                  )
+                : null;
+
+            if (
+              !Number.isFinite(dispatchTime) ||
+              ageMinutes < 0 ||
+              ageMinutes > 120
+            ) {
+              allowed = false;
+
+              reason =
+                "External dispatch is missing, invalid or stale.";
+
+            } else if (
+              !currentWindow ||
+              !originalWindow ||
+              currentWindow.name !== originalWindow.name
+            ) {
+              allowed = false;
+
+              reason =
+                "External dispatch is outside its original publishing window.";
+            }
+
+            console.log(
+              `External dispatch age: ${ageMinutes.toFixed(2)} minutes`
+            );
+          }
+
           console.log(
-            `Final publishing window permitted: ${allowed}`
+            `Execution source: ${source}`
           );
+
+          console.log(
+            `Publishing window permitted: ${allowed}`
+          );
+
+          console.log(reason);
 
           fs.appendFileSync(
             process.env.GITHUB_OUTPUT,
             `allowed=${allowed}\n`
           );
           EOF
+
 
       # ============================================
       # EXECUTE SOCIAL SCHEDULER
@@ -403,6 +591,8 @@ jobs:
             echo "| Persistence step | $PERSIST_OUTCOME |"
             echo "| Finished (UTC) | $(date -u) |"
             echo "| Finished (Eastern) | $(date) |"
+            echo "| Execution source | $EXECUTION_SOURCE |"
+            echo "| External dispatch time | $DISPATCH_TIME |"
 
             if [ "$PERSIST_OUTCOME" = "failure" ]; then
               echo ""

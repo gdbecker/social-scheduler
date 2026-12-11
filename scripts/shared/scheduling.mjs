@@ -195,8 +195,12 @@ export function getRuntimeOptions(
   config,
   env = process.env
 ) {
+  const executionSource =
+    env.EXECUTION_SOURCE ?? "manual";
+
   const manualRun =
-    env.GITHUB_EVENT_NAME === "workflow_dispatch";
+    env.GITHUB_EVENT_NAME === "workflow_dispatch" &&
+    executionSource === "manual";
 
   const dryRun = readBoolean(
     env.DRY_RUN,

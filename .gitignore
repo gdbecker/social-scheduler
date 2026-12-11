@@ -77,3 +77,10 @@ coverage/
 dist/
 build/
 .cache/
+
+# ==================================================
+# Cloudflare Worker local files
+# ==================================================
+.wrangler/
+.dev.vars
+.dev.vars.*

@@ -24,9 +24,15 @@
     "migrate:media": "node scripts/migration/merge_media.mjs",
     "migrate:posts": "node scripts/migration/migrate_posts.mjs",
     "queue:audit": "node scripts/audit_queue.mjs",
-    "bank:convert": "node scripts/utilities/convert_bank.mjs"
+    "bank:convert": "node scripts/utilities/convert_bank.mjs",
+    "test:cloudflare": "node --test tests/cloudflare-trigger.test.mjs",
+    "cloudflare:deploy": "wrangler deploy --config cloudflare/scheduler-trigger/wrangler.jsonc",
+    "cloudflare:tail": "wrangler tail --config cloudflare/scheduler-trigger/wrangler.jsonc"
   },
   "dependencies": {
     "@atproto/api": "^0.15.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
   }
 }
