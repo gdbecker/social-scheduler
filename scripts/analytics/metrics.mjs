@@ -362,6 +362,52 @@ export function normalizeCollectionStatus(
 // BUILD A COMPLETE ANALYTICS ROW
 // ==================================================
 
+export function normalizeCollectionError(error) {
+  if (!error) {
+    return null;
+  }
+
+  const allowed = new Set([
+    "rate_limited",
+    "authentication_failed",
+    "permission_denied",
+    "publication_unavailable",
+    "invalid_parameter",
+    "request_timeout",
+    "server_error",
+    "request_failed",
+    "account_verification_failed",
+    "missing_metrics",
+    "missing_metadata",
+    "adapter_not_implemented",
+  ]);
+
+  if (
+    typeof error === "string" &&
+    error.length <= 500
+  ) {
+    const categories =
+      error.split(";");
+
+    const valid = categories.every(
+      (category) => {
+        const base = category.replace(
+          /^(metadata_|insights_)/,
+          ""
+        );
+
+        return allowed.has(base);
+      }
+    );
+
+    if (valid) {
+      return error;
+    }
+  }
+
+  return "Platform analytics collection requires review.";
+}
+
 export function buildAnalyticsRow({
   publication,
 
@@ -550,8 +596,8 @@ export function buildAnalyticsRow({
       ),
 
     collection_error:
-      observation.error
-        ? "Platform analytics collection requires review."
-        : null,
+      normalizeCollectionError(
+        observation.error
+      ),
   };
 }

@@ -27,13 +27,27 @@ Modules are located under `scripts/analytics/`.
 
 ## Current Implementation
 
-The analytics foundation supports offline publication
-history exports.
+The analytics component supports live, read-only Threads
+performance collection.
 
-Platform engagement metrics are not collected until the
-respective analytics adapters are implemented.
+The following Threads observations are supported:
 
-Offline exports do not contact social media APIs.
+- Actual published text.
+- Publication permalink.
+- Media attachment count.
+- Views.
+- Likes.
+- Replies.
+- Reposts.
+- Quotes.
+- Shares.
+
+Metrics that are unavailable or unsupported remain null
+in JSON and blank in CSV.
+
+Bluesky and Mastodon currently support offline publication
+history exports. Live engagement collection will be added
+through their respective analytics adapters.
 
 ## Usage
 
@@ -252,3 +266,121 @@ npm test
 
 Automated analytics tests use synthetic publication
 records and simulated observations.
+
+## Threads Analytics
+
+### Authentication
+
+Threads analytics requires the following permissions:
+
+- threads_basic
+- threads_manage_insights
+
+The recommended configuration uses dedicated local analytics
+access tokens rather than production publishing tokens.
+
+Required local environment variables:
+
+- THREADS_GARRETTS_DEV_DESK_ANALYTICS_ACCESS_TOKEN
+- THREADS_EDGE_STUDIO_ANALYTICS_ACCESS_TOKEN
+
+The configured Threads user ID variables are reused for
+account identity verification.
+
+Analytics credentials must not be committed to Git or sent
+to Cloudflare.
+
+Production Threads token maintenance does not automatically
+refresh the separate local analytics tokens.
+
+### API Collection
+
+The Threads analytics adapter uses read-only GET requests.
+
+It verifies the authenticated account before retrieving
+publication metadata and lifetime post insights.
+
+Account verification is cached during each export.
+
+The adapter retrieves publication references from the
+existing scheduler publication history.
+
+It does not retrieve arbitrary account posts that are
+absent from the scheduler queue.
+
+### Usage
+
+Export seven calendar dates of GDD Threads performance:
+
+```bash
+npm run analytics:export -- \
+  --days=7 \
+  --platform=threads \
+  --account=garretts_dev_desk
+```
+
+Preview eligible publications without API requests:
+
+```bash
+npm run analytics:export -- \
+  --days=21 \
+  --platform=threads \
+  --preview
+```
+
+Export publication history without retrieving engagement:
+
+```bash
+npm run analytics:export -- \
+  --days=21 \
+  --offline
+```
+
+### Failure Handling
+
+Authentication failures block further requests for the
+affected account during the current collection.
+
+Detected rate limits stop further Threads requests
+during that collection.
+
+Successful post metadata is retained when an Insights
+request fails.
+
+Invalid metric requests may trigger a single fallback
+request for a smaller metric set.
+
+Collection errors use predefined sanitized categories.
+
+No raw authentication credentials or API error bodies
+are intentionally exported.
+
+### Metric Interpretation
+
+Threads post insights represent cumulative lifetime
+observations at collection time.
+
+The selected date range filters publications by their
+recorded publication dates, not by engagement dates.
+
+Meta identifies certain metrics, including views and shares,
+as still in development.
+
+Missing metrics must not be interpreted as zero.
+
+The normalized core interaction count is calculated as:
+
+Likes + Replies + Reposts
+
+Quotes and shares are retained separately.
+
+### Testing
+
+```bash
+npm run test:analytics-threads
+npm run test:analytics
+npm test
+```
+
+Automated tests use mocked API responses and do not
+require production credentials.

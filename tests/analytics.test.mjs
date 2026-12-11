@@ -208,20 +208,29 @@ function createQueueLoader(
 async function createSnapshot(
   overrides = {}
 ) {
+  const {
+    options: customOptions,
+    ...remainingOverrides
+  } = overrides;
+
   return buildAnalyticsExport({
     config,
 
     now: NOW,
 
-    options: {
-      from: "2027-01-04",
-      to: "2027-01-24",
-    },
-
     queueLoader:
       createQueueLoader(),
 
-    ...overrides,
+    ...remainingOverrides,
+
+    options: {
+      from: "2027-01-04",
+      to: "2027-01-24",
+
+      offline: true,
+
+      ...customOptions,
+    },
   });
 }
 

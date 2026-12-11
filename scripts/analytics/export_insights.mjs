@@ -42,6 +42,10 @@ import {
   toCsv,
 } from "./csv.mjs";
 
+import {
+  createThreadsAnalyticsAdapter,
+} from "./platforms/threads.mjs";
+
 // ==================================================
 // ANALYTICS CONFIGURATION
 // ==================================================
@@ -205,37 +209,78 @@ export function createExportFilename({
   ].join("_");
 }
 
+
 // ==================================================
-// OFFLINE OBSERVATION
+// PLATFORM OBSERVATION COLLECTION
 // ==================================================
+
+export function createObservationCollector({
+  env = process.env,
+
+  fetchImpl = globalThis.fetch,
+} = {}) {
+  const adapters = new Map([
+    [
+      "threads",
+
+      createThreadsAnalyticsAdapter({
+        env,
+        fetchImpl,
+      }),
+    ],
+  ]);
+
+  return async function collectObservation(
+    publication,
+    context
+  ) {
+    // Explicit offline mode and previews
+    // never contact social media APIs.
+
+    if (
+      context.options.offline ||
+      context.options.preview
+    ) {
+      return createEmptyObservation();
+    }
+
+    const adapter =
+      adapters.get(
+        publication.platform
+      );
+
+    if (!adapter) {
+      return {
+        ...createEmptyObservation(),
+
+        error:
+          "adapter_not_implemented",
+      };
+    }
+
+    return adapter.collect(
+      publication,
+      context
+    );
+  };
+}
+
+// Retain the original exported function
+// for compatibility with existing callers.
 
 export async function collectObservation(
   publication,
   context
 ) {
-  // Step 11 is intentionally offline.
-  //
-  // Steps 12 and 13 will use the platform
-  // analytics adapters here.
-  //
-  // Expected return structure:
-  //
-  // {
-  //   metrics: {
-  //     views: 100,
-  //     likes: 5,
-  //     replies: 2,
-  //     reposts: 1
-  //   },
-  //   postText: "...",
-  //   postUrl: "https://...",
-  //   mediaCount: 0,
-  //   status: "success",
-  //   error: null
-  // }
+  const collector =
+    createObservationCollector();
 
-  return createEmptyObservation();
+  return collector(
+    publication,
+    context
+  );
 }
+
 
 // ==================================================
 // BUILD ANALYTICS EXPORT
@@ -251,7 +296,7 @@ export async function buildAnalyticsExport({
   queueLoader = loadQueue,
 
   observationCollector =
-    collectObservation,
+    createObservationCollector(),
 
   observationClock,
 } = {}) {
@@ -427,7 +472,9 @@ export async function buildAnalyticsExport({
       collectedAt,
 
     collection_mode:
-      "offline",
+      options.offline || options.preview
+        ? "offline"
+        : "live",
 
     date_range:
       range,
@@ -589,8 +636,10 @@ Examples:
   npm run analytics:export -- --from=2027-01-04 --to=2027-01-24
   npm run analytics:export -- --days=14 --preview
 
-Step 11 operates offline.
-No social media API requests are made.
+Threads analytics is available in live mode.
+Bluesky and Mastodon currently retain offline metadata.
+Use --offline to export without API requests.
+Use --preview to inspect the queue without API requests or file writes.
 `);
 }
 
@@ -723,6 +772,11 @@ async function main() {
   const snapshot =
     await buildAnalyticsExport({
       options,
+
+      observationClock:
+        options.offline || options.preview
+          ? undefined
+          : () => new Date(),
     });
 
   printSummary(snapshot);
@@ -751,10 +805,34 @@ async function main() {
   );
 
   console.log("");
-  console.log(
-    "Engagement metrics are not collected " +
-    "in Step 11."
-  );
+  if (snapshot.collection_mode === "offline") {
+    console.log(
+      "Offline export: no API metrics requested."
+    );
+  } else {
+    console.log(
+      "Threads analytics collection enabled."
+    );
+
+    console.log(
+      "Bluesky and Mastodon analytics " +
+      "are not yet implemented."
+    );
+
+    const counts =
+      snapshot.summary.collectionCounts;
+
+    if (
+      counts.error > 0 ||
+      counts.unavailable > 0 ||
+      counts.partial > 0
+    ) {
+      console.warn(
+        "Some observations are incomplete. " +
+        "Review collection_status and collection_error."
+      );
+    }
+  }
 
   console.log(
     "No publication history was modified."
