@@ -537,13 +537,42 @@ export async function dispatchWorkflow({
           ),
 
         redirect:
-          "error",
+          "manual",
       }
     );
 
-  } catch {
-    // Do not retry an ambiguous dispatch.
-    // GitHub may have received the request.
+  } catch (error) {
+    // Preserve useful diagnostics without
+    // exposing authentication credentials.
+
+    const errorName =
+      error instanceof Error
+        ? error.name
+        : "UnknownError";
+
+    const rawMessage =
+      error instanceof Error
+        ? error.message
+        : "Unknown request failure.";
+
+    const safeMessage =
+      rawMessage
+        .split(config.token)
+        .join("[REDACTED]")
+        .replace(
+          /Bearer\s+\S+/gi,
+          "Bearer [REDACTED]"
+        );
+
+    console.error(
+      "GitHub dispatch diagnostic:",
+      JSON.stringify({
+        errorName,
+        message: safeMessage.slice(0, 500),
+      })
+    );
+
+    // Do not retry ambiguous requests.
 
     throw new Error(
       "GitHub dispatch request failed or timed out."
