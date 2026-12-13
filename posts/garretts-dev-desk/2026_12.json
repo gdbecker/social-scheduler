@@ -1252,10 +1252,14 @@
     "alt": [],
     "platforms": {
       "threads": {
-        "status": "queued"
+        "status": "error",
+        "error_at": "2026-12-13T20:02:53.248Z",
+        "error": "Platform preparation failed: API request failed (HTTP 401, API code 190)."
       },
       "bluesky": {
-        "status": "queued"
+        "status": "error",
+        "error_at": "2026-12-13T20:02:52.776Z",
+        "error": "Platform preparation failed: Bluesky authentication failed."
       }
     }
   },
