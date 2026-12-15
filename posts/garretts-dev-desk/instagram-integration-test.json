@@ -45,7 +45,7 @@
     "alt": [],
     "platforms": {
       "instagram": {
-        "status": "queued",
+        "status": "posted",
         "format": "carousel",
         "posts": [
           "Getting organized doesn't have to mean building a complicated system.\n\nStart with the information you regularly need, give it a consistent home, and make it easy to find again.\n\nSave this for the next time you're organizing your household records.\n\n#HomeOrganization #PracticalSystems"
@@ -66,7 +66,16 @@
             "path": "media/instagram/3.jpg",
             "alt": "Closing slide encouraging a simple and maintainable organization system."
           }
-        ]
+        ],
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-12-15T20:19:42.624Z",
+            "id": "18393600088233948"
+          }
+        ],
+        "posted_at": "2026-12-15T20:19:42.635Z",
+        "posted_account": "garretts_dev_desk"
       }
     }
   }
