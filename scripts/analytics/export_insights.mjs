@@ -742,7 +742,7 @@ Options:
   --days=21
   --from=YYYY-MM-DD
   --to=YYYY-MM-DD
-  --platform=all|threads|bluesky|mastodon
+  --platform=all|threads|bluesky|mastodon|instagram
   --account=all|ACCOUNT_ID
   --theme=THEME
   --series=SERIES

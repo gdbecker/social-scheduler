@@ -33,5 +33,41 @@
         "posted_account": "garretts_dev_desk"
       }
     }
+  },
+  {
+    "id": "gdd-instagram-first-carousel-001",
+    "account": "garretts_dev_desk",
+    "theme": "home_organization",
+    "series": "instagram_launch",
+    "scheduled_at": "2026-12-15T3:08:00-05:00",
+    "posts": [],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "instagram": {
+        "status": "queued",
+        "format": "carousel",
+        "posts": [
+          "Getting organized doesn't have to mean building a complicated system.\n\nStart with the information you regularly need, give it a consistent home, and make it easy to find again.\n\nSave this for the next time you're organizing your household records.\n\n#HomeOrganization #PracticalSystems"
+        ],
+        "media": [
+          {
+            "type": "image",
+            "path": "media/instagram/1.jpg",
+            "alt": "Opening slide introducing practical household organization."
+          },
+          {
+            "type": "image",
+            "path": "media/instagram/2.jpg",
+            "alt": "Educational slide describing how to organize frequently used information."
+          },
+          {
+            "type": "image",
+            "path": "media/instagram/3.jpg",
+            "alt": "Closing slide encouraging a simple and maintainable organization system."
+          }
+        ]
+      }
+    }
   }
 ]
