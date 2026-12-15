@@ -505,3 +505,32 @@ metric interpretation.
 
 See docs/analytics-prompts.md for reusable campaign
 review prompts.
+
+## Local Credential Health Checks
+
+Use the credential health command to verify local
+platform authentication before performing live
+publishing or analytics operations.
+
+    npm run credentials:check
+
+Check a specific platform:
+
+    npm run credentials:check -- --platform=threads
+
+Check a particular credential purpose:
+
+    npm run credentials:check -- --purpose=publishing
+
+Run these checks after changing social media passwords,
+regenerating application credentials, or experiencing
+authentication failures.
+
+Successful identity verification does not guarantee
+all publishing or analytics permissions are available.
+
+Local credential checks do not directly verify the
+encrypted credentials stored in GitHub Secrets.
+
+See docs/instagram-setup.md for Instagram authorization
+and capability verification procedures.

@@ -34,7 +34,11 @@
     "test:analytics-bluesky": "node --test tests/analytics-bluesky.test.mjs",
     "test:analytics-mastodon": "node --test tests/analytics-mastodon.test.mjs",
     "test:analytics-integration": "node --test tests/analytics-integration.test.mjs",
-    "test:analytics-all": "node --test tests/analytics*.test.mjs"
+    "test:analytics-all": "node --test tests/analytics*.test.mjs",
+    "tokens:instagram:get": "node --env-file-if-exists=.env scripts/auth/get_instagram_token.mjs",
+    "credentials:check": "node --env-file-if-exists=.env scripts/auth/check_credentials.mjs",
+    "test:instagram-auth": "node --test tests/instagram-auth.test.mjs",
+    "test:credentials": "node --test tests/credentials.test.mjs"
   },
   "dependencies": {
     "@atproto/api": "^0.15.0"
