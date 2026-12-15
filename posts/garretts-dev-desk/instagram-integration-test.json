@@ -90,7 +90,7 @@
     "alt": [],
     "platforms": {
       "instagram": {
-        "status": "queued",
+        "status": "posted",
         "format": "reel",
         "share_to_feed": true,
         "posts": [
@@ -101,7 +101,16 @@
             "type": "video",
             "path": "media/instagram/example-reel.mp4"
           }
-        ]
+        ],
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-12-15T20:25:03.991Z",
+            "id": "18661162483062382"
+          }
+        ],
+        "posted_at": "2026-12-15T20:25:03.993Z",
+        "posted_account": "garretts_dev_desk"
       }
     }
   }
