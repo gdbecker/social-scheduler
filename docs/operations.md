@@ -558,3 +558,34 @@ Failed or uncertain Instagram publication attempts must
 be reconciled before manual recovery.
 
 See docs/instagram-publishing.md for troubleshooting.
+
+## Production Credential Health Monitoring
+
+Production credential verification is performed by:
+
+.github/workflows/credential-health.yml
+
+The workflow runs daily at 12:37 UTC when enabled.
+
+Enable monitoring:
+
+    gh variable set SOCIAL_CREDENTIAL_HEALTH_ENABLED --body true
+
+Disable scheduled monitoring:
+
+    gh variable set SOCIAL_CREDENTIAL_HEALTH_ENABLED --body false
+
+Run a manual production check:
+
+    gh workflow run credential-health.yml --ref main
+
+The health workflow verifies enabled account-platform
+publishing credentials and recorded expiration metadata.
+
+It does not publish content or modify the queue.
+
+Review GitHub Actions job summaries when warnings or
+failures occur.
+
+See docs/credential-maintenance.md for platform-specific
+credential recovery procedures and notification testing.

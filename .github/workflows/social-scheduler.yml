@@ -616,3 +616,31 @@ jobs:
             fi
 
           } >> "$GITHUB_STEP_SUMMARY"
+
+      # ============================================
+      # WORKFLOW SUMMARY WHEN PUBLISHING FAILS
+      # ============================================
+
+      - name: Report publication failure
+        if: >-
+          ${{
+            !cancelled() &&
+            failure() &&
+            steps.publish.outcome == 'failure'
+          }}
+        run: |
+          echo "::error::One or more publication attempts failed. Review the publication logs and persisted queue states before attempting recovery."
+
+          {
+            echo "# Publication requires attention"
+            echo ""
+            echo "The Social Scheduler publishing step reported an error."
+            echo ""
+            echo "Review:"
+            echo "- Platform authentication and permissions."
+            echo "- Media preparation or container processing."
+            echo "- Persisted error, partial, or uncertain publication states."
+            echo "- Publication history persistence results."
+            echo ""
+            echo "Do not automatically requeue uncertain publications."
+          } >> "$GITHUB_STEP_SUMMARY"

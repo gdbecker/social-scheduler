@@ -429,6 +429,7 @@ The production API integrations have also been exercised through controlled live
 - [Operations Guide](docs/operations.md)
 - [Troubleshooting](docs/troubleshooting.md)
 - [Legacy Migration](docs/migration.md)
+- [Credential Maintenance](docs/credential-maintenance.md)
 
 ## Project Scope
 
@@ -446,6 +447,15 @@ It currently does not provide:
 - Support for every platform-specific content type.
 
 Use the scheduler responsibly and follow each platform's API requirements, automation policies, and community standards.
+
+Social Scheduler includes an independent production
+credential health workflow that periodically verifies
+enabled publishing credentials and records sanitized
+health and expiration reports in GitHub Actions.
+
+The monitoring workflow does not publish content,
+modify publication history, or automatically replace
+credentials.
 
 ## About Garrett's Dev Desk
 
