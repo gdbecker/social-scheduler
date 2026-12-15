@@ -13,6 +13,7 @@ on:
           - threads
           - bluesky
           - mastodon
+          - instagram
 
       account:
         description: "Target publishing account"
@@ -133,6 +134,21 @@ jobs:
       EXECUTION_SOURCE: ${{ github.event_name == 'schedule' && 'github_schedule' || inputs.execution_source || 'manual' }}
 
       DISPATCH_TIME: ${{ inputs.dispatch_time || '' }}
+
+      INSTAGRAM_AUTH_MODE: unified_login
+      INSTAGRAM_API_VERSION: v25.0
+
+      INSTAGRAM_PUBLISHING_ENABLED: >-
+        ${{ vars.INSTAGRAM_PUBLISHING_ENABLED == 'true' &&
+        (
+          vars.INSTAGRAM_AUTOMATION_ENABLED == 'true' ||
+          (
+            github.event_name == 'workflow_dispatch' &&
+            inputs.execution_source == 'manual' &&
+            inputs.platform == 'instagram' &&
+            inputs.post_id != ''
+          )
+        ) && 'true' || 'false' }}
 
     steps:
       # ============================================
@@ -297,6 +313,26 @@ jobs:
             `allowed=${allowed}\n`
           );
           EOF
+
+      - name: Verify Instagram media tools
+        if: >-
+          ${{
+            (
+              env.TARGET_PLATFORM == 'all' ||
+              env.TARGET_PLATFORM == 'instagram'
+            ) &&
+            (
+              env.DRY_RUN == 'true' ||
+              env.INSTAGRAM_PUBLISHING_ENABLED == 'true'
+            )
+          }}
+        run: |
+          if ! command -v ffprobe >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+
+          ffprobe -version
 
       # ============================================
       # INSTALL DEPENDENCIES
@@ -478,6 +514,10 @@ jobs:
           # Mastodon — Edge Studio
           MASTODON_EDGE_INSTANCE_URL: ${{ secrets.MASTODON_EDGE_INSTANCE_URL }}
           MASTODON_EDGE_ACCESS_TOKEN: ${{ secrets.MASTODON_EDGE_ACCESS_TOKEN }}
+
+          INSTAGRAM_GDD_USER_ID: ${{ secrets.INSTAGRAM_GDD_USER_ID }}
+          INSTAGRAM_GDD_USERNAME: ${{ secrets.INSTAGRAM_GDD_USERNAME }}
+          INSTAGRAM_GDD_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_GDD_ACCESS_TOKEN }}
 
         run: npm run post:due
 

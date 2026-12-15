@@ -52,6 +52,10 @@ import {
   validateMastodonMedia,
 } from "../platforms/mastodon.mjs";
 
+import {
+  prepareInstagramContent,
+} from "../platforms/instagram.mjs";
+
 // ==================================================
 // OFFLINE CONTENT PREPARATION
 // ==================================================
@@ -64,6 +68,23 @@ export function createOfflinePreview(
     config.scheduler.platforms[post.platform];
 
   let limits;
+
+  if (post.platform === "instagram") {
+    const prepared =
+      prepareInstagramContent(post);
+
+    return [
+      {
+        text: prepared.caption,
+
+        media: prepared.media,
+
+        format: prepared.format,
+
+        warnings: prepared.warnings,
+      },
+    ];
+  }
 
   switch (post.platform) {
     case "threads":
@@ -457,6 +478,20 @@ export async function processPublication({
 
       return createResult("error");
     }
+  }
+
+  if (
+    task.platform === "instagram" &&
+    env.INSTAGRAM_PUBLISHING_ENABLED !== "true"
+  ) {
+    logger.info(
+      `Instagram publishing disabled: ${task.id}`
+    );
+
+    return {
+      status: "disabled",
+      reason: "instagram_runtime_disabled",
+    };
   }
 
   // ------------------------------------------

@@ -22,6 +22,12 @@
           "enabled": true,
           "instance_url_env": "MASTODON_GDD_INSTANCE_URL",
           "access_token_env": "MASTODON_GDD_ACCESS_TOKEN"
+        },
+        "instagram": {
+          "enabled": true,
+          "user_id_env": "INSTAGRAM_GDD_USER_ID",
+          "username_env": "INSTAGRAM_GDD_USERNAME",
+          "access_token_env": "INSTAGRAM_GDD_ACCESS_TOKEN"
         }
       }
     },
@@ -43,6 +49,12 @@
           "enabled": false,
           "instance_url_env": "MASTODON_EDGE_INSTANCE_URL",
           "access_token_env": "MASTODON_EDGE_ACCESS_TOKEN"
+        },
+        "instagram": {
+          "enabled": false,
+          "user_id_env": "INSTAGRAM_EDGE_USER_ID",
+          "username_env": "INSTAGRAM_EDGE_USERNAME",
+          "access_token_env": "INSTAGRAM_EDGE_ACCESS_TOKEN"
         }
       }
     }

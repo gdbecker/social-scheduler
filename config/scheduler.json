@@ -76,6 +76,18 @@
       "auto_split_text": true,
       "media_poll_interval_ms": 3000,
       "media_poll_timeout_ms": 120000
+    },
+    "instagram": {
+      "enabled": false,
+      "api_version": "v25.0",
+      "max_text_length": 2200,
+      "max_media_items": 10,
+      "supported_media_types": ["image", "video"],
+      "supported_mime_types": ["image/jpeg", "video/mp4"],
+      "auto_split_text": false,
+      "media_poll_interval_ms": 60000,
+      "media_poll_timeout_ms": 300000,
+      "repository_branch": "main"
     }
   },
   "publication": {

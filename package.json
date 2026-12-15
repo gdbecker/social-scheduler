@@ -43,7 +43,8 @@
     "instagram:preview": "node scripts/instagram/preview.mjs",
     "test:instagram-media": "node --test tests/instagram-media.test.mjs",
     "test:instagram-content": "node --test tests/instagram-content.test.mjs",
-    "test:instagram-all": "node --test tests/instagram-*.test.mjs"
+    "test:instagram-all": "node --test tests/instagram*.test.mjs",
+    "test:instagram": "node --test tests/instagram.test.mjs"
   },
   "dependencies": {
     "@atproto/api": "^0.15.0"

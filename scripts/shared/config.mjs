@@ -16,11 +16,13 @@ export const CONFIG_DIR = path.join(
   "config"
 );
 
-export const SUPPORTED_PLATFORMS = Object.freeze([
-  "threads",
-  "bluesky",
-  "mastodon",
-]);
+export const SUPPORTED_PLATFORMS =
+  Object.freeze([
+    "threads",
+    "bluesky",
+    "mastodon",
+    "instagram",
+  ]);
 
 export const PUBLICATION_STATUSES = Object.freeze([
   "queued",
@@ -330,6 +332,48 @@ export function validateSchedulerConfig(config) {
     );
   }
 
+  const instagramSettings =
+    config.platforms.instagram;
+
+  if (
+    typeof instagramSettings.enabled !==
+      "boolean" ||
+    instagramSettings.max_text_length !== 2200 ||
+    instagramSettings.max_media_items !== 10 ||
+    instagramSettings.auto_split_text !== false
+  ) {
+    throw new Error(
+      "Invalid Instagram publishing configuration."
+    );
+  }
+
+  for (const field of [
+    "media_poll_interval_ms",
+    "media_poll_timeout_ms",
+  ]) {
+    if (
+      !Number.isSafeInteger(
+        instagramSettings[field]
+      ) ||
+      instagramSettings[field] <= 0
+    ) {
+      throw new Error(
+        `Invalid Instagram setting: ${field}`
+      );
+    }
+  }
+
+  if (
+    instagramSettings.media_poll_interval_ms <
+      60000 ||
+    instagramSettings.media_poll_timeout_ms >
+      300000
+  ) {
+    throw new Error(
+      "Instagram polling exceeds the supported profile."
+    );
+  }
+
   return config;
 }
 
@@ -395,6 +439,11 @@ export function validateAccountConfig(
       "instance_url_env",
       "access_token_env",
     ],
+    instagram: [
+      "user_id_env",
+      "username_env",
+      "access_token_env",
+    ],
   };
 
   for (
@@ -439,7 +488,15 @@ export function validateAccountConfig(
         `${accountName}.${platform}.enabled`
       );
 
-      for (const field of requiredFields[platform]) {
+      const fields = requiredFields[platform];
+
+      if (!Array.isArray(fields)) {
+        throw new Error(
+          `Missing account validation rules for platform: ${platform}`
+        );
+      }
+
+      for (const field of fields) {
         const value = settings[field];
 
         if (

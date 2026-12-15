@@ -38,6 +38,7 @@ const supportedPlatforms = [
   "threads",
   "bluesky",
   "mastodon",
+  "instagram",
 ];
 
 // ==================================================

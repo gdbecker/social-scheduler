@@ -15,6 +15,10 @@ import {
   createMastodonAdapter,
 } from "./mastodon.mjs";
 
+import {
+  createInstagramAdapter,
+} from "./instagram.mjs";
+
 // ==================================================
 // ADAPTER CONTRACT VALIDATION
 // ==================================================
@@ -85,11 +89,17 @@ export function createAdapterRegistry(
 
 export function createProductionRegistry() {
   return createAdapterRegistry({
-    bluesky: createBlueskyAdapter(),
+    threads:
+      createThreadsAdapter(),
 
-    threads: createThreadsAdapter(),
+    bluesky:
+      createBlueskyAdapter(),
 
-    mastodon: createMastodonAdapter(),
+    mastodon:
+      createMastodonAdapter(),
+
+    instagram:
+      createInstagramAdapter(),
   });
 }
 

@@ -277,7 +277,7 @@ test("Production registry contains all three platform adapters", () => {
 
   assert.equal(
     registry.size,
-    3
+    4
   );
 
   assert.equal(
@@ -292,6 +292,11 @@ test("Production registry contains all three platform adapters", () => {
 
   assert.equal(
     registry.has("mastodon"),
+    true
+  );
+
+  assert.equal(
+    registry.has("instagram"),
     true
   );
 });

@@ -996,3 +996,103 @@ export async function verifyInstagramAccount({
 
   return matches[0];
 }
+
+export async function requestInstagramPublishing({
+  endpoint,
+
+  accessToken,
+
+  apiVersion =
+    DEFAULT_INSTAGRAM_API_VERSION,
+
+  authMode =
+    DEFAULT_INSTAGRAM_AUTH_MODE,
+
+  params = {},
+
+  timeoutMs = 30000,
+
+  fetchImpl = globalThis.fetch,
+}) {
+  const mode =
+    normalizeInstagramAuthMode(authMode);
+
+  const graphHost =
+    mode === "unified_login"
+      ? INSTAGRAM_UNIFIED_GRAPH_HOST
+      : INSTAGRAM_GRAPH_HOST;
+
+  // Only allow the two write operations
+  // required for Instagram publication.
+
+  if (
+    typeof endpoint !== "string" ||
+    !/^\d+\/(?:media|media_publish)$/
+      .test(endpoint)
+  ) {
+    throw new Error(
+      "Unsupported Instagram publishing endpoint."
+    );
+  }
+
+  const url = new URL(
+    `${graphHost}/` +
+    `${normalizeInstagramVersion(apiVersion)}/` +
+    endpoint
+  );
+
+  const body =
+    new URLSearchParams();
+
+  for (
+    const [key, value]
+    of Object.entries(params)
+  ) {
+    if (
+      [
+        "access_token",
+        "appsecret_proof",
+        "client_secret",
+      ].includes(key)
+    ) {
+      throw new Error(
+        "Credential parameters are not allowed."
+      );
+    }
+
+    if (
+      value !== undefined &&
+      value !== null
+    ) {
+      body.set(
+        key,
+        String(value)
+      );
+    }
+  }
+
+  return requestJson(
+    url.href,
+
+    {
+      method: "POST",
+
+      headers: {
+        Authorization:
+          `Bearer ${requireString(
+            accessToken,
+            "Instagram access token"
+          )}`,
+
+        "Content-Type":
+          "application/x-www-form-urlencoded",
+      },
+
+      body,
+
+      timeoutMs,
+
+      fetchImpl,
+    }
+  );
+}

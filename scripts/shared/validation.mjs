@@ -20,6 +20,11 @@ import {
   validatePlatformMedia,
 } from "./media.mjs";
 
+import {
+  INSTAGRAM_FORMATS,
+  validateInstagramCaption,
+} from "../instagram/content.mjs";
+
 // ==================================================
 // BASIC CONTENT VALIDATION
 // ==================================================
@@ -368,6 +373,15 @@ export function resolvePlatformPost(
         platform === "mastodon"
           ? state.sensitive ?? false
           : undefined,
+
+      ...(platform === "instagram"
+    ? {
+        format: state.format,
+
+        shareToFeed:
+          state.share_to_feed ?? true,
+      }
+    : {}),
     },
   };
 }
@@ -419,6 +433,44 @@ export function validatePlatformPost(
     config
   );
 
+  if (platform === "instagram") {
+    const format = state.format;
+
+    const expectedType =
+      format === "reel"
+        ? "video"
+        : "image";
+
+    const expectedMime =
+      format === "reel"
+        ? "video/mp4"
+        : "image/jpeg";
+
+    if (
+      format === "carousel"
+        ? normalizedMedia.length < 2 ||
+          normalizedMedia.length > 10
+        : normalizedMedia.length !== 1
+    ) {
+      throw new Error(
+        "Invalid Instagram media count."
+      );
+    }
+
+    for (const item of normalizedMedia) {
+      if (
+        item.type !== expectedType ||
+        item.mimeType !== expectedMime ||
+        !item.absolutePath ||
+        item.url
+      ) {
+        throw new Error(
+          "Instagram media does not match the selected format."
+        );
+      }
+    }
+  }
+
   validatePlatformMedia(
     normalizedMedia,
     platform,
@@ -432,6 +484,37 @@ export function validatePlatformPost(
   ) {
     throw new Error(
       "Post must contain text or media."
+    );
+  }
+
+  if (platform === "instagram") {
+    if (
+      !INSTAGRAM_FORMATS.includes(
+        state.format
+      )
+    ) {
+      throw new Error(
+        "Instagram requires image, carousel or reel format."
+      );
+    }
+
+    if (
+      Object.hasOwn(
+        state,
+        "share_to_feed"
+      ) &&
+      (
+        state.format !== "reel" ||
+        typeof state.share_to_feed !== "boolean"
+      )
+    ) {
+      throw new Error(
+        "share_to_feed must be Boolean and applies only to reels."
+      );
+    }
+
+    validateInstagramCaption(
+      resolved.posts
     );
   }
 
