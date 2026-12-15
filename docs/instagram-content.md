@@ -216,15 +216,21 @@ publication history, or change the input JSON.
 Preview file access is restricted to examples/instagram
 during the foundation milestone.
 
-## Deployment Safeguard
+## Production Queue Integration
 
-Instagram examples must remain outside the active
-posts directory until Instagram is registered as a
-supported production platform.
+Instagram is supported by the universal publication engine.
 
-The publishing adapter, account configuration,
-workflow inputs, and registry integration will be
-activated together in the next milestone.
+After validating prepared media, Instagram entries can be
+included in the active posts directory.
+
+Instagram-specific captions, media, publication formats,
+and schedules may override shared content properties.
+
+Live publication requires the Instagram platform
+configuration and runtime publishing controls to be enabled.
+
+See docs/instagram-publishing.md for production controls
+and live publication procedures.
 
 ## Testing
 

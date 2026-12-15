@@ -534,3 +534,27 @@ encrypted credentials stored in GitHub Secrets.
 
 See docs/instagram-setup.md for Instagram authorization
 and capability verification procedures.
+
+## Instagram Publishing Operations
+
+Instagram uses independent publishing and automation
+repository variables.
+
+To stop automatic Instagram publishing while retaining
+targeted manual capability, set:
+
+INSTAGRAM_AUTOMATION_ENABLED=false
+
+To stop all new Instagram publishing attempts, set:
+
+INSTAGRAM_PUBLISHING_ENABLED=false
+
+Existing Threads, Bluesky, and Mastodon publishing can
+continue while Instagram is disabled.
+
+Already-running workflows may require separate review.
+
+Failed or uncertain Instagram publication attempts must
+be reconciled before manual recovery.
+
+See docs/instagram-publishing.md for troubleshooting.

@@ -67,5 +67,55 @@
         "status": "queued"
       }
     }
+  },
+
+  {
+    "id": "gdd-home-systems-campaign-001",
+    "account": "garretts_dev_desk",
+    "theme": "home_organization",
+    "series": "home_systems_record",
+    "scheduled_at": "2027-01-05T09:15:00-05:00",
+    "posts": [
+      "If someone else needed to find your important household records, would they know where to look?\n\nA little documentation can make everyday life easier for everyone in your household."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      },
+      "instagram": {
+        "status": "queued",
+        "format": "carousel",
+        "scheduled_at": "2027-01-05T12:00:00-05:00",
+        "posts": [
+          "Would someone else know where to find your important household records?\n\nHere are a few simple ways to make that information easier to find.\n\nSave this for your next home organization project.\n\n#HomeOrganization #PracticalSystems"
+        ],
+        "media": [
+          {
+            "type": "image",
+            "path": "media/instagram/home-systems/slide-01.jpg",
+            "alt": "Opening slide introducing household information organization."
+          },
+          {
+            "type": "image",
+            "path": "media/instagram/home-systems/slide-02.jpg",
+            "alt": "Practical suggestions for organizing important household records."
+          },
+          {
+            "type": "image",
+            "path": "media/instagram/home-systems/slide-03.jpg",
+            "alt": "Closing reminder about maintaining useful household documentation."
+          }
+        ]
+      }
+    }
   }
 ]

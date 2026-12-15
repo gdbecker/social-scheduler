@@ -407,6 +407,22 @@ export function createInstagramAdapter({
 
     const settings =
       getInstagramSettings(config);
+    
+    const preparationDeadline =
+      clockMs() +
+      settings.media_poll_timeout_ms;
+
+    async function assertPreparationAllowed() {
+      await assertAllowed();
+
+      if (
+        clockMs() >= preparationDeadline
+      ) {
+        throw new Error(
+          "Instagram publication preparation exceeded its time budget."
+        );
+      }
+    }
 
     const content =
       prepareInstagramContent(
@@ -521,13 +537,20 @@ export function createInstagramAdapter({
     async function waitUntilReady(
       containerId
     ) {
+      await assertAllowed();
+
+      const remaining =
+        preparationDeadline -
+        clockMs();
+
       await waitForInstagramContainer({
         containerId,
 
         readGraph:
           client.readGraph,
 
-        assertAllowed,
+        assertAllowed:
+          assertPreparationAllowed,
 
         sleepImpl,
 
@@ -537,7 +560,15 @@ export function createInstagramAdapter({
           settings.media_poll_interval_ms,
 
         timeoutMs:
-          settings.media_poll_timeout_ms,
+          Math.max(
+            1,
+
+            Math.min(
+              remaining,
+
+              settings.media_poll_timeout_ms
+            )
+          ),
       });
     }
 
