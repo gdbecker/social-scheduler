@@ -78,5 +78,31 @@
         "posted_account": "garretts_dev_desk"
       }
     }
+  },
+  {
+    "id": "gdd-instagram-first-reel-001",
+    "account": "garretts_dev_desk",
+    "theme": "everyday_systems",
+    "series": "instagram_launch",
+    "scheduled_at": "2026-12-15T15:22:00-05:00",
+    "posts": [],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "instagram": {
+        "status": "queued",
+        "format": "reel",
+        "share_to_feed": true,
+        "posts": [
+          "The best everyday systems don't need to be complicated. They just need to make something a little easier.\n\n#EverydaySystems #DigitalTools"
+        ],
+        "media": [
+          {
+            "type": "video",
+            "path": "media/instagram/example-reel.mp4"
+          }
+        ]
+      }
+    }
   }
 ]
