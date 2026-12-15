@@ -74,7 +74,7 @@
     "account": "garretts_dev_desk",
     "theme": "home_organization",
     "series": "home_systems_record",
-    "scheduled_at": "2027-01-05T09:15:00-05:00",
+    "scheduled_at": "2099-01-05T09:15:00-05:00",
     "posts": [
       "If someone else needed to find your important household records, would they know where to look?\n\nA little documentation can make everyday life easier for everyone in your household."
     ],
@@ -94,7 +94,7 @@
       "instagram": {
         "status": "queued",
         "format": "carousel",
-        "scheduled_at": "2027-01-05T12:00:00-05:00",
+        "scheduled_at": "2099-01-05T12:00:00-05:00",
         "posts": [
           "Would someone else know where to find your important household records?\n\nHere are a few simple ways to make that information easier to find.\n\nSave this for your next home organization project.\n\n#HomeOrganization #PracticalSystems"
         ],
@@ -113,6 +113,58 @@
             "type": "image",
             "path": "media/instagram/home-systems/slide-03.jpg",
             "alt": "Closing reminder about maintaining useful household documentation."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gdd-instagram-example-reel-001",
+    "account": "garretts_dev_desk",
+    "theme": "home_organization",
+    "series": "instagram_integration_test",
+    "scheduled_at": "2099-01-05T15:00:00-05:00",
+    "posts": [],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "instagram": {
+        "status": "queued",
+        "format": "reel",
+        "share_to_feed": true,
+        "posts": [
+          "What is one important household document you would struggle to find right now?\n\nSometimes the simplest systems make the biggest difference.\n\n#EverydayOrganization"
+        ],
+        "media": [
+          {
+            "type": "video",
+            "path": "media/instagram/example-reel.mp4"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gdd-instagram-example-image-001",
+    "account": "garretts_dev_desk",
+    "theme": "home_organization",
+    "series": "instagram_integration_test",
+    "scheduled_at": "2099-01-05T09:15:00-05:00",
+    "posts": [],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "instagram": {
+        "status": "queued",
+        "format": "image",
+        "posts": [
+          "Knowing where your important household information lives can make everyday life a little easier.\n\nWhat is one household record you always find yourself looking for?\n\n#HomeOrganization #EverydaySystems"
+        ],
+        "media": [
+          {
+            "type": "image",
+            "path": "media/instagram/example-image.jpg",
+            "alt": "Educational graphic about organizing important household information."
           }
         ]
       }
