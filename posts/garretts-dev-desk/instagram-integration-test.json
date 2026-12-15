@@ -1,0 +1,28 @@
+[
+  {
+    "id": "gdd-instagram-first-publication-001",
+    "account": "garretts_dev_desk",
+    "theme": "home_organization",
+    "series": "instagram_launch",
+    "scheduled_at": "2026-12-15T15:00:00-05:00",
+    "posts": [],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "instagram": {
+        "status": "queued",
+        "format": "image",
+        "posts": [
+          "A little organization can make everyday life easier in ways we don't always notice.\n\nSometimes the most useful systems are simply the ones that help us find what we need when we need it.\n\n#EverydayOrganization #PracticalSystems"
+        ],
+        "media": [
+          {
+            "type": "image",
+            "path": "media/instagram/gdd-first-publication.jpg",
+            "alt": "Garrett's Dev Desk educational graphic about everyday organization."
+          }
+        ]
+      }
+    }
+  }
+]
