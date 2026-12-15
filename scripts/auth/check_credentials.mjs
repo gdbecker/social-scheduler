@@ -117,11 +117,8 @@ export function parseHealthArguments(
 // SAFE ERROR CLASSIFICATION
 // ==================================================
 
-export function classifyCredentialError(
-  error
-) {
-  const status =
-    error?.status;
+export function classifyCredentialError(error) {
+  const status = error?.status;
 
   const code =
     Number(error?.apiCode);
@@ -134,6 +131,13 @@ export function classifyCredentialError(
   }
 
   if (
+    status === 429 ||
+    [4, 17, 32, 613, 80002].includes(code)
+  ) {
+    return "rate_limited";
+  }
+
+  if (
     status === 403 ||
     [10, 200].includes(code)
   ) {
@@ -141,20 +145,23 @@ export function classifyCredentialError(
   }
 
   if (
-    status === 429 ||
-    [4, 17, 32, 613, 80002]
-      .includes(code)
-  ) {
-    return "rate_limited";
-  }
-
-  if (
-    error?.kind === "timeout"
+    error?.kind === "timeout" ||
+    error?.name === "TimeoutError"
   ) {
     return "request_timeout";
   }
 
-  if (status >= 500) {
+  if (
+    error?.kind === "network" ||
+    error?.kind === "network_error"
+  ) {
+    return "network_error";
+  }
+
+  if (
+    Number.isInteger(status) &&
+    status >= 500
+  ) {
     return "server_error";
   }
 
@@ -172,6 +179,10 @@ export function assessExpiration(
 ) {
   if (!expiresAt) {
     return "unknown";
+  }
+
+  if (expiresAt === "never") {
+    return "no_fixed_expiration";
   }
 
   const expiration =
@@ -827,6 +838,16 @@ async function checkOne({
 
       detail:
         classifyCredentialError(error),
+
+      httpStatus:
+        Number.isSafeInteger(error?.status)
+          ? error.status
+          : null,
+
+      apiCode:
+        Number.isSafeInteger(error?.apiCode)
+          ? error.apiCode
+          : null,
     };
   }
 }
@@ -967,6 +988,12 @@ async function main() {
 
         detail:
           result.detail,
+
+        httpStatus:
+          result.httpStatus ?? "",
+
+        apiCode:
+          result.apiCode ?? "",
       })
     )
   );

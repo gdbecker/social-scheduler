@@ -462,3 +462,27 @@ test("Missing Insights permission is reported separately", async () => {
     "permission_denied"
   );
 });
+
+test("Verified no-fixed-expiration metadata is recognized", () => {
+  assert.equal(
+    assessExpiration(
+      "never",
+
+      NOW
+    ),
+
+    "no_fixed_expiration"
+  );
+});
+
+test("Explicit rate-limit codes take precedence over generic permission errors", () => {
+  assert.equal(
+    classifyCredentialError({
+      status: 403,
+
+      apiCode: 613,
+    }),
+
+    "rate_limited"
+  );
+});

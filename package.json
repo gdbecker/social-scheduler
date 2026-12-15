@@ -44,7 +44,9 @@
     "test:instagram-media": "node --test tests/instagram-media.test.mjs",
     "test:instagram-content": "node --test tests/instagram-content.test.mjs",
     "test:instagram-all": "node --test tests/instagram*.test.mjs",
-    "test:instagram": "node --test tests/instagram.test.mjs"
+    "test:instagram": "node --test tests/instagram.test.mjs",
+    "credentials:production": "node --env-file-if-exists=.env scripts/auth/check_production_credentials.mjs",
+    "test:production-credentials": "node --test tests/production-credentials.test.mjs"
   },
   "dependencies": {
     "@atproto/api": "^0.15.0"
