@@ -1,0 +1,28 @@
+[
+  {
+    "id": "gdd-instagram-example-image-001",
+    "account": "garretts_dev_desk",
+    "theme": "home_organization",
+    "series": "instagram_integration_test",
+    "scheduled_at": "2027-01-05T09:15:00-05:00",
+    "posts": [],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "instagram": {
+        "status": "queued",
+        "format": "image",
+        "posts": [
+          "Knowing where your important household information lives can make everyday life a little easier.\n\nWhat is one household record you always find yourself looking for?\n\n#HomeOrganization #EverydaySystems"
+        ],
+        "media": [
+          {
+            "type": "image",
+            "path": "media/instagram/example-image.jpg",
+            "alt": "Educational graphic about organizing important household information."
+          }
+        ]
+      }
+    }
+  }
+]

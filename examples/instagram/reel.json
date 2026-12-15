@@ -1,0 +1,28 @@
+[
+  {
+    "id": "gdd-instagram-example-reel-001",
+    "account": "garretts_dev_desk",
+    "theme": "home_organization",
+    "series": "instagram_integration_test",
+    "scheduled_at": "2027-01-05T15:00:00-05:00",
+    "posts": [],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "instagram": {
+        "status": "queued",
+        "format": "reel",
+        "share_to_feed": true,
+        "posts": [
+          "What is one important household document you would struggle to find right now?\n\nSometimes the simplest systems make the biggest difference.\n\n#EverydayOrganization"
+        ],
+        "media": [
+          {
+            "type": "video",
+            "path": "media/instagram/example-reel.mp4"
+          }
+        ]
+      }
+    }
+  }
+]

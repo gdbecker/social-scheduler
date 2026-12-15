@@ -1,0 +1,38 @@
+[
+  {
+    "id": "gdd-instagram-example-carousel-001",
+    "account": "garretts_dev_desk",
+    "theme": "home_organization",
+    "series": "instagram_integration_test",
+    "scheduled_at": "2027-01-05T12:00:00-05:00",
+    "posts": [],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "instagram": {
+        "status": "queued",
+        "format": "carousel",
+        "posts": [
+          "A little organization today can save you from searching for important information tomorrow.\n\nHere are three simple places to start when organizing your household records.\n\nSave this for the next time you work on your home organization system.\n\n#HomeOrganization #PracticalSystems"
+        ],
+        "media": [
+          {
+            "type": "image",
+            "path": "media/instagram/example-slide-01.jpg",
+            "alt": "Opening slide introducing three household organization tips."
+          },
+          {
+            "type": "image",
+            "path": "media/instagram/example-slide-02.jpg",
+            "alt": "Second slide explaining the first household organization tip."
+          },
+          {
+            "type": "image",
+            "path": "media/instagram/example-slide-03.jpg",
+            "alt": "Third slide continuing the household organization guidance."
+          }
+        ]
+      }
+    }
+  }
+]

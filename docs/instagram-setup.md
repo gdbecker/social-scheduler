@@ -104,6 +104,28 @@ Non-expiring tokens can still be revoked or lose access to assigned assets.
 
 Legacy Instagram Login token exchange and refresh endpoints must not be used with Unified Login system-user tokens.
 
+## Media and Content Foundation
+
+The Instagram foundation supports offline preparation
+and validation of single-image posts, image carousels,
+and reels.
+
+See docs/instagram-content.md for:
+
+- Supported content formats.
+- Caption and hashtag constraints.
+- Media compatibility requirements.
+- FFmpeg preparation commands.
+- Offline preview instructions.
+- Repository media storage considerations.
+
+Successful authorization and offline content validation
+do not establish successful live publication.
+
+Instagram remains outside the production scheduler
+platform registry until the publishing integration
+has been completed.
+
 ### Capability verification
 
     npm run credentials:check -- --platform=instagram --purpose=publishing

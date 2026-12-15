@@ -38,7 +38,12 @@
     "tokens:instagram:get": "node --env-file-if-exists=.env scripts/auth/get_instagram_token.mjs",
     "credentials:check": "node --env-file-if-exists=.env scripts/auth/check_credentials.mjs",
     "test:instagram-auth": "node --test tests/instagram-auth.test.mjs",
-    "test:credentials": "node --test tests/credentials.test.mjs"
+    "test:credentials": "node --test tests/credentials.test.mjs",
+    "instagram:prepare": "bash scripts/instagram/prepare-media.sh",
+    "instagram:preview": "node scripts/instagram/preview.mjs",
+    "test:instagram-media": "node --test tests/instagram-media.test.mjs",
+    "test:instagram-content": "node --test tests/instagram-content.test.mjs",
+    "test:instagram-all": "node --test tests/instagram-*.test.mjs"
   },
   "dependencies": {
     "@atproto/api": "^0.15.0"
