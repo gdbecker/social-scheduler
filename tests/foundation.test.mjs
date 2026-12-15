@@ -329,9 +329,80 @@ test("Example content contains valid text and media arrays", () => {
     }
 
     assert.ok(
-      item.posts.length > 0 ||
-      item.media.length > 0
+    Array.isArray(item.posts),
+    `${item.id}: posts must be an array`
+  );
+
+  assert.ok(
+    Array.isArray(item.media),
+    `${item.id}: media must be an array`
+  );
+
+  assert.ok(
+    Array.isArray(item.alt),
+    `${item.id}: alt must be an array`
+  );
+
+  // Validate shared text content.
+
+  for (const post of item.posts) {
+    assert.ok(
+      typeof post === "string" &&
+      post.trim().length > 0,
+
+      `${item.id}: invalid shared post text`
     );
+  }
+
+  // Validate effective content for every configured platform.
+
+  for (
+    const [platform, settings]
+    of Object.entries(item.platforms)
+  ) {
+    const effectivePosts =
+      settings.posts ?? item.posts;
+
+    const effectiveMedia =
+      settings.media ?? item.media;
+
+    const effectiveAlt =
+      settings.alt ?? item.alt;
+
+    assert.ok(
+      Array.isArray(effectivePosts),
+
+      `${item.id}.${platform}: posts must be an array`
+    );
+
+    assert.ok(
+      Array.isArray(effectiveMedia),
+
+      `${item.id}.${platform}: media must be an array`
+    );
+
+    assert.ok(
+      Array.isArray(effectiveAlt),
+
+      `${item.id}.${platform}: alt must be an array`
+    );
+
+    assert.ok(
+      effectivePosts.length > 0 ||
+      effectiveMedia.length > 0,
+
+      `${item.id}.${platform}: no publication content`
+    );
+
+    for (const post of effectivePosts) {
+      assert.ok(
+        typeof post === "string" &&
+        post.trim().length > 0,
+
+        `${item.id}.${platform}: invalid post text`
+      );
+    }
+  }
   }
 });
 
