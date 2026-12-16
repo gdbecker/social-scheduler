@@ -1534,10 +1534,29 @@
     "alt": [],
     "platforms": {
       "threads": {
-        "status": "queued"
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-12-16T20:33:13.707Z",
+            "id": "18042153029895235"
+          }
+        ],
+        "posted_at": "2026-12-16T20:33:13.709Z",
+        "posted_account": "garretts_dev_desk"
       },
       "bluesky": {
-        "status": "queued"
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-12-16T20:33:01.336Z",
+            "uri": "at://did:plc:ohrgfh64yex5eld6i65kbl6b/app.bsky.feed.post/3n4ssr7y3qd2p",
+            "cid": "bafyreibdxifcbshum3x53k7sxapsunfe2qlizs4wyaohmzppw2z3qrkksa"
+          }
+        ],
+        "posted_at": "2026-12-16T20:33:01.337Z",
+        "posted_account": "garretts_dev_desk"
       }
     }
   },
