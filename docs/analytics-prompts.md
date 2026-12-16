@@ -273,6 +273,43 @@ Do not include historical publication states or invented engagement data in newl
 
 ---
 
+## 8. Four-Platform Campaign Performance Review
+
+Analyze the attached Social Scheduler analytics export for Garrett's Dev Desk.
+
+Begin by reviewing collection completeness, publication age, missing measurements, content identifiers, campaign series, and publication formats.
+
+Use the shared content ID to connect related publications across Threads, Bluesky, Mastodon and Instagram.
+
+Evaluate platform-specific performance before making comparisons across platforms.
+
+For Instagram, pay particular attention to:
+
+- Views and reach as indicators of distribution.
+- Saves and shares as possible indicators of practical usefulness.
+- Comments as indicators of discussion.
+- Differences between single images, educational carousels and Reels.
+- Verified Reel watch-time measurements where available.
+
+Distinguish unavailable metrics from confirmed zero values. Do not assume that unsupported metrics indicate poor performance.
+
+Core interaction definitions differ between platforms. Do not interpret their totals as directly equivalent.
+
+Compare publications of similar ages and avoid summing repeated cumulative observations.
+
+Identify recurring topics, hooks, formats and practical problems associated with stronger performance.
+
+Conclude with:
+
+1. Three evidence-supported observations.
+2. Three practical content experiments.
+3. Important limitations of the available data.
+4. Additional information needed to improve the next campaign evaluation.
+
+Keep recommendations aligned with Garrett's Dev Desk's calm, practical and educational communication style. Prioritize usefulness and long-term audience trust rather than attention alone.
+
+---
+
 ## Analytical Principles
 
 All campaign analyses should:

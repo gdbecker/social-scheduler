@@ -23,6 +23,12 @@ export const METRIC_FIELDS = Object.freeze([
   "reposts",
   "quotes",
   "shares",
+  "reach",
+  "comments",
+  "saves",
+  "platform_total_interactions",
+  "avg_watch_time_ms",
+  "total_watch_time_ms",
 ]);
 
 export const CORE_INTERACTION_FIELDS =
@@ -90,6 +96,14 @@ export const CSV_COLUMNS = Object.freeze([
 
   "collection_status",
   "collection_error",
+  "media_format",
+  "reach",
+  "comments",
+  "saves",
+  "platform_total_interactions",
+  "avg_watch_time_ms",
+  "total_watch_time_ms",
+  "engagement_rate_reach_pct",
 ]);
 
 // ==================================================
@@ -124,6 +138,11 @@ export function normalizeMetric(value) {
   return value;
 }
 
+function normalizeDuration(value) {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= Number.MAX_SAFE_INTEGER
+    ? value : null;
+}
+
 export function normalizeMetrics(
   rawMetrics = {}
 ) {
@@ -131,9 +150,9 @@ export function normalizeMetrics(
     METRIC_FIELDS.map((field) => [
       field,
 
-      normalizeMetric(
-        rawMetrics?.[field]
-      ),
+      field.endsWith("_ms")
+        ? normalizeDuration(rawMetrics?.[field])
+        : normalizeMetric(rawMetrics?.[field]),
     ])
   );
 }
@@ -157,8 +176,10 @@ function round(value, decimals = 2) {
 }
 
 export function calculateEngagement(
-  rawMetrics = {}
+  rawMetrics = {},
+  platform = null
 ) {
+  if (platform === "instagram") return deriveInstagramMetrics(rawMetrics);
   const metrics =
     normalizeMetrics(rawMetrics);
 
@@ -202,6 +223,8 @@ export function calculateEngagement(
 
     engagement_rate_pct:
       engagementRate,
+
+    engagement_rate_reach_pct: null,
   };
 }
 
@@ -383,6 +406,14 @@ export function normalizeCollectionError(
     "missing_metrics",
     "missing_metadata",
     "adapter_not_implemented",
+    "credential_not_configured",
+    "unsupported_auth_mode",
+    "invalid_media_id",
+    "media_not_found_or_inaccessible",
+    "invalid_or_unsupported_request",
+    "network_error",
+    "collection_failed",
+    "metrics_incomplete",
   ]);
 
   if (
@@ -492,6 +523,19 @@ export function buildAnalyticsRow({
       scheduledDate.getTime()
     ) / 60_000;
 
+  const mediaFormat = publication.platform === "instagram"
+    ? [observation.mediaFormat, publication.mediaFormat].find(value => ["image", "carousel", "reel"].includes(value)) ?? null
+    : null;
+  const rawMetrics = { ...observation.metrics };
+  if (publication.platform === "instagram") {
+    rawMetrics.replies = null;
+    rawMetrics.quotes = null;
+    if (mediaFormat !== "reel") {
+      rawMetrics.avg_watch_time_ms = null;
+      rawMetrics.total_watch_time_ms = null;
+    }
+  }
+
   return {
     content_id:
       publication.contentId,
@@ -591,9 +635,9 @@ export function buildAnalyticsRow({
     source_media_count:
       publication.sourceMediaCount,
 
-    ...calculateEngagement(
-      observation.metrics
-    ),
+    ...calculateEngagement(rawMetrics, publication.platform),
+
+    media_format: mediaFormat,
 
     collection_status:
       normalizeCollectionStatus(
@@ -603,6 +647,82 @@ export function buildAnalyticsRow({
     collection_error:
       normalizeCollectionError(
         observation.error
+      ),
+  };
+}
+
+
+export function deriveInstagramMetrics(rawMetrics = {}) {
+  const metrics = normalizeMetrics(rawMetrics);
+  function validCount(value) {
+    return (
+      Number.isSafeInteger(value) &&
+      value >= 0
+    );
+  }
+
+  function calculateRate(
+    numerator,
+    denominator
+  ) {
+    if (
+      !validCount(numerator) ||
+      !validCount(denominator) ||
+      denominator === 0
+    ) {
+      return null;
+    }
+
+    return Number(
+      (
+        numerator /
+        denominator *
+        100
+      ).toFixed(4)
+    );
+  }
+
+  const components = [
+    metrics.likes,
+
+    metrics.comments,
+
+    metrics.shares,
+
+    metrics.saves,
+  ];
+
+  let interactions = null;
+
+  if (components.every(validCount)) {
+    const total =
+      components.reduce(
+        (sum, value) =>
+          sum + value,
+        0
+      );
+
+    if (Number.isSafeInteger(total)) {
+      interactions = total;
+    }
+  }
+
+  return {
+    ...metrics,
+
+    total_interactions:
+      interactions,
+
+    engagement_rate_pct:
+      calculateRate(
+        interactions,
+        metrics.views
+      ),
+
+    engagement_rate_reach_pct:
+      calculateRate(
+        interactions,
+        metrics.reach
       ),
   };
 }

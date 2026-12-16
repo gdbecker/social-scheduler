@@ -1,14 +1,18 @@
 # Social Scheduler
 
-[![Social Scheduler Tests](https://github.com/gdbecker/social-scheduler/actions/workflows/tests.yml/badge.svg)](https://github.com/YOUR_USERNAME/social-scheduler/actions/workflows/tests.yml)
+[![Social Scheduler Tests](https://github.com/gdbecker/social-scheduler/actions/workflows/tests.yml/badge.svg)](https://github.com/gdbecker/social-scheduler/actions/workflows/tests.yml)
 
-Social Scheduler is a lightweight, configuration-driven social media publishing and analytics system for Threads, Bluesky, and Mastodon.
+Social Scheduler is a lightweight, configuration-driven social media publishing and analytics system supporting Threads, Bluesky, Mastodon and Instagram.
 
-Developed as part of Garrett's Dev Desk, it consolidates multi-account content distribution, scheduled publishing, publication history, credential maintenance, and campaign performance collection into one maintainable Node.js project.
+Developed as part of Garrett's Dev Desk, the project consolidates multi-account content distribution, scheduled publishing, multimedia preparation, publication history, credential maintenance and campaign performance collection into a maintainable Node.js system.
 
-Publishing is orchestrated through Cloudflare Workers and GitHub Actions, while read-only analytics can be exported locally as CSV and JSON for content performance analysis.
+Publishing is orchestrated through Cloudflare Workers and GitHub Actions. Instagram supports single images, educational carousels and Reels through Meta's Unified Login API.
 
-The project prioritizes practical automation, transparent data structures, and minimal infrastructure requirements.
+Independent production credential monitoring helps identify authentication failures and upcoming credential expiration.
+
+Read-only analytics can be collected locally and consolidated into unified CSV and JSON reports for campaign evaluation and integration with external analytical systems.
+
+The project prioritizes practical automation, transparent data structures, operational safeguards and minimal infrastructure requirements.
 
 Developed as part of [Garrett's Dev Desk](https://garrettsdevdesk.com).
 
@@ -37,6 +41,9 @@ Rather than attempting to eliminate the differences between platforms, Social Sc
 - Image attachments and accessibility descriptions.
 - Connected reply chains on Bluesky and Mastodon.
 - Threads image, video, and carousel support.
+- Instagram JPEG images, ordered image carousels, and MP4 Reels.
+- FFmpeg media preparation and FFprobe validation.
+- Cloudflare-triggered publishing, production credential monitoring, and unified four-platform analytics.
 - Independent publication history for each destination.
 - Configurable publishing windows and lateness limits.
 - Offline content validation and dry runs.
@@ -47,21 +54,22 @@ Rather than attempting to eliminate the differences between platforms, Social Sc
 
 ## Supported Platforms
 
-| Capability | Threads | Bluesky | Mastodon |
-| --- | --- | --- | --- |
-| Text publishing | Yes | Yes | Yes |
-| Image publishing | Yes | Yes | Yes |
-| Multiple images | Yes | Yes | Yes |
-| Video publishing | Yes | No | No |
-| Alt text | Yes | Yes | Yes |
-| Automatic text splitting | No | Yes | Yes |
-| Connected replies | No | Yes | Yes |
-| Platform overrides | Yes | Yes | Yes |
-| Instance-specific limits | N/A | N/A | Yes |
-| Visibility controls | No | No | Yes |
-| Content warnings | No | No | Yes |
-| Automated token renewal | Yes | N/A | N/A |
-| Independent publication tracking | Yes | Yes | Yes |
+| Capability | Threads | Bluesky | Mastodon | Instagram |
+| --- | --- | --- | --- | --- |
+| Text-only publishing | Yes | Yes | Yes | No |
+| Image publishing | Yes | Yes | Yes | JPEG |
+| Multiple images | Yes | Yes | Yes | Image carousel |
+| Video publishing | Yes | No | No | MP4 Reel |
+| Alt text | Yes | Yes | Yes | Images |
+| Automatic text splitting | No | Yes | Yes | No |
+| Connected replies | No | Yes | Yes | No |
+| Platform overrides | Yes | Yes | Yes | Yes |
+| Instance-specific limits | N/A | N/A | Yes | N/A |
+| Visibility controls | No | No | Yes | No |
+| Content warnings | No | No | Yes | No |
+| Automated token renewal | Yes | N/A | N/A | No (Unified Login) |
+| Independent publication tracking | Yes | Yes | Yes | Yes |
+| Read-only analytics | Yes | Yes | Yes | Yes |
 
 This table describes the capabilities implemented by Social Scheduler, not the complete capabilities of each platform's API.
 
@@ -79,14 +87,17 @@ flowchart TD
     B --> F[Threads Adapter]
     B --> G[Bluesky Adapter]
     B --> H[Mastodon Adapter]
+    B --> M[Instagram Adapter]
 
     F --> I[Threads API]
     G --> J[Bluesky API]
     H --> K[Mastodon API]
+    M --> N[Instagram API]
 
     I --> L[Publication History]
     J --> L
     K --> L
+    N --> L
 
     L --> A
 ```
@@ -99,7 +110,8 @@ Each platform maintains its own publication state, allowing one destination to s
 
 - Node.js 24 or later
 - JavaScript ES modules
-- GitHub Actions
+- GitHub Actions and Cloudflare Workers
+- FFmpeg and FFprobe (Instagram media)
 - GitHub repository secrets and variables
 - JSON configuration and content storage
 - Native Fetch API
@@ -114,14 +126,16 @@ Social Scheduler does not require a database, a continuously running application
 
 ```text
 social-scheduler/
-├── .github/workflows/    # Publishing, renewal and CI
+├── .github/workflows/    # Publishing, renewal, health monitoring and CI
 ├── config/              # Scheduler and account settings
 ├── docs/                # Detailed documentation
 ├── examples/            # Example content entries
 ├── media/               # Shared media library
 ├── posts/               # Content queue and history
 ├── scripts/
-│   ├── auth/            # Threads token management
+│   ├── analytics/       # Read-only performance collection
+│   ├── auth/            # Authentication and health checks
+│   ├── instagram/       # Media preparation and validation
 │   ├── migration/       # Legacy migration utilities
 │   ├── platforms/       # Platform adapters
 │   ├── shared/          # Reusable scheduler utilities
@@ -145,7 +159,7 @@ social-scheduler/
 - Appropriate API credentials
 - GitHub CLI for automated Threads secret renewal
 
-A public GitHub repository or another publicly accessible media host is required when Threads needs to retrieve repository-hosted media.
+FFmpeg and FFprobe are required for Instagram media preparation and local Instagram previews. Threads needs publicly accessible media URLs; the initial Instagram adapter requires commit-pinned media from a public GitHub repository.
 
 ### Installation
 
@@ -263,13 +277,14 @@ Dry runs do not authenticate with social platforms, upload media, publish conten
 
 ## Automated Publishing
 
-GitHub Actions provides three independent workflows.
+GitHub Actions provides four workflows. Cloudflare initiates scheduled publishing dispatches.
 
 | Workflow | Responsibility |
 | --- | --- |
 | Social Scheduler | Process eligible content and persist publication history |
 | Refresh Threads Tokens | Maintain long-lived Threads access tokens |
 | Social Scheduler Tests | Run automated regression tests |
+| Social Scheduler Credential Health | Verify production credentials daily |
 
 The default publishing windows use the America/New_York timezone.
 
@@ -280,7 +295,7 @@ The default publishing windows use the America/New_York timezone.
 | 3:00 PM | 3:02–4:00 PM |
 | 6:00 PM | 6:07–7:00 PM |
 
-Scheduled workflow execution is best-effort. GitHub Actions may delay or omit scheduled runs.
+Scheduled workflow execution is best-effort. Cloudflare dispatches publishing workflows during the configured windows, but GitHub runner availability and API processing can delay execution.
 
 The scheduler applies a maximum lateness threshold and checks publication eligibility to reduce unexpected delayed posting.
 
@@ -293,6 +308,9 @@ GitHub repository variables control automated operations.
 | `SOCIAL_PUBLISHING_ENABLED` | Permit live GitHub publishing |
 | `SOCIAL_SCHEDULE_ENABLED` | Permit scheduled publishing |
 | `THREADS_TOKEN_REFRESH_ENABLED` | Permit real token renewal |
+| `INSTAGRAM_PUBLISHING_ENABLED` | Permit Instagram writes |
+| `INSTAGRAM_AUTOMATION_ENABLED` | Permit unattended Instagram publishing |
+| `SOCIAL_CREDENTIAL_HEALTH_ENABLED` | Permit scheduled credential verification |
 
 New installations should initially set these variables to `false`.
 
@@ -321,7 +339,7 @@ These safeguards reduce duplicate-publication risks but do not provide an exactl
 ## Social Media Analytics
 
 Social Scheduler includes a read-only analytics component
-for Threads, Bluesky, and Mastodon.
+for Threads, Bluesky, Mastodon, and Instagram.
 
 The analytics subsystem connects existing publication
 history with available platform engagement metrics.
@@ -334,8 +352,9 @@ Exports include:
 - Scheduling delay and post age.
 - Content characteristics.
 - Likes, replies, reposts, and other supported metrics.
-- Calculated core interaction totals.
-- View-based engagement rates where available.
+- Calculated platform-specific core interaction totals.
+- Instagram media format, reach, comments, saves, and optional Reel watch time.
+- View-based engagement rates where available, and Instagram reach-based rates.
 - Collection status and data quality summaries.
 
 ### Export Analytics
@@ -415,6 +434,9 @@ npm run test:bluesky
 npm run test:threads
 npm run test:threads-auth
 npm run test:mastodon
+npm run test:instagram-all
+npm run test:analytics-all
+npm run test:production-credentials
 ```
 
 The test suite covers shared utilities, scheduling eligibility, account routing, publication states, platform request preparation, authentication behavior, media handling, and failure recovery.
@@ -430,6 +452,10 @@ The production API integrations have also been exercised through controlled live
 - [Troubleshooting](docs/troubleshooting.md)
 - [Legacy Migration](docs/migration.md)
 - [Credential Maintenance](docs/credential-maintenance.md)
+- [Instagram Content Preparation](docs/instagram-content.md)
+- [Instagram Publishing](docs/instagram-publishing.md)
+- [Instagram Analytics](docs/instagram-analytics.md)
+- [Social Intelligence Handoff](docs/instagram-analytics-migration.md)
 
 ## Project Scope
 

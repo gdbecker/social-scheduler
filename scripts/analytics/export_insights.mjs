@@ -55,6 +55,10 @@ import {
 } from "./platforms/mastodon.mjs";
 
 import {
+  createInstagramAnalyticsAdapter,
+} from "./platforms/instagram.mjs";
+
+import {
   buildQualityReport,
   createProgressReporter,
   printQualityReport,
@@ -64,7 +68,9 @@ import {
 // ANALYTICS CONFIGURATION
 // ==================================================
 
+// Additive fields retain schema v1 for existing consumers.
 export const ANALYTICS_SCHEMA_VERSION = 1;
+export const ANALYTICS_EXPORT_COLUMNS = CSV_COLUMNS;
 
 const DEFAULT_OUTPUT_DIRECTORY =
   path.join(ROOT_DIR, "analytics");
@@ -319,6 +325,15 @@ export function createObservationCollector({
         fetchImpl,
       }),
     ],
+
+    [
+      "instagram",
+
+      createInstagramAnalyticsAdapter({
+        env,
+        fetchImpl,
+      }),
+    ],
   ]);
 
   return async function collectObservation(
@@ -470,7 +485,9 @@ export async function buildAnalyticsExport({
 
     try {
       observation =
-        await observationCollector(
+        options.offline || options.preview
+          ? createEmptyObservation()
+          : await observationCollector(
           publication,
           {
             config,
@@ -514,6 +531,25 @@ export async function buildAnalyticsExport({
         reason:
           "observation_collection_failed",
       });
+    }
+
+    if (publication.platform === "instagram") {
+      const diagnostic = observation.diagnostic;
+      if (diagnostic && ["account_verification", "media_metadata", "insights"].includes(diagnostic.stage)) {
+        warnings.push({
+          contentId: publication.contentId,
+          platform: "instagram",
+          remoteReference: publication.remoteReference,
+          reason: "instagram_collection_diagnostic",
+          stage: diagnostic.stage,
+          httpStatus: Number.isInteger(diagnostic.httpStatus) ? diagnostic.httpStatus : null,
+          apiCode: Number.isInteger(diagnostic.apiCode) ? diagnostic.apiCode : null,
+        });
+      }
+      for (const [metric, reason] of Object.entries(observation.metricIssues ?? {})) {
+        warnings.push({ contentId: publication.contentId, platform: "instagram",
+          remoteReference: publication.remoteReference, reason: "instagram_metric_unavailable", metric, detail: reason });
+      }
     }
 
     const observedAt =
@@ -694,7 +730,7 @@ export function writeAnalyticsExport(
   const csv = toCsv(
     snapshot.rows,
 
-    CSV_COLUMNS,
+    ANALYTICS_EXPORT_COLUMNS,
 
     {
       spreadsheetSafe: true,
@@ -766,9 +802,9 @@ ignoring capitalization and surrounding whitespace.
 Use --quiet to suppress intermediate progress messages.
 The final export summary is still displayed.
 
-Live analytics is available for Threads, Bluesky and Mastodon.
+Live analytics is available for Threads, Bluesky, Mastodon, and Instagram.
 Bluesky public reads do not require authentication.
-Threads and Mastodon require configured analytics credentials.
+Threads, Mastodon, and Instagram require configured analytics credentials.
 Use --offline to export without API requests.
 Use --preview to inspect the queue without API requests or file writes.
 `);
@@ -846,6 +882,8 @@ function printSummary(snapshot) {
 
     excludedByMetadataFilter:
       snapshot.summary.excludedByMetadataFilter,
+
+
   });
 
   console.log("");
@@ -871,7 +909,7 @@ function printSummary(snapshot) {
 
   if (snapshot.warnings.length) {
     console.log("");
-    console.log("Discovery warnings:");
+    console.log("Discovery and collection warnings:");
 
     for (const warning of
       snapshot.warnings.slice(0, 20)
@@ -987,7 +1025,7 @@ async function main() {
   } else {
     console.log(
       "Live analytics collection enabled for " +
-      "Threads, Bluesky and Mastodon."
+      "Threads, Bluesky, Mastodon, and Instagram."
     );
 
     const counts =

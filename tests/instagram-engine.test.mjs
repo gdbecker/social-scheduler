@@ -37,6 +37,8 @@ function createFixture(
 
     runtimeEnabled = true,
 
+    dryRun = false,
+
     failPreparation = false,
 
     failPublication = false,
@@ -59,7 +61,7 @@ function createFixture(
       "manual",
 
     DRY_RUN:
-      "false",
+      String(dryRun),
 
     TARGET_PLATFORM:
       "instagram",
@@ -220,9 +222,10 @@ function createFixture(
         "publishing"
       );
 
-      assert.ok(
-        saved[0].platforms.instagram
-          .pending_publication
+      assert.equal(
+        saved[0].platforms.instagram.pending_publication.creation_id,
+        "10001",
+        "Creation ID must be saved before the remote write."
       );
 
       if (failPublication) {
@@ -478,6 +481,8 @@ test("Ambiguous Instagram writes are not retried automatically", async (t) => {
     diagnostic
   );
 
+  assert.equal(fixture.readState().pending_publication.creation_id, "10001");
+
   await fixture.run();
 
   assert.equal(
@@ -485,4 +490,25 @@ test("Ambiguous Instagram writes are not retried automatically", async (t) => {
     1,
     "An ambiguous publication must not be retried"
   );
+});
+
+
+test("Instagram dry run returns correct preview segment metadata without API calls or queue changes", async (t) => {
+  const fixture = createFixture(t, { runtimeEnabled: false, dryRun: true });
+  const { createOfflinePreview } = await import("../scripts/shared/publication.mjs");
+  const { validatePlatformPost } = await import("../scripts/shared/validation.mjs");
+  const config = loadConfig();
+  const original = fixture.readFile();
+  const post = validatePlatformPost(JSON.parse(original)[0], "instagram", config);
+  const [segment] = createOfflinePreview(post, config);
+  assert.equal(segment.index, 0);
+  assert.equal(segment.mediaCount, 1);
+  assert.equal(segment.graphemes, 30);
+  assert.equal(segment.bytes, Buffer.byteLength(segment.text));
+  const result = await fixture.run();
+  assert.equal(result.previewed, 1);
+  assert.equal(result.previewedSegments, 1);
+  assert.equal(result.error, 0);
+  assert.deepEqual(fixture.calls, { prepare: 0, publish: 0 });
+  assert.equal(fixture.readFile(), original);
 });

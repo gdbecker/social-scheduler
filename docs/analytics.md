@@ -29,7 +29,7 @@ Modules are located under `scripts/analytics/`.
 ## Current Implementation
 
 Social Scheduler supports live, read-only analytics
-collection across Threads, Bluesky, and Mastodon.
+collection across Threads, Bluesky, Mastodon, and Instagram.
 
 Each analytics adapter retrieves available platform
 metrics and publication metadata using remote
@@ -37,17 +37,19 @@ identifiers stored in the scheduler's publication history.
 
 All platforms use the same normalized CSV schema.
 
-| Capability | Threads | Bluesky | Mastodon |
-| --- | --- | --- | --- |
-| Views | Where available | Unavailable | Unavailable |
-| Likes or favorites | Yes | Yes | Yes |
-| Replies | Yes | Yes | Yes |
-| Reposts or boosts | Yes | Yes | Yes |
-| Quotes | Yes | Yes | Server-dependent |
-| Shares | Where available | Unavailable | Unavailable |
-| Published text | Yes | Yes | Source endpoint |
-| Publication URL | Yes | Yes | Yes |
-| Media count | Yes | Yes | Yes |
+| Capability | Threads | Bluesky | Mastodon | Instagram |
+| --- | --- | --- | --- | --- |
+| Views | Where available | Unavailable | Unavailable | Where available |
+| Likes or favorites | Yes | Yes | Yes | Where available |
+| Replies | Yes | Yes | Yes | Unavailable (separate comments field) |
+| Reposts or boosts | Yes | Yes | Yes | Optional |
+| Quotes | Yes | Yes | Server-dependent | Unavailable |
+| Shares | Where available | Unavailable | Unavailable | Where available |
+| Reach, comments, saves | Unavailable | Unavailable | Unavailable | Where available |
+| Watch time | Unavailable | Unavailable | Unavailable | Optional Reel metrics |
+| Published text | Yes | Yes | Source endpoint | Queue estimate when Unified Login caption unavailable |
+| Publication URL | Yes | Yes | Yes | Where available |
+| Media count | Yes | Yes | Yes | Carousel count from queue when API unavailable |
 
 Unavailable metrics remain null in JSON and blank in CSV.
 
@@ -134,7 +136,10 @@ Confirmed segments from partial or uncertain publications
 may be included when sufficient publication evidence exists.
 
 Entries without valid remote identifiers or publication
-timestamps are reported rather than fabricated.
+timestamps are reported rather than fabricated. Missing-history
+warnings can include older posted states outside the selected
+range because there is no confirmed segment timestamp to filter.
+A legacy posted status alone is not a collectable remote reference.
 
 ## Metric Definitions
 
@@ -152,12 +157,13 @@ and blank in CSV.
 
 Confirmed zero counts remain numeric zero.
 
-Core interactions are defined as:
+Core interactions for Threads, Bluesky and Mastodon are defined as:
 
 Likes + Replies + Reposts
 
-Core interaction totals are only calculated when all
-three components are available.
+Instagram core interactions are likes + comments + shares + saves.
+Each platform-specific total requires every component to be available.
+Meta-reported total interactions are retained separately.
 
 Engagement rate is defined as:
 
@@ -166,7 +172,8 @@ Core interactions / Views * 100
 Engagement rate remains unavailable when view counts
 are missing or zero.
 
-Quotes and shares are retained as separate metrics.
+Quotes and shares are retained as separate metrics. Instagram also
+calculates a separate reach-based rate when reach is positive.
 
 Cross-platform engagement rates should not be treated
 as automatically comparable.
@@ -576,6 +583,8 @@ npm run test:analytics
 npm run test:analytics-threads
 npm run test:analytics-bluesky
 npm run test:analytics-mastodon
+npm run test:instagram-analytics
+npm run test:analytics-all
 npm test
 ```
 
@@ -698,6 +707,13 @@ Expected metrics for Mastodon:
 
 Mastodon quote counts are optional.
 
+Expected metrics for Instagram are views, reach, likes, comments,
+shares, and saves. Reposts, Meta-reported interactions and Reel
+watch-time measurements are optional.
+
+The shared export metric list is not an API request list. Each
+adapter requests and evaluates its own supported metrics.
+
 Threads expected coverage is a reporting benchmark,
 not a guarantee that every metric will be returned.
 
@@ -786,7 +802,7 @@ Run every analytics test suite:
 npm run test:analytics-all
 ```
 
-Run three-platform integration tests:
+Run the original three-platform and four-adapter integration tests:
 
 ```bash
 npm run test:analytics-integration
@@ -800,3 +816,35 @@ npm test
 
 Integration tests use synthetic publication histories
 and mocked platform API responses.
+
+## Instagram Analytics
+
+Social Scheduler supports read-only Instagram media
+Insights through its Unified Login analytics adapter.
+
+Images, carousels and Reels recorded in publication
+history are eligible for analytics collection.
+
+All four platforms use a shared analytical schema defined
+in scripts/analytics/metrics.mjs.
+
+Instagram extends the schema with media format, reach,
+comments, saves, platform-reported interaction totals,
+optional Reel watch-time metrics, and reach-based
+engagement rates.
+
+Instagram core interactions are calculated as:
+
+likes + comments + shares + saves
+
+Existing Threads, Bluesky and Mastodon interaction
+definitions remain unchanged.
+
+Unavailable metrics remain null in JSON and blank in CSV.
+
+A carousel represents one published parent media object.
+
+See:
+
+- [Instagram Analytics](instagram-analytics.md)
+- [Social Intelligence Migration](instagram-analytics-migration.md)

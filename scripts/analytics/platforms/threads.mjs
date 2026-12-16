@@ -8,7 +8,6 @@ import {
 } from "../../shared/http.mjs";
 
 import {
-  METRIC_FIELDS,
   normalizeMetric,
   normalizeMetrics,
   createEmptyObservation,
@@ -20,6 +19,12 @@ import {
 
 const API_HOST =
   "https://graph.threads.net";
+
+// The shared export schema includes metrics from other platforms.
+// Only request and require fields actually supported by Threads.
+export const THREADS_INSIGHT_METRICS = Object.freeze([
+  "views", "likes", "replies", "reposts", "quotes", "shares",
+]);
 
 const CORE_METRICS = Object.freeze([
   "likes",
@@ -315,7 +320,7 @@ export function parseThreadsInsights(
 
   const metrics =
     Object.fromEntries(
-      METRIC_FIELDS.map(
+      THREADS_INSIGHT_METRICS.map(
         (field) => [field, null]
       )
     );
@@ -327,7 +332,7 @@ export function parseThreadsInsights(
   for (const item of response.data) {
     const name = item?.name;
 
-    if (!METRIC_FIELDS.includes(name)) {
+    if (!THREADS_INSIGHT_METRICS.includes(name)) {
       continue;
     }
 
@@ -544,7 +549,7 @@ export async function fetchThreadsInsights({
 
   try {
     return await fetchMetrics(
-      METRIC_FIELDS
+      THREADS_INSIGHT_METRICS
     );
 
   } catch (error) {
@@ -819,7 +824,7 @@ export function createThreadsAnalyticsAdapter({
     // ----------------------------------------
 
     const availableMetrics =
-      METRIC_FIELDS.filter(
+      THREADS_INSIGHT_METRICS.filter(
         (field) =>
           metrics[field] !== null
       );
@@ -845,7 +850,7 @@ export function createThreadsAnalyticsAdapter({
       completeMetadata &&
       insightsCollected &&
       availableMetrics.length ===
-        METRIC_FIELDS.length &&
+        THREADS_INSIGHT_METRICS.length &&
       errors.length === 0
     ) {
       status = "success";
@@ -873,7 +878,7 @@ export function createThreadsAnalyticsAdapter({
     if (
       insightsCollected &&
       availableMetrics.length <
-        METRIC_FIELDS.length
+        THREADS_INSIGHT_METRICS.length
     ) {
       errors.push(
         "missing_metrics"

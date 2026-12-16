@@ -67,7 +67,11 @@ The workflow requests multiple executions within each window.
 
 GitHub Actions may delay or omit scheduled executions.
 
-The default maximum lateness is 60 minutes.
+The maximum lateness is controlled by `config/scheduler.json`
+(`scheduler.max_lateness_minutes`) and may be overridden by
+`MAX_LATENESS_MINUTES`. Review the intended production limit before
+deployment. A conservative limit is 60 minutes; larger values can
+allow posts to be published in a later window or on the following day.
 
 A post may remain queued until a permitted execution evaluates it.
 
@@ -78,6 +82,9 @@ A post may remain queued until a permitted execution evaluates it.
 | SOCIAL_PUBLISHING_ENABLED | Permit live publishing |
 | SOCIAL_SCHEDULE_ENABLED | Permit scheduled publishing |
 | THREADS_TOKEN_REFRESH_ENABLED | Permit Threads token renewal |
+| INSTAGRAM_PUBLISHING_ENABLED | Permit Instagram publishing |
+| INSTAGRAM_AUTOMATION_ENABLED | Permit scheduled Instagram publishing |
+| SOCIAL_CREDENTIAL_HEALTH_ENABLED | Permit daily credential monitoring |
 
 ### Normal Production
 

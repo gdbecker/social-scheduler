@@ -1,7 +1,87 @@
-
 # Changelog
 
 Notable development milestones for Social Scheduler.
+
+## 1.2.0 — Instagram and Production Monitoring
+
+### Authentication
+
+- Added Instagram Unified Login support.
+- Added assigned Instagram account discovery.
+- Added account identity and credential verification.
+- Added dashboard-generated token validation.
+- Added publishing and analytics capability checks.
+
+### Multimedia Content Preparation
+
+- Added Instagram image, carousel and Reel formats.
+- Extended universal platform-specific content overrides.
+- Added caption and hashtag validation.
+- Added FFmpeg media preparation.
+- Added FFprobe media inspection.
+- Added offline Instagram content previews.
+- Added commit-pinned media URL support.
+
+### Instagram Publishing
+
+- Added single-image publishing.
+- Added ordered image carousel publishing.
+- Added Reel publishing and feed-sharing options.
+- Added bounded media container processing.
+- Integrated Instagram into the universal publishing engine.
+- Added independent publishing and automation controls.
+- Preserved pending and published media identifiers, including the
+  Instagram creation ID before the remote publication request.
+- Corrected Instagram dry-run segment metadata.
+- Expanded publishing regression tests.
+
+### Production Monitoring
+
+- Added independent production credential verification.
+- Added configuration-driven credential target discovery.
+- Added daily GitHub Actions health checks.
+- Added credential expiration metadata and warnings.
+- Added sanitized production health reports.
+- Added intentional failure notification testing.
+- Expanded credential recovery documentation.
+
+### Analytics
+
+- Added read-only Instagram media Insights collection.
+- Added individual media Insights diagnostics with sanitized failure stages and HTTP/API codes.
+- Excluded Facebook Login-only metadata from Unified Login requests; retained ownership checks and safe Reel classification.
+- Added image, carousel and Reel classification.
+- Added reach, comments, saves and platform interaction totals.
+- Added optional Reel watch-time metric support.
+- Added Instagram-specific engagement calculations.
+- Added reach-based engagement rates.
+- Expanded the shared analytical schema.
+- Consolidated four-platform observations into unified reports.
+- Preserved original three-platform interaction definitions.
+- Expanded metric normalization and quality reporting.
+- Added four-platform export regression tests using all four real
+  adapters with mocked HTTP responses.
+- Kept Threads API metric requests and completeness independent of
+  the expanded cross-platform output schema.
+
+### Architecture and Documentation
+
+- Preserved existing Cloudflare scheduling infrastructure.
+- Maintained separation between publishing and analytics.
+- Preserved the universal publication history.
+- Added Instagram publishing and analytics documentation.
+- Added Social Intelligence migration documentation.
+- Added no new npm dependencies for Instagram integration.
+
+### Operational Limitations
+
+- Initial Instagram media delivery uses public GitHub assets.
+- Analytics availability varies by API and media type.
+- Credential checks are periodic rather than continuous.
+- Publication persistence depends on successful workflow
+  execution and Git synchronization.
+- Analytics collection is based on scheduler publication
+  history rather than account-wide media discovery.
 
 ## 1.1.0 — External Scheduling and Campaign Analytics
 

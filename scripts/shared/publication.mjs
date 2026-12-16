@@ -75,7 +75,15 @@ export function createOfflinePreview(
 
     return [
       {
+        index: 0,
+
         text: prepared.caption,
+
+        graphemes: graphemeCount(prepared.caption),
+
+        bytes: utf8ByteCount(prepared.caption),
+
+        mediaCount: prepared.media.length,
 
         media: prepared.media,
 
@@ -488,10 +496,9 @@ export async function processPublication({
       `Instagram publishing disabled: ${task.id}`
     );
 
-    return {
-      status: "disabled",
+    return createResult("disabled", 0, {
       reason: "instagram_runtime_disabled",
-    };
+    });
   }
 
   // ------------------------------------------
@@ -636,7 +643,7 @@ export async function processPublication({
         attempted_at: timestamp(),
 
         ...(
-          platform === "threads" &&
+          ["threads", "instagram"].includes(platform) &&
           typeof segment.creationId === "string"
             ? {
                 creation_id: segment.creationId,

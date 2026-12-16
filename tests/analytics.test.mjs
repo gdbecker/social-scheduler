@@ -1502,6 +1502,8 @@ test("Unreadable queue files block an export", async () => {
 test("Collection failures remain separate from zero engagement", async () => {
   const snapshot =
     await createSnapshot({
+      // Exercise the live collection path with the injected mock.
+      options: { offline: false },
       async observationCollector(
         publication
       ) {

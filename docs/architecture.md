@@ -3,7 +3,7 @@
 ## 1. Overview
 
 Social Scheduler is a modular publishing engine that coordinates
-scheduled content distribution across Threads, Bluesky, and Mastodon.
+scheduled content distribution across Threads, Bluesky, Mastodon, and Instagram.
 
 The system was developed to consolidate previously independent
 publishing workflows into a shared, maintainable architecture.
@@ -43,7 +43,7 @@ repeating the request.
 
 ### Minimal Infrastructure
 
-The project uses GitHub Actions, repository-based JSON files, native
+The project uses Cloudflare Workers, GitHub Actions, repository-based JSON files, native
 Node.js functionality, and a small dependency footprint.
 
 No dedicated database or continuously running server is required.
@@ -54,6 +54,7 @@ No dedicated database or continuously running server is required.
 flowchart LR
     U[Content Author] --> Q[GitHub Repository]
     Q --> W[GitHub Actions]
+    X[Cloudflare Scheduler] --> W
     W --> E[Scheduler Engine]
 
     S[GitHub Secrets] --> E
@@ -62,6 +63,7 @@ flowchart LR
     E --> T[Threads]
     E --> B[Bluesky]
     E --> M[Mastodon]
+    E --> I[Instagram]
 
     E --> H[Publication History]
     H --> Q
@@ -212,6 +214,17 @@ The adapter:
 - Generates deterministic idempotency keys.
 
 Server behavior may vary between Mastodon installations.
+
+### Instagram
+
+Instagram uses Unified Login and a media-container publishing flow.
+FFprobe validates JPEG and H.264 MP4 media; commit-pinned GitHub URLs
+provide assets for Meta ingestion. Image carousels use child containers
+and one published parent. Reels and carousels each produce a single
+published media reference. The engine retains the pending creation ID
+before publishing and requires reconciliation after ambiguous writes.
+
+Publishing and automatic scheduling are controlled independently.
 
 ## 6. Content Data Model
 
@@ -449,6 +462,10 @@ Bluesky uses unauthenticated public AppView requests.
 Mastodon uses dedicated local read-only application
 credentials and configured instance origins.
 
+Instagram uses separate local Unified Login analytics credentials.
+Each adapter owns its supported API metrics; the shared row schema
+contains the union of all supported output measurements.
+
 ### Persistence
 
 Generated CSV and JSON analytics files are stored locally
@@ -484,4 +501,7 @@ No additional GitHub Actions workflow, Cloudflare Worker,
 database, or paid hosting service is required.
 
 The existing Cloudflare scheduling infrastructure remains
-responsible only for initiating publishing workflows.
+responsible only for initiating publishing workflows. The independent
+daily GitHub Actions credential health workflow checks configured
+production publishing credentials and operator-maintained expiration
+metadata, without publishing or collecting analytics.

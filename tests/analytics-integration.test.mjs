@@ -53,6 +53,20 @@ const THREADS_TOKEN =
 const MASTODON_TOKEN =
   "test-mastodon-analytics-token";
 
+const INSTAGRAM_USER_ID = "17841400000000001";
+const INSTAGRAM_ID = "18000000000000001";
+const INSTAGRAM_TOKEN = "test-instagram-analytics-token";
+const INSTAGRAM_METRICS = Object.freeze({
+  views: 1240,
+  reach: 860,
+  likes: 42,
+  comments: 8,
+  shares: 12,
+  saved: 24,
+  reposts: 0,
+  total_interactions: 86,
+});
+
 const env = {
   THREADS_GARRETTS_DEV_DESK_USER_ID:
     "10001",
@@ -65,6 +79,12 @@ const env = {
 
   MASTODON_GDD_ANALYTICS_ACCESS_TOKEN:
     MASTODON_TOKEN,
+
+  INSTAGRAM_AUTH_MODE: "unified_login",
+  INSTAGRAM_API_VERSION: "v25.0",
+  INSTAGRAM_GDD_USER_ID: INSTAGRAM_USER_ID,
+  INSTAGRAM_GDD_USERNAME: "gdd_example",
+  INSTAGRAM_GDD_ANALYTICS_ACCESS_TOKEN: INSTAGRAM_TOKEN,
 };
 
 // ==================================================
@@ -160,6 +180,10 @@ function createMockApi({
   rateLimitBluesky = false,
 
   failMastodonSource = false,
+
+  rateLimitInstagram = false,
+
+  failInstagramAuthentication = false,
 } = {}) {
   const calls = [];
 
@@ -182,6 +206,8 @@ function createMockApi({
 
       method:
         options.method ?? "GET",
+
+      metric: url.searchParams.get("metric"),
     });
 
     // Every analytics request must be read-only.
@@ -235,6 +261,15 @@ function createMockApi({
             { status: 401 }
           );
         }
+
+        // A shared output schema must not leak Instagram-only metrics
+        // into a Threads API request. Simulate the real API rejecting it.
+        const requested = url.searchParams.get("metric")?.split(",") ?? [];
+        const allowed = ["views", "likes", "replies", "reposts", "quotes", "shares"];
+        if (requested.some(name => !allowed.includes(name))) {
+          return Response.json({ error: { code: 100 } }, { status: 400 });
+        }
+        assert.deepEqual(requested, allowed);
 
         const metrics = {
           views: 1000,
@@ -419,6 +454,47 @@ function createMockApi({
       }
     }
 
+    // ----------------------------------------
+    // Instagram (real adapter + read-only Graph API mock)
+    // ----------------------------------------
+
+    if (url.origin === "https://graph.facebook.com") {
+      assert.equal(authorization, `Bearer ${INSTAGRAM_TOKEN}`);
+      assert.equal(url.searchParams.has("access_token"), false);
+
+      if (failInstagramAuthentication) {
+        return Response.json({ error: { code: 190 } }, { status: 401 });
+      }
+
+      if (url.pathname === "/v25.0/me/assigned_instagram_accounts") {
+        return Response.json({ data: [{ id: INSTAGRAM_USER_ID, username: "gdd_example" }] });
+      }
+
+      if (url.pathname === `/v25.0/${INSTAGRAM_ID}`) {
+        const fields = url.searchParams.get("fields")?.split(",") ?? [];
+        if (fields.some(field => ["caption", "media_product_type"].includes(field))) {
+          return Response.json({ error: { code: 100 } }, { status: 400 });
+        }
+        return Response.json({
+          id: INSTAGRAM_ID,
+          owner: { id: INSTAGRAM_USER_ID },
+          username: "gdd_example",
+          media_type: "CAROUSEL_ALBUM",
+          permalink: "https://www.instagram.com/p/example/",
+          timestamp: "2027-01-05T14:16:00Z",
+        });
+      }
+
+      if (url.pathname === `/v25.0/${INSTAGRAM_ID}/insights`) {
+        const metric = url.searchParams.get("metric");
+        assert.ok(Object.hasOwn(INSTAGRAM_METRICS, metric), `Unexpected Instagram metric: ${metric}`);
+        if (rateLimitInstagram && metric === "likes") {
+          return Response.json({ error: { code: 4 } }, { status: 429 });
+        }
+        return Response.json({ data: [{ name: metric, period: "lifetime", values: [{ value: INSTAGRAM_METRICS[metric] }] }] });
+      }
+    }
+
     throw new Error(
       "Unexpected integration test API request."
     );
@@ -497,6 +573,23 @@ function createFixture(
 
     run,
   };
+}
+
+function createFourPlatformFixture(apiOptions = {}) {
+  const fixture = createFixture(apiOptions);
+  // Instagram is intentionally first chronologically so the failure
+  // isolation tests prove other platforms still run AFTER it fails.
+  fixture.items[0].platforms.instagram = {
+    status: "posted",
+    format: "carousel",
+    posts: ["Queue Instagram caption."],
+    media: [
+      { type: "image", path: "media/instagram/example-slide-01.jpg", alt: "Slide one." },
+      { type: "image", path: "media/instagram/example-slide-02.jpg", alt: "Slide two." },
+    ],
+    published_posts: [{ index: 0, id: INSTAGRAM_ID, posted_at: "2027-01-05T14:16:00Z" }],
+  };
+  return fixture;
 }
 
 function getRow(
@@ -1257,4 +1350,113 @@ test("Unified export persists campaign data and quality metadata", async (t) => 
     csv.includes(MASTODON_TOKEN),
     false
   );
+});
+
+
+// ==================================================
+// FOUR REAL ADAPTERS, ONE REPORT (MOCK HTTP)
+// ==================================================
+
+test("All four real analytics adapters consolidate into one CSV and JSON snapshot", async (t) => {
+  const { CSV_COLUMNS } = await import("../scripts/analytics/metrics.mjs");
+  const { toCsv } = await import("../scripts/analytics/csv.mjs");
+  const fixture = createFourPlatformFixture();
+  const original = structuredClone(fixture.items);
+  const snapshot = await fixture.run();
+  assert.equal(snapshot.rows.length, 4);
+  assert.equal(snapshot.summary.collectionCounts.success, 4);
+  assert.deepEqual(snapshot.rows.map(row => row.platform).sort(), ["bluesky", "instagram", "mastodon", "threads"]);
+  assert.equal(snapshot.quality_report.overall.expected_metric_coverage.coverage_pct, 100);
+  assert.equal(snapshot.quality_report.overall.unique_content, 1);
+  const instagram = getRow(snapshot, "instagram");
+  assert.equal(instagram.platform_post_id, INSTAGRAM_ID);
+  assert.equal(instagram.media_format, "carousel");
+  assert.equal(instagram.media_count, 2);
+  assert.equal(instagram.media_count_source, "queue_estimate");
+  assert.equal(instagram.post_text, "Queue Instagram caption.");
+  assert.equal(instagram.text_source, "queue_estimate");
+  assert.equal(instagram.views, 1240);
+  assert.equal(instagram.reach, 860);
+  assert.equal(instagram.comments, 8);
+  assert.equal(instagram.saves, 24);
+  assert.equal(instagram.reposts, 0);
+  assert.equal(instagram.replies, null);
+  assert.equal(instagram.total_interactions, 86);
+  assert.equal(instagram.platform_total_interactions, 86);
+  assert.equal(instagram.engagement_rate_pct, 6.9355);
+  assert.equal(instagram.engagement_rate_reach_pct, 10);
+  assert.equal(instagram.avg_watch_time_ms, null);
+  for (const [platform, total] of Object.entries({ threads: 45, bluesky: 17, mastodon: 15 })) {
+    const row = getRow(snapshot, platform);
+    assert.equal(row.total_interactions, total);
+    assert.equal(row.reach, null);
+    assert.equal(row.saves, null);
+    assert.equal(row.engagement_rate_reach_pct, null);
+  }
+  for (const row of snapshot.rows) {
+    assert.deepEqual(Object.keys(row).sort(), [...CSV_COLUMNS].sort());
+    assert.equal(row.content_id, fixture.items[0].id);
+  }
+  assert.equal(fixture.api.calls.length, 7 + 2 + Object.keys(INSTAGRAM_METRICS).length);
+  assert.deepEqual(fixture.items, original);
+  const outputDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "all-real-adapters-"));
+  t.after(() => fs.rmSync(outputDirectory, { recursive: true, force: true }));
+  const files = writeAnalyticsExport(snapshot, { outputDirectory });
+  assert.deepEqual(JSON.parse(fs.readFileSync(files.snapshotPath, "utf8")).rows, snapshot.rows);
+  assert.equal(fs.readFileSync(files.csvPath, "utf8"), toCsv(snapshot.rows, CSV_COLUMNS));
+});
+
+test("Instagram rate limits preserve collected metrics and do not block the other three adapters", async () => {
+  const fixture = createFourPlatformFixture({ rateLimitInstagram: true });
+  const second = structuredClone(fixture.items[0]);
+  second.id = "second-instagram-publication";
+  second.platforms = { instagram: second.platforms.instagram };
+  second.platforms.instagram.published_posts = [{ index: 0, id: "18000000000000002", posted_at: "2027-01-05T14:20:00Z" }];
+  fixture.items.push(second);
+  const snapshot = await fixture.run();
+  const instagram = getRow(snapshot, "instagram");
+  assert.equal(snapshot.rows.length, 5);
+  assert.equal(instagram.collection_status, "partial");
+  assert.equal(instagram.collection_error, "rate_limited");
+  assert.equal(instagram.views, 1240);
+  assert.equal(instagram.reach, 860);
+  assert.equal(instagram.likes, null);
+  const blocked = snapshot.rows.find(row => row.content_id === second.id);
+  assert.equal(blocked.collection_status, "unavailable");
+  assert.equal(blocked.collection_error, "rate_limited");
+  for (const platform of ["threads", "bluesky", "mastodon"]) {
+    assert.equal(getRow(snapshot, platform).collection_status, "success");
+  }
+  const calls = fixture.api.calls.filter(call => call.host === "graph.facebook.com");
+  assert.equal(calls.length, 5); // identity + metadata + views + reach + rejected likes
+  assert.equal(calls.at(-1).metric, "likes");
+});
+
+test("Instagram authentication failures leave other platforms' live observations intact", async () => {
+  const fixture = createFourPlatformFixture({ failInstagramAuthentication: true });
+  const snapshot = await fixture.run();
+  assert.equal(snapshot.rows.length, 4);
+  assert.equal(getRow(snapshot, "instagram").collection_error, "authentication_failed");
+  assert.equal(getRow(snapshot, "instagram").total_interactions, null);
+  for (const platform of ["threads", "bluesky", "mastodon"]) {
+    assert.equal(getRow(snapshot, platform).collection_status, "success");
+  }
+  assert.equal(fixture.api.calls.filter(call => call.host === "graph.facebook.com").length, 1);
+});
+
+test("Instagram filtering and offline modes apply before the four-platform registry performs requests", async () => {
+  const filtered = createFourPlatformFixture();
+  const snapshot = await filtered.run({ platform: "instagram" });
+  assert.equal(snapshot.rows.length, 1);
+  assert.equal(snapshot.rows[0].platform, "instagram");
+  assert.equal(snapshot.rows[0].collection_status, "success");
+  assert.ok(filtered.api.calls.every(call => call.host === "graph.facebook.com"));
+  for (const flag of ["preview", "offline"]) {
+    const fixture = createFourPlatformFixture();
+    const result = await fixture.run({ [flag]: true });
+    assert.equal(result.rows.length, 4);
+    assert.equal(fixture.api.calls.length, 0);
+    assert.ok(result.rows.every(row => row.collection_status === "not_collected" && row.total_interactions === null));
+    assert.equal(getRow(result, "instagram").media_format, "carousel");
+  }
 });

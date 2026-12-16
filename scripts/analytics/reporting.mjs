@@ -3,6 +3,7 @@ import {
   METRIC_FIELDS,
 } from "./metrics.mjs";
 
+
 // ==================================================
 // PLATFORM METRIC EXPECTATIONS
 // ==================================================
@@ -30,16 +31,23 @@ export const EXPECTED_PLATFORM_METRICS =
       "replies",
       "reposts",
     ]),
+
+    instagram: Object.freeze([
+      "views",
+      "reach",
+      "likes",
+      "comments",
+      "shares",
+      "saves",
+    ]),
   });
 
-export const REPORTING_FIELDS =
-  Object.freeze([
-    ...METRIC_FIELDS,
-
-    "total_interactions",
-
-    "engagement_rate_pct",
-  ]);
+export const REPORTING_FIELDS = Object.freeze([...new Set([
+  ...METRIC_FIELDS,
+  "total_interactions",
+  "engagement_rate_pct",
+  "engagement_rate_reach_pct",
+])]);
 
 // ==================================================
 // REPORTING UTILITIES

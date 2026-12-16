@@ -77,6 +77,11 @@ export function getRemoteReference(
         record.mastodon_post_id
       );
 
+    case "instagram": {
+      const id = nonemptyString(record.id ?? record.instagram_post_id);
+      return id && /^\d+$/.test(id) ? id : null;
+    }
+
     default:
       return null;
   }
@@ -158,6 +163,14 @@ function getTextInformation(
   // Without a remote API response, we cannot
   // reliably reconstruct automatically split
   // Bluesky and Mastodon segments.
+
+  if (post.platform === "instagram" && segmentIndex === 0) {
+    return {
+      sourceText,
+      postText: sourceText,
+      textSource: "queue_estimate",
+    };
+  }
 
   if (
     post.platform === "threads" &&
@@ -505,7 +518,8 @@ export function collectPublications({
 
           if (
             !Number.isSafeInteger(segmentIndex) ||
-            segmentIndex < 0
+            segmentIndex < 0 ||
+            (platformName === "instagram" && segmentIndex !== 0)
           ) {
             stats.invalidRecords += 1;
 
@@ -609,6 +623,10 @@ export function collectPublications({
             account: accountId,
 
             platform: platformName,
+
+            ...(platformName === "instagram" ? {
+              mediaFormat: ["image", "carousel", "reel"].includes(state.format) ? state.format : null,
+            } : {}),
 
             publicationStatus:
               state.status,

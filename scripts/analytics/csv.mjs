@@ -8,8 +8,10 @@ export const CSV_TEXT_COLUMNS =
     "content_id",
     "platform_post_id",
     "platform_cid",
+    "media_format",
   ]);
 
+// Additive export columns; numeric fields must not be text columns.
 // ==================================================
 // SPREADSHEET SAFETY
 // ==================================================

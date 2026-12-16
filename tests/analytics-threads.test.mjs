@@ -361,6 +361,11 @@ function createMockApi({
           .get("metric")
           ?.split(",") ?? [];
 
+      const supported = ["views", "likes", "replies", "reposts", "quotes", "shares"];
+      if (requested.some(metric => !supported.includes(metric))) {
+        return apiError(400, 100);
+      }
+
       if (
         rejectOptionalMetrics &&
         (

@@ -1,6 +1,6 @@
 {
   "name": "social-scheduler",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "A lightweight multi-platform social media publishing engine with shared JSON content queues and modular platform adapters.",
   "type": "module",
   "private": true,
@@ -34,7 +34,7 @@
     "test:analytics-bluesky": "node --test tests/analytics-bluesky.test.mjs",
     "test:analytics-mastodon": "node --test tests/analytics-mastodon.test.mjs",
     "test:analytics-integration": "node --test tests/analytics-integration.test.mjs",
-    "test:analytics-all": "node --test tests/analytics*.test.mjs",
+    "test:analytics-all": "node --test tests/analytics*.test.mjs tests/instagram-analytics.test.mjs",
     "tokens:instagram:get": "node --env-file-if-exists=.env scripts/auth/get_instagram_token.mjs",
     "credentials:check": "node --env-file-if-exists=.env scripts/auth/check_credentials.mjs",
     "test:instagram-auth": "node --test tests/instagram-auth.test.mjs",
@@ -46,7 +46,9 @@
     "test:instagram-all": "node --test tests/instagram*.test.mjs",
     "test:instagram": "node --test tests/instagram.test.mjs",
     "credentials:production": "node --env-file-if-exists=.env scripts/auth/check_production_credentials.mjs",
-    "test:production-credentials": "node --test tests/production-credentials.test.mjs"
+    "test:production-credentials": "node --test tests/production-credentials.test.mjs",
+    "instagram:inspect": "node --env-file-if-exists=.env scripts/analytics/inspect_instagram.mjs",
+    "test:instagram-analytics": "node --test tests/instagram-analytics.test.mjs"
   },
   "dependencies": {
     "@atproto/api": "^0.15.0"

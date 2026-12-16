@@ -10,6 +10,8 @@ on:
       - "tests/**"
       - "config/**"
       - "examples/**"
+      - "media/**"
+      - "cloudflare/scheduler-trigger/**"
       - "package.json"
       - "package-lock.json"
       - ".nvmrc"
@@ -24,6 +26,8 @@ on:
       - "tests/**"
       - "config/**"
       - "examples/**"
+      - "media/**"
+      - "cloudflare/scheduler-trigger/**"
       - "package.json"
       - "package-lock.json"
       - ".nvmrc"
@@ -106,6 +110,14 @@ jobs:
 
       - name: Check JavaScript syntax
         run: npm run check:syntax
+
+      - name: Verify FFprobe for Instagram preview tests
+        run: |
+          if ! command -v ffprobe >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffprobe -version
 
       # ============================================
       # AUTOMATED REGRESSION TESTS

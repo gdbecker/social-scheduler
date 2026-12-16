@@ -177,6 +177,32 @@ Do not insert unescaped literal newlines inside JSON strings.
 }
 ```
 
+### Instagram
+
+Instagram requires an explicit `format` (`image`, `carousel`, or `reel`),
+zero or one caption, and compatible repository-local media. A single-image
+example with independent scheduling and text:
+
+```json
+"platforms": {
+  "instagram": {
+    "status": "queued",
+    "format": "image",
+    "scheduled_at": "2099-01-05T12:00:00-05:00",
+    "posts": ["Example Instagram caption."],
+    "media": [
+      { "type": "image", "path": "media/instagram/example-image.jpg", "alt": "Example graphic." }
+    ]
+  }
+}
+```
+
+Carousels require two to ten compatible JPEG images in attachment order.
+Reels require one compatible MP4 video; optional `share_to_feed` applies
+only to Reels. Do not add Instagram to text-only entries automatically.
+See [Instagram content preparation](instagram-content.md) for the exact
+media and caption profile.
+
 Platforms omitted from the object are not publication destinations.
 
 ## Platform Overrides
@@ -311,22 +337,23 @@ Prefer the object-based format for new content.
 
 Threads can also use explicitly supplied public HTTPS media URLs.
 
-Bluesky and Mastodon require local repository media in the
-current implementation.
+Bluesky, Mastodon, and Instagram require local repository media in the
+current implementation. Instagram assets are served from commit-pinned
+public GitHub URLs.
 
 ## Platform Content Constraints
 
 These are implementation defaults. Consult the scheduler configuration
 and actual platform requirements for current limits.
 
-| Constraint | Threads | Bluesky | Mastodon |
-| --- | --- | --- | --- |
-| Text limit | 500 JS string units | 300 graphemes | Instance-specific |
-| Default Mastodon text fallback | N/A | N/A | 500 |
-| Automatic splitting | No | Yes | Yes |
-| Attachment limit | 10 | 4 | Instance-specific |
-| Images | Yes | Yes | Yes |
-| Video | Yes | No | No |
+| Constraint | Threads | Bluesky | Mastodon | Instagram |
+| --- | --- | --- | --- | --- |
+| Text limit | 500 JS string units | 300 graphemes | Instance-specific | 2200 JS string units, five hashtags |
+| Default Mastodon text fallback | N/A | N/A | 500 | N/A |
+| Automatic splitting | No | Yes | Yes | No |
+| Attachment limit | 10 | 4 | Instance-specific | 1 image/Reel; 2–10 carousel images |
+| Images | Yes | Yes | Yes | JPEG |
+| Video | Yes | No | No | H.264 MP4 Reel |
 
 Bluesky also applies a UTF-8 text byte limit.
 
