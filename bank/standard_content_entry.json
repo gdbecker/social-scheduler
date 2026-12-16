@@ -19,6 +19,35 @@
       },
       "mastodon": {
         "status": "queued"
+      },
+      "instagram": {
+        "status": "queued",
+        "format": "image/carousel/reel",
+        "scheduled_at": "2099-01-05T12:00:00-05:00",
+        "posts": [
+          "Would someone else know where to find your important household records?\n\nHere are a few simple ways to make that information easier to find.\n\nSave this for your next home organization project.\n\n#HomeOrganization #PracticalSystems"
+        ],
+        "media": [
+          {
+            "type": "image",
+            "path": "media/instagram/home-systems/slide-01.jpg",
+            "alt": "Opening slide introducing household information organization."
+          },
+          {
+            "type": "image",
+            "path": "media/instagram/home-systems/slide-02.jpg",
+            "alt": "Practical suggestions for organizing important household records."
+          },
+          {
+            "type": "image",
+            "path": "media/instagram/home-systems/slide-03.jpg",
+            "alt": "Closing reminder about maintaining useful household documentation."
+          },
+          {
+            "type": "video",
+            "path": "media/instagram/example-reel.mp4"
+          }
+        ]
       }
     }
   }
