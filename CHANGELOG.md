@@ -2,6 +2,17 @@
 
 Notable development milestones for Social Scheduler.
 
+## 1.2.1 — Publication History Reliability
+
+- Verify remote publication history before syncing and after ambiguous Git push errors.
+- Accept a commit already present on main, including an ancestor of a newer main.
+- Retry synchronization with bounded backoff and HTTP/1.1 fallback.
+- Stop on unrelated remote changes or unverified remote state; never force-push or rebase.
+- Preserve the existing recovery artifact and workflow failure reporting.
+- Add transport failure, remote divergence, shallow history, and local Git integration tests.
+- No changes to publishing adapters, credentials, queue schema, or Cloudflare scheduling.
+- Recovery after a genuinely unpersisted publication still requires a manual pause and reconciliation.
+
 ## 1.2.0 — Instagram and Production Monitoring
 
 ### Authentication

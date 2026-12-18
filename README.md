@@ -250,6 +250,7 @@ See [Content Format](docs/content-format.md) for more examples.
 | `npm run migrate:posts` | Preview legacy content migration |
 | `npm run check:syntax` | Validate JavaScript syntax |
 | `npm test` | Run the complete automated test suite |
+| `npm run test:publication-history` | Test Git publication history synchronization without publishing |
 
 Migration and token renewal require explicit opt-in before making changes.
 
@@ -332,7 +333,7 @@ Publication states include:
 
 An ambiguous publication attempt requires manual verification before retrying.
 
-The scheduler records publication progress locally, commits queue updates to GitHub, and attempts to preserve recovery artifacts when publication history cannot be pushed.
+The scheduler records publication progress locally, commits queue updates to GitHub, and attempts to preserve recovery artifacts when publication history cannot be pushed. Since v1.2.1, ambiguous Git push failures are checked against remote main, with bounded retries and HTTP/1.1 fallback when needed. Only Git synchronization is retried; an already-published social post is not sent again by the retry logic. Unresolved persistence failures still require a manual pause and reconciliation; see [Operations](docs/operations.md#13-failed-publication-history-persistence).
 
 These safeguards reduce duplicate-publication risks but do not provide an exactly-once delivery guarantee.
 
@@ -437,6 +438,7 @@ npm run test:mastodon
 npm run test:instagram-all
 npm run test:analytics-all
 npm run test:production-credentials
+npm run test:publication-history
 ```
 
 The test suite covers shared utilities, scheduling eligibility, account routing, publication states, platform request preparation, authentication behavior, media handling, and failure recovery.

@@ -335,7 +335,33 @@ Re-enable publishing only after queue integrity has been restored.
 
 ## 13. Failed Publication History Persistence
 
-If a GitHub publication succeeds but the history push fails:
+The workflow creates one publication-history commit and synchronizes it using
+`scripts/utilities/sync_publication_history.mjs`. It checks remote main directly,
+accepts an already-present commit (including an ancestor of a later main),
+and makes at most three push attempts with 2- and 4-second retry delays.
+Retries after the first attempt use HTTP/1.1. The remote checks use HTTP/1.1
+and each Git invocation has a 45-second timeout. If main has unrelated changes
+or its state cannot be verified, no blind push, force-push, rebase, or automatic
+queue overwrite is attempted.
+
+A transport error followed by remote confirmation is a successful persistence
+step. The publishing result itself is never changed. If persistence still fails,
+the existing seven-day recovery artifact and failure summary remain in effect.
+Retries never invoke platform publishing APIs.
+
+To check an ambiguous historical run locally (replace the example SHA):
+
+```bash
+git fetch origin main
+git log origin/main --oneline -15
+git merge-base --is-ancestor d508bcd origin/main
+```
+
+An exit status of zero from the last command shows the commit is in main's
+history. Verify the affected queue entries too. Do not rerun the publishing
+workflow as a way to retry a Git push.
+
+If a publication succeeds but its history cannot be confirmed on GitHub:
 
 1. Pause live publishing immediately.
 2. Inspect the failed workflow.
@@ -353,7 +379,11 @@ Never assume a failed workflow means nothing was published.
 Never force-push an older recovery queue over newer repository data.
 
 Recovery artifacts are best-effort and may be unavailable after
-a runner crash or cancellation.
+a runner crash or cancellation. The synchronization retry is not a durable
+cross-platform transaction or an automatic publishing lock: if the commit
+really was not saved, unattended subsequent runs could still see stale queue
+entries. Pause publishing promptly and reconcile before resuming. Do not
+blindly replace whole monthly files from an artifact.
 
 ## 14. Backups
 
