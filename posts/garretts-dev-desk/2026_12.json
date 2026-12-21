@@ -2008,10 +2008,35 @@
     "alt": [],
     "platforms": {
       "threads": {
-        "status": "queued"
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-12-21T20:33:11.755Z",
+            "id": "18114027164206079"
+          }
+        ],
+        "posted_at": "2026-12-21T20:33:11.757Z",
+        "posted_account": "garretts_dev_desk"
       },
       "bluesky": {
-        "status": "queued"
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-12-21T20:32:59.028Z",
+            "uri": "at://did:plc:ohrgfh64yex5eld6i65kbl6b/app.bsky.feed.post/3n57f3r464d26",
+            "cid": "bafyreib2aai6n7ff2ferhl7s67swh4skkggkzoig3sbypdevi6zjylpt4i"
+          },
+          {
+            "index": 1,
+            "posted_at": "2026-12-21T20:32:59.304Z",
+            "uri": "at://did:plc:ohrgfh64yex5eld6i65kbl6b/app.bsky.feed.post/3n57f3rel2e2m",
+            "cid": "bafyreienz2hwf55u2aagbgkuyc7byqxilpslfyalitwc7jth3f2k7f4ocq"
+          }
+        ],
+        "posted_at": "2026-12-21T20:32:59.305Z",
+        "posted_account": "garretts_dev_desk"
       }
     }
   },
