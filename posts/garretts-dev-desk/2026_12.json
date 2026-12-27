@@ -2392,10 +2392,35 @@
     "alt": [],
     "platforms": {
       "threads": {
-        "status": "queued"
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-12-27T20:03:39.661Z",
+            "id": "17877438315644396"
+          }
+        ],
+        "posted_at": "2026-12-27T20:03:39.693Z",
+        "posted_account": "garretts_dev_desk"
       },
       "bluesky": {
-        "status": "queued"
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-12-27T20:03:28.302Z",
+            "uri": "at://did:plc:ohrgfh64yex5eld6i65kbl6b/app.bsky.feed.post/3n5ogaj5t3y2z",
+            "cid": "bafyreia2szn76wu3lukstzuynoggtghsvctqnufalrtm5cmiv6w6grbgai"
+          },
+          {
+            "index": 1,
+            "posted_at": "2026-12-27T20:03:28.510Z",
+            "uri": "at://did:plc:ohrgfh64yex5eld6i65kbl6b/app.bsky.feed.post/3n5ogaje6yn27",
+            "cid": "bafyreihk5it3xmvrffxtvgnp57ncmngyymyonsldkcita4z7oqlksh7xk4"
+          }
+        ],
+        "posted_at": "2026-12-27T20:03:28.548Z",
+        "posted_account": "garretts_dev_desk"
       }
     }
   },
