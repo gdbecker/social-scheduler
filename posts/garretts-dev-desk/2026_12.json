@@ -2551,13 +2551,44 @@
     "alt": [],
     "platforms": {
       "threads": {
-        "status": "queued"
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-12-29T14:18:19.852Z",
+            "id": "18015899171777984"
+          }
+        ],
+        "posted_at": "2026-12-29T14:18:19.853Z",
+        "posted_account": "garretts_dev_desk"
       },
       "bluesky": {
-        "status": "queued",
+        "status": "posted",
         "posts": [
           "Sales reporting tells you what's coming in. Purchasing activity adds another important perspective.\n\nVendor spending, purchasing trends, invoice status, and overdue amounts help explain another side of commercial operations. Bringing those measures into the reporting process supports more informed discussions.\n\nMy Sales Performance & Commercial Operations Power BI Kit includes a Purchasing & Vendor Activity page: https://garrettsdevdesk.etsy.com/listing/4595438858/power-bi-sales-dashboard-template-sales"
-        ]
+        ],
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-12-29T14:18:07.688Z",
+            "uri": "at://did:plc:ohrgfh64yex5eld6i65kbl6b/app.bsky.feed.post/3n5stute7rm2u",
+            "cid": "bafyreihvzyyn2ucte6jkwm7asoyhhppp7un2rcpdvlf4kbhi5iqov7poti"
+          },
+          {
+            "index": 1,
+            "posted_at": "2026-12-29T14:18:07.783Z",
+            "uri": "at://did:plc:ohrgfh64yex5eld6i65kbl6b/app.bsky.feed.post/3n5stutgyj62v",
+            "cid": "bafyreibngpnbj2ssdxg5vvjot5eiahhzgsl3zik36s33jolscwvdudb74e"
+          },
+          {
+            "index": 2,
+            "posted_at": "2026-12-29T14:18:07.875Z",
+            "uri": "at://did:plc:ohrgfh64yex5eld6i65kbl6b/app.bsky.feed.post/3n5stutjvek26",
+            "cid": "bafyreigtuqfjnv3y4dva37kl6edk3xkk3uunv5ws7qo7av7urt6e345t3i"
+          }
+        ],
+        "posted_at": "2026-12-29T14:18:07.877Z",
+        "posted_account": "garretts_dev_desk"
       }
     }
   },
