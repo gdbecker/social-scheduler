@@ -2662,13 +2662,38 @@
     "alt": [],
     "platforms": {
       "threads": {
-        "status": "queued"
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-12-30T14:18:17.802Z",
+            "id": "17909349882362296"
+          }
+        ],
+        "posted_at": "2026-12-30T14:18:17.888Z",
+        "posted_account": "garretts_dev_desk"
       },
       "bluesky": {
-        "status": "queued",
+        "status": "posted",
         "posts": [
           "Good sales reporting should help you explore how different parts of the business contribute to results.\n\nA workforce overview establishes context, employee comparisons reveal individual contributions, and location and product analysis helps explain performance drivers.\n\nMy Workforce Performance & Sales Activity Power BI Kit organizes these areas into three editable pages with sample data and documentation: https://garrettsdevdesk.etsy.com/listing/4595444828/power-bi-sales-performance-dashboard"
-        ]
+        ],
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2026-12-30T14:18:03.325Z",
+            "uri": "at://did:plc:ohrgfh64yex5eld6i65kbl6b/app.bsky.feed.post/3n5vedmndf322",
+            "cid": "bafyreihzyhdohvf5edt5w7ahoq6gjcurop5ks2uzrlqc7ulpxbo5hcjifa"
+          },
+          {
+            "index": 1,
+            "posted_at": "2026-12-30T14:18:03.432Z",
+            "uri": "at://did:plc:ohrgfh64yex5eld6i65kbl6b/app.bsky.feed.post/3n5vedmqv3u2z",
+            "cid": "bafyreicrmvjtxncvwvx5hwqrmoaj4ob7z3znmjhc7rwhehujispcrurlbe"
+          }
+        ],
+        "posted_at": "2026-12-30T14:18:03.434Z",
+        "posted_account": "garretts_dev_desk"
       }
     }
   },
