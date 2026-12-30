@@ -1,0 +1,980 @@
+[
+  {
+    "id": "pbi-bd-pipeline-05",
+    "account": "garretts_dev_desk",
+    "theme": "connecting_pipeline_team_and_opportunity_reporting",
+    "series": "pbi_business_development_pipeline_overview",
+    "scheduled_at": "2027-01-01T09:15:00-04:00",
+    "posts": [
+      "Business development performance becomes easier to understand when you can see the pipeline, the people, and the opportunities together.\n\nPipeline health provides the overall picture. Team attainment shows contributions against goals. Opportunity analysis helps explain what's behind the totals.\n\nMy Business Development Performance Power BI Kit brings these into three editable report pages: https://garrettsdevdesk.etsy.com/listing/4595453904/power-bi-business-development-dashboard"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/power_bi/005_cover.png",
+        "alt": "Preview of the Business Development Performance Power BI Kit"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "pbi-bd-pipeline-06",
+    "account": "garretts_dev_desk",
+    "theme": "discussing_which_metrics_best_explain_business_development_pipeline_health",
+    "series": "pbi_business_development_pipeline_overview",
+    "scheduled_at": "2027-01-01T12:22:00-04:00",
+    "posts": [
+      "A large pipeline can be reassuring until someone asks how much of it is likely to become actual business.\n\nTotal value, weighted value, stage distribution, and won business each reveal something different. Reviewing them together can help teams understand whether the pipeline supports their goals.\n\nFor business development managers and analysts, which metric do you find most useful when assessing pipeline health?"
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "thinking-lens-changing-perspectives-05",
+    "account": "garretts_dev_desk",
+    "theme": "small_actions_create_clarity",
+    "series": "thinking_lens_changing_perspectives",
+    "scheduled_at": "2027-01-01T15:16:00-04:00",
+    "posts": [
+      "One small action can sometimes teach you more than another hour spent predicting every possible outcome.\n\nYou might ask someone a question, test an idea, gather one missing detail, or try a reversible first step. Each action can give you something real to work with instead of another hypothetical scenario.\n\nThe Thinking Lens helps you explore questions like these when your thinking feels stuck: https://thethinkinglens.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/the_thinking_lens/the_thinking_lens_social_preview.png",
+        "alt": "Preview of The Thinking Lens web app"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "thinking-lens-changing-perspectives-06",
+    "account": "garretts_dev_desk",
+    "theme": "finding_clarity_through_perspective",
+    "series": "thinking_lens_changing_perspectives",
+    "scheduled_at": "2027-01-01T18:11:00-04:00",
+    "posts": [
+      "You may already know enough to take the next step. Sometimes you've just been looking at the problem from the same angle for too long.\n\nA change in perspective can help you recognize what matters, what remains uncertain, and what deserves your attention next. You don't always need a perfect answer before making progress.\n\nWhen you're stuck thinking through something, what helps you see it differently?"
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "briefly-clear-updates-05",
+    "account": "garretts_dev_desk",
+    "theme": "executive_briefs",
+    "series": "briefly_clear_updates",
+    "scheduled_at": "2027-01-02T09:13:00-04:00",
+    "posts": [
+      "Not every detail from your meeting notes deserves a place in the final update.\n\nKeep the information that explains a decision, highlights a risk, provides useful context, or helps someone take action. The rest can stay in your working notes.\n\nBuild a more focused brief with Briefly: https://briefly.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/briefly/briefly_social_preview.png",
+        "alt": "Preview of the Briefly web app"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "briefly-clear-updates-06",
+    "account": "garretts_dev_desk",
+    "theme": "workplace_productivity",
+    "series": "briefly_clear_updates",
+    "scheduled_at": "2027-01-02T12:26:00-04:00",
+    "posts": [
+      "A messy first draft is perfectly fine. Sometimes the best starting point is a pile of notes that barely resembles a finished document.\n\nGet everything down, sort through what matters, and shape it into something your reader can use.\n\nThat's why I built Briefly.\n\nhttps://briefly.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/briefly/briefly_social_preview.png",
+        "alt": "Preview of the Briefly web app"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "budget-snapshot-hoa-clarity-05",
+    "account": "garretts_dev_desk",
+    "theme": "hoa_reserve_planning",
+    "series": "budget_snapshot_hoa_clarity",
+    "scheduled_at": "2027-01-02T15:11:00-04:00",
+    "posts": [
+      "Reserve contributions can feel like an abstract budget expense until homeowners understand what they're preparing for.\n\nPavement repairs, roofing, fencing, painting, and equipment replacement all have future costs. Connecting reserve contributions to those responsibilities helps explain why planning matters.\n\nExplore Budget Snapshot: https://budgetsnapshot.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/budget_snapshot/budget_snapshot_social_preview.png",
+        "alt": "Preview of the Budget Snapshot web app"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "budget-snapshot-hoa-clarity-06",
+    "account": "garretts_dev_desk",
+    "theme": "community_financial_communication",
+    "series": "budget_snapshot_hoa_clarity",
+    "scheduled_at": "2027-01-02T18:34:00-04:00",
+    "posts": [
+      "A good HOA budget presentation gives homeowners a doorway into the numbers.\n\nExplain what changed, what their money supports, and what the association is preparing for. Then make the detailed budget available for anyone who wants to explore further.\n\nThat's the kind of communication I want Budget Snapshot to support: https://budgetsnapshot.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/budget_snapshot/budget_snapshot_social_preview.png",
+        "alt": "Preview of the Budget Snapshot web app"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "community-minutes-not-a-transcript-05",
+    "account": "garretts_dev_desk",
+    "theme": "decisions_and_action_items",
+    "series": "community_minutes_not_a_transcript",
+    "scheduled_at": "2027-01-03T09:09:00-04:00",
+    "posts": [
+      "A decision and an action item serve different purposes in meeting minutes.\n\nThe decision records what the group agreed to. The action item identifies what still needs to happen, who is responsible, and when it's expected.\n\nKeeping those details separate makes follow-up easier for volunteer boards and committees.\n\nTry organizing your next meeting with Community Minutes: https://communityminutes.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/community_minutes/community_minutes_social_preview.png",
+        "alt": "Preview of the Community Minutes web app"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "community-minutes-not-a-transcript-06",
+    "account": "garretts_dev_desk",
+    "theme": "long_term_meeting_records",
+    "series": "community_minutes_not_a_transcript",
+    "scheduled_at": "2027-01-03T12:11:00-04:00",
+    "posts": [
+      "Write meeting minutes for someone who might read them six months from now.\n\nBy then, the conversation will have faded from memory. The record should still explain the important decisions, assigned responsibilities, and unfinished business without requiring someone to reconstruct the entire meeting.\n\nWhat's the most frustrating thing you've encountered when trying to understand old meeting minutes?"
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "decision-untangler-hidden-tradeoffs-05",
+    "account": "garretts_dev_desk",
+    "theme": "emotional_cost_of_choices",
+    "series": "decision_untangler_hidden_tradeoffs",
+    "scheduled_at": "2027-01-03T15:21:00-04:00",
+    "posts": [
+      "A good decision can still come with a sense of loss.\n\nYou might be excited about a new opportunity while feeling sad about leaving something familiar. You might choose stability while wondering what could have happened if you'd taken a bigger risk.\n\nThose feelings don't automatically mean you made the wrong choice. Sometimes they simply reflect that both possibilities mattered to you."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "decision-untangler-hidden-tradeoffs-06",
+    "account": "garretts_dev_desk",
+    "theme": "understanding_difficult_choices",
+    "series": "decision_untangler_hidden_tradeoffs",
+    "scheduled_at": "2027-01-03T18:08:00-04:00",
+    "posts": [
+      "When you're stuck between two reasonable options, try changing the question.\n\nInstead of asking which option is better, ask what you're actually choosing between. You may discover that the real tension involves values, priorities, or things you care about more deeply than you first realized.\n\nHave you ever struggled with a decision because both options offered something you genuinely wanted?"
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "notice-writer-calm-violation-notices-05",
+    "account": "garretts_dev_desk",
+    "theme": "consistent_hoa_communication",
+    "series": "notice_writer_calm_violation_notices",
+    "scheduled_at": "2027-01-04T09:08:00-04:00",
+    "posts": [
+      "Residents experience an HOA one message at a time.\n\nA violation notice, a reminder, and a follow-up all contribute to how people perceive the association. Consistent language built around facts, expectations, actions, and dates can help make those communications feel more predictable and fair.\n\nNotice Writer helps volunteers prepare clear community messages: https://noticewriter.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/notice_writer/notice_writer_social_preview.png",
+        "alt": "Preview of the Notice writer web app"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "notice-writer-calm-violation-notices-06",
+    "account": "garretts_dev_desk",
+    "theme": "respectful_community_enforcement",
+    "series": "notice_writer_calm_violation_notices",
+    "scheduled_at": "2027-01-04T12:14:00-04:00",
+    "posts": [
+      "A good violation notice doesn't need to prove who's in charge.\n\nIts purpose is to communicate a documented concern, explain what needs to happen, and provide a clear path toward resolution. When the message stays calm and specific, residents can focus on the issue rather than the tone of the letter.\n\nFor those who help manage HOAs or neighborhood associations, what's the hardest part of writing an effective violation notice?"
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "home-systems-record-05",
+    "account": "garretts_dev_desk",
+    "theme": "preparing_home_maintenance_information_before_repairs_are_needed",
+    "series": "home_systems_record_home_organization",
+    "scheduled_at": "2027-01-04T15:16:00-04:00",
+    "posts": [
+      "A little home organization now can mean less scrambling when something goes wrong later.\n\nKnowing where to find equipment details, repair history, and important contacts won't prevent every problem. But it can make the next step easier to figure out.\n\nThe Home Systems Record includes 12 printable worksheets to help organize those details: https://garrettsdevdesk.etsy.com/listing/4596839999/home-maintenance-binder-printable-pdf"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/the_home_systems_record/12_printable_worksheets.png",
+        "alt": "Preview of the Home Systems Record PDF Template"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "home-systems-record-06",
+    "account": "garretts_dev_desk",
+    "theme": "discussing_the_home_information_people_wish_they_had_organized",
+    "series": "home_systems_record_home_organization",
+    "scheduled_at": "2027-01-04T18:28:00-04:00",
+    "posts": [
+      "Most of us don't think much about our home's equipment records until something stops working.\n\nThen we're looking for model numbers, manuals, warranties, and the name of the person who fixed it last time. Keeping a simple reference can make those situations less frustrating, especially when several people share responsibility for a home.\n\nHomeowners, what's one piece of information you've had to hunt down during an unexpected repair?"
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "waf-forgotten-exceptions-05",
+    "account": "garretts_dev_desk",
+    "theme": "keeping_checklists_simple_and_relevant",
+    "series": "waf_forgotten_exceptions",
+    "scheduled_at": "2027-01-05T09:27:00-04:00",
+    "posts": [
+      "A useful checklist doesn't need to contain every possession you own.\n\nFor everyday routines, the most valuable reminders may be the things that are different today. The extra bag, the appointment paperwork, or the item you promised someone you'd bring.\n\nThat's the idea behind What Am I Forgetting?, a simple tool for thinking through what you might overlook: https://whatamiforgetting.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/what_am_i_forgetting/what_am_i_forgetting_social_preview.png",
+        "alt": "Preview of the What Am I Fogetting? web app"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "waf-forgotten-exceptions-06",
+    "account": "garretts_dev_desk",
+    "theme": "appreciating_simple_predeparture_checks",
+    "series": "waf_forgotten_exceptions",
+    "scheduled_at": "2027-01-05T15:22:00-04:00",
+    "posts": [
+      "Sometimes thirty quiet seconds before leaving can save you twenty minutes of turning around later.\n\nYou remember the important appointment, pack your bag, and get out the door on time. Then you realize the water bottle, lunch, or paperwork is still sitting exactly where you left it.\n\nWhat's the one thing you seem to forget most often when you're heading out? I'm curious whether everyone has their own version of the forgotten water bottle."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "waf-mental-rehearsal-01",
+    "account": "garretts_dev_desk",
+    "theme": "asking_better_questions_before_leaving",
+    "series": "waf_mental_rehearsal",
+    "scheduled_at": "2027-01-06T09:13:00-04:00",
+    "posts": [
+      "There's a better question to ask before leaving than \"What am I forgetting?\"\n\nTry asking what you'll wish you had brought once you arrive. Suddenly you're thinking about the actual situation ahead instead of searching your memory for every possible thing you own.\n\nI built What Am I Forgetting? to help make these everyday checks a little easier: https://whatamiforgetting.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/what_am_i_forgetting/what_am_i_forgetting_social_preview.png",
+        "alt": "Preview of the What Am I Fogetting? web app"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "waf-mental-rehearsal-02",
+    "account": "garretts_dev_desk",
+    "theme": "visualizing_arrival_to_remember_essentials",
+    "series": "waf_mental_rehearsal",
+    "scheduled_at": "2027-01-06T12:09:00-04:00",
+    "posts": [
+      "Before heading somewhere important, give your memory a tiny rehearsal.\n\nPicture yourself arriving at the doctor's office, gym, wedding, or meeting. Imagine walking inside and getting settled. What do you reach for first? What would be frustrating to discover you left at home?\n\nTry this for your next appointment or outing. A few seconds of imagining the destination may remind you of something your usual checklist missed."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "waf-mental-rehearsal-03",
+    "account": "garretts_dev_desk",
+    "theme": "remembering_items_for_multiple_stops",
+    "series": "waf_mental_rehearsal",
+    "scheduled_at": "2027-01-06T15:18:00-04:00",
+    "posts": [
+      "Your first destination isn't always the one you're forgetting something for.\n\nYou remembered everything for work, but the gym bag is still at home. Or you packed for the appointment and forgot the package you planned to return afterward. A busy day can involve several different sets of essentials.\n\nWhat Am I Forgetting? helps you think through what's ahead: https://whatamiforgetting.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/what_am_i_forgetting/what_am_i_forgetting_social_preview.png",
+        "alt": "Preview of the What Am I Fogetting? web app"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "waf-mental-rehearsal-04",
+    "account": "garretts_dev_desk",
+    "theme": "mentally_walking_through_the_entire_day",
+    "series": "waf_mental_rehearsal",
+    "scheduled_at": "2027-01-06T18:34:00-04:00",
+    "posts": [
+      "One useful way to prepare for a busy day is to mentally walk through it before leaving home.\n\nStart with your first destination, then picture what happens next. Maybe there's an errand after work, dinner with friends, or an evening activity that requires different clothes or supplies.\n\nTry spending one minute reviewing each stop in order. Think about what you'll need when you arrive, and check whether it's already packed."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "waf-mental-rehearsal-05",
+    "account": "garretts_dev_desk",
+    "theme": "remembering_tasks_and_commitments",
+    "series": "waf_mental_rehearsal",
+    "scheduled_at": "2027-01-07T09:32:00-04:00",
+    "posts": [
+      "Sometimes the thing you're forgetting won't fit in your bag.\n\nIt might be a message you promised to send, a meeting place you need to confirm, or a question you wanted to ask someone. Preparing for the day involves remembering small commitments as well as physical belongings.\n\nWhat Am I Forgetting? gives you a place to think through those easily overlooked details: https://whatamiforgetting.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/what_am_i_forgetting/what_am_i_forgetting_social_preview.png",
+        "alt": "Preview of the What Am I Fogetting? web app"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "waf-mental-rehearsal-06",
+    "account": "garretts_dev_desk",
+    "theme": "using_future_scenarios_as_memory_prompts",
+    "series": "waf_mental_rehearsal",
+    "scheduled_at": "2027-01-07T12:22:00-04:00",
+    "posts": [
+      "Picture yourself arriving. Then ask what you'll be glad you remembered.\n\nThat little shift can make preparing for the day feel more manageable. Instead of trying to remember everything at once, you're giving your mind a specific moment to think about. Sometimes one quiet minute is enough to catch a missing detail.\n\nDo you have a particular routine or trick for remembering things before leaving home? I'd love to hear what works for other people."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "waf-waiting-places-01",
+    "account": "garretts_dev_desk",
+    "theme": "remembering_items_left_in_familiar_places",
+    "series": "waf_waiting_places",
+    "scheduled_at": "2027-01-07T15:19:00-04:00",
+    "posts": [
+      "The refrigerator, the outlet, and the printer have earned my suspicion.\n\nThey're remarkably good at holding onto things I was absolutely certain I'd remember before leaving home. Lunch stays cold, headphones stay charged, and important paperwork stays neatly beside the printer.\n\nI built What Am I Forgetting? to help catch these little everyday oversights: https://whatamiforgetting.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/what_am_i_forgetting/what_am_i_forgetting_social_preview.png",
+        "alt": "Preview of the What Am I Fogetting? web app"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "waf-waiting-places-02",
+    "account": "garretts_dev_desk",
+    "theme": "connecting_preparation_with_departure",
+    "series": "waf_waiting_places",
+    "scheduled_at": "2027-01-07T18:17:00-04:00",
+    "posts": [
+      "There's a special kind of frustration in forgetting something you specifically prepared so you wouldn't forget it.\n\nYou packed lunch the night before, charged your headphones, and printed the paperwork. Everything was ready, but somehow none of it made it into your bag.\n\nTry adding one final step to your preparation routine: decide where each item will wait until departure. A consistent pickup spot can make the morning easier."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "waf-waiting-places-03",
+    "account": "garretts_dev_desk",
+    "theme": "recognizing_the_gap_between_ready_and_packed",
+    "series": "waf_waiting_places",
+    "scheduled_at": "2027-01-08T09:07:00-04:00",
+    "posts": [
+      "Ready and remembered are two different things.\n\nAn item can be completely prepared and still disappear from your attention before you leave. There's often a gap between getting something ready and actually taking it with you, especially when you're juggling a busy morning.\n\nWhat Am I Forgetting? offers a simple way to think through what still needs your attention: https://whatamiforgetting.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/what_am_i_forgetting/what_am_i_forgetting_social_preview.png",
+        "alt": "Preview of the What Am I Fogetting? web app"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "waf-waiting-places-04",
+    "account": "garretts_dev_desk",
+    "theme": "checking_common_household_waiting_spots",
+    "series": "waf_waiting_places",
+    "scheduled_at": "2027-01-08T12:12:00-04:00",
+    "posts": [
+      "Before leaving home, check the places where prepared things tend to wait.\n\nThe refrigerator holds food. Outlets hold charging electronics. The printer holds documents. Countertops, entryway tables, and laundry rooms may have their own collection of things waiting to go somewhere.\n\nTry making a short list of your household's usual waiting places. A quick scan of those spots can be more helpful than trying to remember everything from scratch."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "waf-waiting-places-05",
+    "account": "garretts_dev_desk",
+    "theme": "building_simple_departure_habits",
+    "series": "waf_waiting_places",
+    "scheduled_at": "2027-01-08T15:14:00-04:00",
+    "posts": [
+      "Leaving the house shouldn't require a complicated preflight inspection.\n\nA few useful habits can catch many of the things that slip through the cracks. Check your everyday essentials, then spend a moment thinking about anything you prepared specifically for today.\n\nThat's the kind of everyday organization I had in mind when building What Am I Forgetting?: https://whatamiforgetting.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/what_am_i_forgetting/what_am_i_forgetting_social_preview.png",
+        "alt": "Preview of the What Am I Fogetting? web app"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "waf-waiting-places-06",
+    "account": "garretts_dev_desk",
+    "theme": "remembering_the_less_obvious_essentials",
+    "series": "waf_waiting_places",
+    "scheduled_at": "2027-01-08T18:18:00-04:00",
+    "posts": [
+      "Phone. Wallet. Keys. And maybe give the refrigerator a little respect too.\n\nThe obvious essentials usually get checked automatically. It's the lunch you packed, the charger you unplugged, or the paperwork you printed that can quietly stay behind while you head out the door.\n\nWhat's the funniest or most frustrating thing you've ever forgotten at home after going out of your way to prepare it?"
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "waf-calm-checklists-01",
+    "account": "garretts_dev_desk",
+    "theme": "reducing_checklist_related_anxiety",
+    "series": "waf_calm_checklists",
+    "scheduled_at": "2027-01-09T09:18:00-04:00",
+    "posts": [
+      "A checklist should reduce anxiety, not create more of it.\n\nYou started by wondering whether you packed your charger. Somehow, you're now reviewing enough supplies for an expedition across Antarctica. Preparation can become exhausting when every possibility feels equally important.\n\nI built What Am I Forgetting? to offer a simpler way to think through everyday details: https://whatamiforgetting.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/what_am_i_forgetting/what_am_i_forgetting_social_preview.png",
+        "alt": "Preview of the What Am I Fogetting? web app"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "waf-calm-checklists-02",
+    "account": "garretts_dev_desk",
+    "theme": "turning_vague_worries_into_concrete_checks",
+    "series": "waf_calm_checklists",
+    "scheduled_at": "2027-01-09T12:11:00-04:00",
+    "posts": [
+      "\"I know I'm forgetting something\" can be an exhausting thought because it gives you almost nothing specific to check.\n\nA more useful approach is to turn that vague concern into a few concrete questions. What will you need when you arrive? Is there anything unusual about today? Did you prepare something that's still waiting at home?\n\nTry answering those three questions before your next outing, then see whether anything useful comes to mind."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "waf-calm-checklists-03",
+    "account": "garretts_dev_desk",
+    "theme": "using_context_to_keep_checklists_short",
+    "series": "waf_calm_checklists",
+    "scheduled_at": "2027-01-09T18:09:00-04:00",
+    "posts": [
+      "You don't need a checklist of everything you could possibly forget.\n\nA useful list starts with today's actual circumstances. Where are you going? Who will you see? What will you need there? What happens afterward? Those details help narrow your attention to what matters.\n\nWhat Am I Forgetting? helps you think through the practical details without building a complicated planning system: https://whatamiforgetting.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/what_am_i_forgetting/what_am_i_forgetting_social_preview.png",
+        "alt": "Preview of the What Am I Fogetting? web app"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "waf-calm-checklists-04",
+    "account": "garretts_dev_desk",
+    "theme": "knowing_when_to_finish_preparing",
+    "series": "waf_calm_checklists",
+    "scheduled_at": "2027-01-10T09:16:00-04:00",
+    "posts": [
+      "A good checklist should eventually help you stop checking.\n\nPreparation has a purpose, and at some point you need to move on to the thing you were preparing for. Repeatedly reviewing the same list can make an ordinary departure feel unnecessarily complicated.\n\nFor your next routine outing, try making one deliberate final check. Review the essentials, look for anything unusual, and then let yourself get on with the day."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "waf-calm-checklists-05",
+    "account": "garretts_dev_desk",
+    "theme": "choosing_simple_tools_over_complex_systems",
+    "series": "waf_calm_checklists",
+    "scheduled_at": "2027-01-10T12:09:00-04:00",
+    "posts": [
+      "Not every small problem needs an elaborate productivity system.\n\nSometimes you just want a quick second pass before leaving home. Another account, dashboard, notification, or routine to maintain could create more work than the original problem deserved.\n\nThat's part of the thinking behind What Am I Forgetting?, a simple tool for a specific everyday need: https://whatamiforgetting.garrettsdevdesk.com"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "path": "media/garretts_dev_desk/what_am_i_forgetting/what_am_i_forgetting_social_preview.png",
+        "alt": "Preview of the What Am I Fogetting? web app"
+      }
+    ],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "waf-calm-checklists-06",
+    "account": "garretts_dev_desk",
+    "theme": "finding_balance_between_preparation_and_peace_of_mind",
+    "series": "waf_calm_checklists",
+    "scheduled_at": "2027-01-10T18:23:00-04:00",
+    "posts": [
+      "Catch what matters. Then get on with your day.\n\nNo checklist can guarantee you'll remember everything, and that's okay. A useful one simply gives you a better chance of catching the important details without turning an ordinary task into an elaborate exercise.\n\nAre you someone who enjoys making detailed checklists, or do you prefer a quick mental review before heading out? I'm curious how different people approach everyday preparation."
+    ],
+    "media": [],
+    "alt": [],
+    "platforms": {
+      "threads": {
+        "status": "queued"
+      },
+      "bluesky": {
+        "status": "queued"
+      },
+      "mastodon": {
+        "status": "queued",
+        "visibility": "public"
+      }
+    }
+  }
+]
