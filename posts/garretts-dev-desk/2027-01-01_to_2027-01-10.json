@@ -204,14 +204,48 @@
     "alt": [],
     "platforms": {
       "threads": {
-        "status": "queued"
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2027-01-01T23:08:48.774Z",
+            "id": "18188719309441053"
+          }
+        ],
+        "posted_at": "2027-01-01T23:08:48.775Z",
+        "posted_account": "garretts_dev_desk"
       },
       "bluesky": {
-        "status": "queued"
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2027-01-01T23:08:36.353Z",
+            "uri": "at://did:plc:ohrgfh64yex5eld6i65kbl6b/app.bsky.feed.post/3n63cw5wg6h2r",
+            "cid": "bafyreibshl3xytmtwua3k32j4dwafnqxb2bpszygsegrhe63upv7vvrnhm"
+          },
+          {
+            "index": 1,
+            "posted_at": "2027-01-01T23:08:37.520Z",
+            "uri": "at://did:plc:ohrgfh64yex5eld6i65kbl6b/app.bsky.feed.post/3n63cw6zzsm2m",
+            "cid": "bafyreihoy5urtaw7mvoptpubzltg4pz6gsbeofelzo5hnloqfvhxxf3l3y"
+          }
+        ],
+        "posted_at": "2027-01-01T23:08:37.521Z",
+        "posted_account": "garretts_dev_desk"
       },
       "mastodon": {
-        "status": "queued",
-        "visibility": "public"
+        "status": "posted",
+        "visibility": "public",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2027-01-01T23:08:38.395Z",
+            "id": "117889100558058748"
+          }
+        ],
+        "posted_at": "2027-01-01T23:08:38.396Z",
+        "posted_account": "garretts_dev_desk"
       }
     }
   },
