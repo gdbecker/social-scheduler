@@ -332,14 +332,42 @@
     "alt": [],
     "platforms": {
       "threads": {
-        "status": "queued"
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2027-01-02T17:08:29.826Z",
+            "id": "18111845075458339"
+          }
+        ],
+        "posted_at": "2027-01-02T17:08:29.911Z",
+        "posted_account": "garretts_dev_desk"
       },
       "bluesky": {
-        "status": "queued"
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2027-01-02T17:08:09.360Z",
+            "uri": "at://did:plc:ohrgfh64yex5eld6i65kbl6b/app.bsky.feed.post/3n657akbgzk2u",
+            "cid": "bafyreiha6qrpqoyvyb7b5bu4t6z6i6sjjhtqiyitpdoaeton64tdaielgi"
+          }
+        ],
+        "posted_at": "2027-01-02T17:08:09.361Z",
+        "posted_account": "garretts_dev_desk"
       },
       "mastodon": {
-        "status": "queued",
-        "visibility": "public"
+        "status": "posted",
+        "visibility": "public",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2027-01-02T17:08:17.079Z",
+            "id": "117893345888222934"
+          }
+        ],
+        "posted_at": "2027-01-02T17:08:17.080Z",
+        "posted_account": "garretts_dev_desk"
       }
     }
   },
