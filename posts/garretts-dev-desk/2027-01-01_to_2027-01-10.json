@@ -390,14 +390,41 @@
     "alt": [],
     "platforms": {
       "threads": {
-        "status": "queued"
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2027-01-02T20:09:18.016Z",
+            "id": "17921776335665108"
+          }
+        ],
+        "posted_at": "2027-01-02T20:09:18.044Z",
+        "posted_account": "garretts_dev_desk"
       },
       "bluesky": {
-        "status": "queued"
+        "status": "posted",
+        "published_posts": [
+          {
+            "index": 0,
+            "posted_at": "2027-01-02T20:09:02.061Z",
+            "uri": "at://did:plc:ohrgfh64yex5eld6i65kbl6b/app.bsky.feed.post/3n65jdy6vxs2m",
+            "cid": "bafyreid3bvzpqvvlyf4gyvxlpq6ad64in4n533qpbcz7dhof3v55kwitfq"
+          },
+          {
+            "index": 1,
+            "posted_at": "2027-01-02T20:09:02.155Z",
+            "uri": "at://did:plc:ohrgfh64yex5eld6i65kbl6b/app.bsky.feed.post/3n65jdychih2r",
+            "cid": "bafyreigmhhc3q4ati4glt5eaxs25ojsy6yqjb3ojqm7waobh6yu3qpmd7y"
+          }
+        ],
+        "posted_at": "2027-01-02T20:09:02.156Z",
+        "posted_account": "garretts_dev_desk"
       },
       "mastodon": {
-        "status": "queued",
-        "visibility": "public"
+        "status": "error",
+        "visibility": "public",
+        "error_at": "2027-01-02T20:09:03.488Z",
+        "error": "Platform preparation failed: HTTP request failed or returned invalid JSON."
       }
     }
   },
